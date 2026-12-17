@@ -428,6 +428,7 @@ class Handler(BaseHTTPRequestHandler):
                     keyword=kw,
                     param=pa,
                     decision=dec,
+                    detectedLang=retrieval.detect_language(q),
                     mode=mode if LIVE else 'keyword',
                     diagnostics=diag,
                     cache=QUERY_CACHE.stats(),

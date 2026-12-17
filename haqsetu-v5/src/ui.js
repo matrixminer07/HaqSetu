@@ -26,7 +26,45 @@ for (const x of [213, 463]) {
   }
 }
 
-let lang = 0;
+const LANGUAGES = [
+  { code: 'en', name: 'English', native: 'English', rtl: false },
+  { code: 'hi', name: 'Hindi', native: 'हिन्दी', rtl: false },
+  { code: 'mr', name: 'Marathi', native: 'मराठी', rtl: false },
+  { code: 'te', name: 'Telugu', native: 'తెలుగు', rtl: false },
+  { code: 'bn', name: 'Bengali', native: 'বাংলা', rtl: false },
+  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', rtl: false },
+  { code: 'ta', name: 'Tamil', native: 'தமிழ்', rtl: false },
+  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', rtl: false },
+  { code: 'ml', name: 'Malayalam', native: 'മലയാളം', rtl: false },
+  { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ', rtl: false },
+  { code: 'or', name: 'Odia', native: 'ଓଡ଼ିଆ', rtl: false },
+  { code: 'as', name: 'Assamese', native: 'অসমীয়া', rtl: false },
+  { code: 'ur', name: 'Urdu', native: 'اردو', rtl: true },
+  { code: 'ks', name: 'Kashmiri', native: 'कॉशुर', rtl: true },
+  { code: 'sd', name: 'Sindhi', native: 'سنڌي', rtl: true },
+  { code: 'sa', name: 'Sanskrit', native: 'संस्कृतम्', rtl: false },
+  { code: 'ne', name: 'Nepali', native: 'नेपाली', rtl: false },
+  { code: 'kok', name: 'Konkani', native: 'कोंकणी', rtl: false },
+  { code: 'mai', name: 'Maithili', native: 'मैथिली', rtl: false },
+  { code: 'mni', name: 'Manipuri', native: 'মৈতৈলোন', rtl: false },
+  { code: 'bodo', name: 'Bodo', native: 'बड़ो', rtl: false },
+  { code: 'doi', name: 'Dogri', native: 'डोगरी', rtl: false },
+  { code: 'sat', name: 'Santali', native: 'संताली', rtl: false },
+  { code: 'hinglish', name: 'Hinglish', native: 'Hinglish', rtl: false }
+];
+
+let lang = parseInt(localStorage.getItem('haqsetu_lang') || '0', 10);
+if (isNaN(lang) || lang < 0 || lang >= LANGUAGES.length) lang = 0;
+
+window.addEventListener('DOMContentLoaded', () => {
+  const sel = document.getElementById('lang');
+  if (sel) {
+    sel.selectedIndex = lang;
+    document.documentElement.dir = LANGUAGES[lang].rtl ? 'rtl' : 'ltr';
+    document.documentElement.lang = LANGUAGES[lang].code;
+  }
+});
+
 let filter = 0; // 0=All, 1=Bank, 2=College, 3=Profile, 4=Saved
 let groupFilter = ''; // '' or 'aadhaar'|'account'|'college'|'profile'
 let chosen = null;
@@ -36,8 +74,16 @@ let currentStep = 1;
 let session = {};
 let replayMode = false;
 
-const t = (...v) => v[lang];
-const name = r => (lang ? r[lang + 3] : r[2]);
+const t = (...args) => {
+  let arr = Array.isArray(args[0]) ? args[0] : args;
+  if (arr[lang] !== undefined && arr[lang] !== null && arr[lang] !== '') return arr[lang];
+  return arr[1] !== undefined && arr[1] !== null && arr[1] !== '' ? arr[1] : (arr[0] || '');
+};
+const name = r => {
+  if (!r) return '';
+  if (Array.isArray(r[2])) return t(r[2]);
+  return (lang && r[lang + 3]) ? r[lang + 3] : r[2];
+};
 const dest = () => [
   t('All', 'सभी', 'सर्व', 'అన్నీ'),
   t('Bank', 'बैंक', 'बँक', 'బ్యాంకు'),
@@ -488,7 +534,11 @@ function uncertain(kind) {
 
 function translate() {
   lang = $('lang').selectedIndex;
-  $('guide').lang = ['en', 'hi', 'mr', 'te'][lang];
+  if (isNaN(lang) || lang < 0 || lang >= LANGUAGES.length) lang = 0;
+  localStorage.setItem('haqsetu_lang', lang);
+  document.documentElement.dir = LANGUAGES[lang].rtl ? 'rtl' : 'ltr';
+  document.documentElement.lang = LANGUAGES[lang].code;
+  $('guide').lang = LANGUAGES[lang].code;
   $('gTab').textContent = t('Student guide', 'छात्र मार्गदर्शक', 'विद्यार्थी मार्गदर्शक', 'విద్యార్థి మార్గదర్శి');
   $('jTab').textContent = t('Judge dashboard', 'निर्णायक डैशबोर्ड', 'निर्णायक डॅशबोर्ड', 'న్యాయమూర్తి డాష్‌బోర్డ్');
   $('oTab').textContent = t('Institution', 'संस्थान', 'संस्था', 'సంస్థ');
@@ -582,6 +632,15 @@ $('ask').onsubmit = async e => {
 
   try {
     const d = await search($('q').value);
+    if (d.detectedLang !== undefined && !isNaN(d.detectedLang)) {
+      lang = d.detectedLang;
+      const sel = $('lang');
+      if (sel) sel.selectedIndex = lang;
+      localStorage.setItem('haqsetu_lang', lang);
+      document.documentElement.dir = LANGUAGES[lang].rtl ? 'rtl' : 'ltr';
+      document.documentElement.lang = LANGUAGES[lang].code;
+      renderDetectedLangBanner(lang);
+    }
     replayMode = false;
     const state = d.decision;
     $('returnDemo').hidden = true;
@@ -773,3 +832,28 @@ $('iosClose').onclick = () => { $('iosModal').hidden = true; };
 window.onhashchange = route;
 translate();
 route();
+
+function renderDetectedLangBanner(detectedIdx) {
+  const langObj = LANGUAGES[detectedIdx] || LANGUAGES[0];
+  let banner = $('detectedLangBanner');
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'detectedLangBanner';
+    banner.className = 'detectedLangBanner';
+    const searchBox = $('searchBox');
+    if (searchBox) searchBox.after(banner);
+  }
+  banner.replaceChildren();
+  const span = document.createElement('span');
+  span.textContent = 'Detected language: ' + langObj.native + ' (' + langObj.name + ')';
+  const changeBtn = document.createElement('button');
+  changeBtn.type = 'button';
+  changeBtn.className = 'linkBtn';
+  changeBtn.textContent = 'Change / Manual override';
+  changeBtn.onclick = () => {
+    $('lang').focus();
+    banner.remove();
+  };
+  banner.append(span, changeBtn);
+}
+

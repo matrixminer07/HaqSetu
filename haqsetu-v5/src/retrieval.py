@@ -330,3 +330,53 @@ def cross_language_consistency(results: list[dict], rows: list[list[str]]) -> di
         'allLanguagesCorrectTop1': all_correct,
         'unanimousTop1Pct': round(consistent_top1 * 100.0 / total_issues, 1),
     }
+
+
+def detect_language(q: str) -> int:
+    """Deterministic Unicode script and vocabulary-based language detection across 24 language options."""
+    if not q or not isinstance(q, str):
+        return 0
+    ql = q.lower()
+    
+    # 1. Arabic script (Urdu, Kashmiri, Sindhi)
+    if re.search(r'[\u0600-\u06ff]', q):
+        if 'کشمیر' in q or 'कॉशुर' in q: return 13 # Kashmiri
+        if 'سنڌي' in q: return 14 # Sindhi
+        return 12 # Urdu
+        
+    # 2. Telugu
+    if re.search(r'[\u0c00-\u0c7f]', q): return 3
+    # 3. Tamil
+    if re.search(r'[\u0b80-\u0bff]', q): return 6
+    # 4. Bengali / Assamese
+    if re.search(r'[\u0980-\u09ff]', q):
+        if 'অসমীয়া' in q or 'বৰ্ষ' in q: return 11 # Assamese
+        return 4 # Bengali
+    # 5. Gujarati
+    if re.search(r'[\u0a80-\u0aff]', q): return 5
+    # 6. Kannada
+    if re.search(r'[\u0c80-\u0cff]', q): return 7
+    # 7. Malayalam
+    if re.search(r'[\u0d00-\u0d7f]', q): return 8
+    # 8. Punjabi (Gurmukhi)
+    if re.search(r'[\u0a00-\u0a7f]', q): return 9
+    # 9. Odia
+    if re.search(r'[\u0b00-\u0b7f]', q): return 10
+    
+    # 10. Devanagari (Hindi, Marathi, Nepali, Sanskrit, Dogri, Maithili, Konkani, Bodo)
+    if re.search(r'[\u0900-\u097f]', q):
+        if any(w in ql for w in ('आहे', 'माझे', 'बँकेचे', 'शिष्यवृत्ती', 'नाकारला', 'जुळत')): return 2 # Marathi
+        if any(w in ql for w in ('छ ', 'छैन', 'तपाईंको', 'नेपाली')): return 16 # Nepali
+        if any(w in ql for w in ('अस्ति', 'मम', 'भवतः', 'संस्कृतम्')): return 15 # Sanskrit
+        if any(w in ql for w in ('मैथिली', 'अछि')): return 18 # Maithili
+        if any(w in ql for w in ('डोगरी', 'सां')): return 21 # Dogri
+        if any(w in ql for w in ('कोंकणी', 'आसा')): return 17 # Konkani
+        return 1 # Default Hindi
+        
+    # 11. Roman script: check Hinglish vs English
+    hinglish_markers = ('mera', 'khata', 'freeze', 'hai', 'kya', 'nahi', 'kaise', 'aadhar', 'paisa', 'jama', 'band', 'scholarship', 'form', 'bank', 'account', 'college')
+    if any(w in ql.split() for w in hinglish_markers) and not any(w in ql.split() for w in ('the', 'and', 'my', 'is', 'for', 'account')):
+        return 23 # Hinglish
+        
+    return 0 # Default English
+

@@ -28,9 +28,9 @@ for r in app.ROWS:
     item = v5['issues'][iid]
     assert item['dest'] == r[1]
     for field in ('titles', 'explanations', 'actions', 'contact', 'questions'):
-        assert len(item[field]) == 4 and all(isinstance(x, str) and x.strip() for x in item[field])
-    assert len(item['steps']) == 3 and all(len(s) == 4 for s in item['steps'])
-    assert len(item['checklist']) == 3 and all(len(c) == 4 for c in item['checklist'])
+        assert len(item[field]) == 24 and all(isinstance(x, str) and x.strip() for x in item[field])
+    assert len(item['steps']) == 3 and all(len(s) == 24 for s in item['steps'])
+    assert len(item['checklist']) == 3 and all(len(c) == 24 for c in item['checklist'])
     assert len(item['related']) >= 2
 
 # 2. Multi-vector facet construction & deterministic scoring
