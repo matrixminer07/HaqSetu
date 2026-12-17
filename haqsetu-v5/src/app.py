@@ -1,5 +1,6 @@
 """Local HaqSetu server and reproducible evaluation. Run from any directory."""
 import json, re, math, os, sys, hashlib, urllib.request, unicodedata, threading, time, sqlite3, statistics
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -134,23 +135,41 @@ def embed_cached(s, stage='Search query', retries=2):
 REFS={'1':[1,36],'6':[5,6],'8':[8,38],'11':[11,31,32,34,37],'12':[12,41],'14':[14,24],'15':[15,18,35],'19':[19,52],'33':[33,53],'42':[42,48],'44':[44,47],'45':[29,45,50],'49':[49,56],'59':[28,40,59]}
 REFS={r[0]:REFS.get(r[0],[int(r[0])]) for r in ROWS}
 folder=ROOT/'evaluation'
+def _data_dir():
+    if os.getenv('VERCEL') or not os.access(ROOT, os.W_OK):
+        d = Path('/tmp/haqsetu-data')
+        d.mkdir(parents=True, exist_ok=True)
+        return d
+    return ROOT
+
 def save(path,obj):
     tmp=path.with_suffix('.tmp')
     tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=1),encoding='utf8')
     tmp.replace(path)
 def index():
     with LOCK:
-        vectors=[]
-        for s,row in zip(DOCS,ROWS):
-            path=ROOT/('.cache-'+hashlib.sha256((URL+s).encode()).hexdigest())
-            if not path.exists():
-                save(path,embed(s,'Guide row '+row[0]))
-            vectors.append(json.loads(path.read_text()))
-        return vectors
+        ddir = _data_dir()
+        missing = []
+        paths = []
+        for s, row in zip(DOCS, ROWS):
+            p = ddir / ('.cache-' + hashlib.sha256((URL + s).encode()).hexdigest())
+            paths.append(p)
+            if not p.exists():
+                missing.append((p, s, row[0]))
+        if missing:
+            if os.getenv('VERCEL') and len(missing) > 1:
+                with ThreadPoolExecutor(max_workers=6) as pool:
+                    vecs = list(pool.map(lambda item: embed(item[1], 'Guide row ' + item[2]), missing))
+                for (p, _, _), vec in zip(missing, vecs):
+                    save(p, vec)
+            else:
+                for p, s, rid in missing:
+                    save(p, embed(s, 'Guide row ' + rid))
+        return [json.loads(p.read_text()) for p in paths]
 
 def mv_index():
     with LOCK:
-        return retrieval.multivector_index(embed, ROOT, URL, ROWS, ACTIONS, save)
+        return retrieval.multivector_index(embed, _data_dir(), URL, ROWS, ACTIONS, save)
 
 def dot(a,b):
     return sum(x*y for x,y in zip(a,b,strict=True))
@@ -246,7 +265,7 @@ def evaluate(live):
         f.write('\n')
 
 def counters(event=None):
-    with sqlite3.connect(ROOT/'.usage.sqlite') as db:
+    with sqlite3.connect(_data_dir()/'.usage.sqlite') as db:
         db.execute('create table if not exists counts (event text primary key,n integer)')
         if event:
             valid={'issue-'+r[0] for r in ROWS}|{'helpful','unhelpful','clarify','outside','match','lang-0','lang-1','lang-2','lang-3','pocket_pass','checklist_done','browse_category'}
@@ -362,7 +381,8 @@ class Handler(BaseHTTPRequestHandler):
         if path!='/': return self.send(404,b'{}')
         self.send(200,page(),'text/html')
     def do_POST(self):
-        if self.path not in ('/search','/pair','/event','/diagnostics') or self.headers.get('Content-Type')!='application/json':
+        ctype=(self.headers.get('Content-Type') or '').split(';',1)[0].strip().lower()
+        if self.path not in ('/search','/pair','/event','/diagnostics') or ctype!='application/json':
             return self.send(400,b'{}')
         try:
             n=int(self.headers.get('Content-Length','0'))
