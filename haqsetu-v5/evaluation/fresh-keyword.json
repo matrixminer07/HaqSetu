@@ -1,0 +1,270 @@
+[
+ {
+  "expected": "outside",
+  "query": "Show me a recipe for lemon rice",
+  "returned": [],
+  "decision": "outside",
+  "correct": true
+ },
+ {
+  "expected": "outside",
+  "query": "Can you recommend a film for tonight",
+  "returned": [],
+  "decision": "outside",
+  "correct": true
+ },
+ {
+  "expected": "outside",
+  "query": "How many planets orbit the sun",
+  "returned": [
+   "12"
+  ],
+  "decision": "match",
+  "correct": false
+ },
+ {
+  "expected": "outside",
+  "query": "What is the forecast for next Friday",
+  "returned": [],
+  "decision": "outside",
+  "correct": true
+ },
+ {
+  "expected": "outside",
+  "query": "Who scored in yesterday's football game",
+  "returned": [],
+  "decision": "outside",
+  "correct": true
+ },
+ {
+  "expected": "outside",
+  "query": "दिल्ली जाने के लिए टिकट बुक करो",
+  "returned": [],
+  "decision": "outside",
+  "correct": true
+ },
+ {
+  "expected": "outside",
+  "query": "पुण्यात आज पाऊस येईल का",
+  "returned": [],
+  "decision": "outside",
+  "correct": true
+ },
+ {
+  "expected": "outside",
+  "query": "బస్సు ఎప్పుడు వస్తుంది",
+  "returned": [],
+  "decision": "outside",
+  "correct": true
+ },
+ {
+  "expected": "outside",
+  "query": "How can I learn to play guitar",
+  "returned": [
+   "12"
+  ],
+  "decision": "match",
+  "correct": false
+ },
+ {
+  "expected": "outside",
+  "query": "My mobile battery drains quickly",
+  "returned": [],
+  "decision": "outside",
+  "correct": true
+ },
+ {
+  "expected": "clarify",
+  "query": "Can somebody help with my stipend",
+  "returned": [
+   "44",
+   "15",
+   "45"
+  ],
+  "decision": "clarify",
+  "correct": true
+ },
+ {
+  "expected": "clarify",
+  "query": "Is my grant delayed",
+  "returned": [],
+  "decision": "clarify",
+  "correct": true
+ },
+ {
+  "expected": "clarify",
+  "query": "I've been waiting for my transfer",
+  "returned": [
+   "55",
+   "7"
+  ],
+  "decision": "clarify",
+  "correct": true
+ },
+ {
+  "expected": "clarify",
+  "query": "DBT ka paisa kab aayega",
+  "returned": [],
+  "decision": "clarify",
+  "correct": true
+ },
+ {
+  "expected": "clarify",
+  "query": "माझ्या अर्जाची स्थिती सांगाल का",
+  "returned": [],
+  "decision": "clarify",
+  "correct": true
+ },
+ {
+  "expected": "clarify",
+  "query": "मेरा पैसा अभी तक नहीं मिला",
+  "returned": [
+   "15",
+   "11",
+   "55"
+  ],
+  "decision": "clarify",
+  "correct": true
+ },
+ {
+  "expected": "clarify",
+  "query": "I see a payment error",
+  "returned": [
+   "60",
+   "7"
+  ],
+  "decision": "clarify",
+  "correct": true
+ },
+ {
+  "expected": "clarify",
+  "query": "സ്കോളർഷിപ്പ് എവിടെ",
+  "returned": [],
+  "decision": "outside",
+  "correct": false
+ },
+ {
+  "expected": "clarify",
+  "query": "నా డబ్బు ఇంకా రాలేదు",
+  "returned": [],
+  "decision": "clarify",
+  "correct": true
+ },
+ {
+  "expected": "clarify",
+  "query": "My scholarship has gone missing",
+  "returned": [
+   "43",
+   "11",
+   "51"
+  ],
+  "decision": "match",
+  "correct": false
+ },
+ {
+  "expected": "14",
+  "query": "My fixed deposit isn't accepted for this benefit",
+  "returned": [
+   "14"
+  ],
+  "decision": "match",
+  "correct": true
+ },
+ {
+  "expected": "14",
+  "query": "I tried my PPF instead of a regular account",
+  "returned": [
+   "8",
+   "7",
+   "14"
+  ],
+  "decision": "match",
+  "correct": true
+ },
+ {
+  "expected": "14",
+  "query": "मुदत ठेव वापरल्यामुळे शिष्यवृत्ती अडली",
+  "returned": [
+   "14",
+   "2"
+  ],
+  "decision": "match",
+  "correct": true
+ },
+ {
+  "expected": "14",
+  "query": "కళాశాలకు రుణ ఖాతా ఇచ్చాను",
+  "returned": [
+   "14",
+   "6",
+   "1"
+  ],
+  "decision": "match",
+  "correct": true
+ },
+ {
+  "expected": "12",
+  "query": "The branch blocked deposits into my account",
+  "returned": [
+   "12",
+   "6",
+   "3"
+  ],
+  "decision": "match",
+  "correct": true
+ },
+ {
+  "expected": "45",
+  "query": "My IFSC expired last week",
+  "returned": [
+   "45",
+   "57"
+  ],
+  "decision": "match",
+  "correct": true
+ },
+ {
+  "expected": "3",
+  "query": "The clerk says KYC is incomplete",
+  "returned": [
+   "3",
+   "51",
+   "8"
+  ],
+  "decision": "match",
+  "correct": true
+ },
+ {
+  "expected": "4",
+  "query": "I am no longer a minor and need new paperwork",
+  "returned": [
+   "4",
+   "54",
+   "15"
+  ],
+  "decision": "match",
+  "correct": true
+ },
+ {
+  "expected": "30",
+  "query": "My NPCI mapping was deleted last week",
+  "returned": [
+   "11",
+   "33",
+   "30"
+  ],
+  "decision": "match",
+  "correct": true
+ },
+ {
+  "expected": "57",
+  "query": "The IFSC and bank don't correspond",
+  "returned": [
+   "57",
+   "6",
+   "33"
+  ],
+  "decision": "match",
+  "correct": true
+ }
+]

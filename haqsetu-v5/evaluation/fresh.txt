@@ -1,0 +1,30 @@
+outside|Show me a recipe for lemon rice
+outside|Can you recommend a film for tonight
+outside|How many planets orbit the sun
+outside|What is the forecast for next Friday
+outside|Who scored in yesterday's football game
+outside|दिल्ली जाने के लिए टिकट बुक करो
+outside|पुण्यात आज पाऊस येईल का
+outside|బస్సు ఎప్పుడు వస్తుంది
+outside|How can I learn to play guitar
+outside|My mobile battery drains quickly
+clarify|Can somebody help with my stipend
+clarify|Is my grant delayed
+clarify|I've been waiting for my transfer
+clarify|DBT ka paisa kab aayega
+clarify|माझ्या अर्जाची स्थिती सांगाल का
+clarify|मेरा पैसा अभी तक नहीं मिला
+clarify|I see a payment error
+clarify|സ്കോളർഷിപ്പ് എവിടെ
+clarify|నా డబ్బు ఇంకా రాలేదు
+clarify|My scholarship has gone missing
+14|My fixed deposit isn't accepted for this benefit
+14|I tried my PPF instead of a regular account
+14|मुदत ठेव वापरल्यामुळे शिष्यवृत्ती अडली
+14|కళాశాలకు రుణ ఖాతా ఇచ్చాను
+12|The branch blocked deposits into my account
+45|My IFSC expired last week
+3|The clerk says KYC is incomplete
+4|I am no longer a minor and need new paperwork
+30|My NPCI mapping was deleted last week
+57|The IFSC and bank don't correspond

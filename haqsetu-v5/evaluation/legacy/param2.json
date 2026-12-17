@@ -1,0 +1,609 @@
+{
+  "total": 60,
+  "hits": {
+    "top1": 58,
+    "top3": 60
+  },
+  "results": [
+    {
+      "language": "English",
+      "query": "I permanently shut my savings account last month",
+      "expected": "1",
+      "returned": [
+        "1",
+        "6",
+        "12"
+      ]
+    },
+    {
+      "language": "English",
+      "query": "The branch still needs my identity documents for KYC",
+      "expected": "3",
+      "returned": [
+        "3",
+        "4",
+        "43"
+      ]
+    },
+    {
+      "language": "English",
+      "query": "I just became an adult and my minor account needs new documents",
+      "expected": "4",
+      "returned": [
+        "4",
+        "3",
+        "1"
+      ]
+    },
+    {
+      "language": "English",
+      "query": "My savings account went dormant after years of no use",
+      "expected": "6",
+      "returned": [
+        "6",
+        "1",
+        "55"
+      ]
+    },
+    {
+      "language": "English",
+      "query": "NPCI mapper cannot find my Aadhaar link",
+      "expected": "11",
+      "returned": [
+        "11",
+        "59",
+        "60"
+      ]
+    },
+    {
+      "language": "English",
+      "query": "My bank has blocked all incoming credits",
+      "expected": "12",
+      "returned": [
+        "12",
+        "1",
+        "3"
+      ]
+    },
+    {
+      "language": "English",
+      "query": "My college hasn't registered on the scholarship portal",
+      "expected": "43",
+      "returned": [
+        "43",
+        "51",
+        "11"
+      ]
+    },
+    {
+      "language": "English",
+      "query": "My application was rejected because details were missing",
+      "expected": "51",
+      "returned": [
+        "51",
+        "59",
+        "60"
+      ]
+    },
+    {
+      "language": "English",
+      "query": "My old bank was absorbed by a different bank",
+      "expected": "54",
+      "returned": [
+        "54",
+        "1",
+        "55"
+      ]
+    },
+    {
+      "language": "English",
+      "query": "The status says successful but my balance has not changed",
+      "expected": "55",
+      "returned": [
+        "55",
+        "6",
+        "1"
+      ]
+    },
+    {
+      "language": "English",
+      "query": "I entered an incorrect Aadhaar in my profile",
+      "expected": "59",
+      "returned": [
+        "59",
+        "60",
+        "11"
+      ]
+    },
+    {
+      "language": "English",
+      "query": "My gender selection was refused",
+      "expected": "60",
+      "returned": [
+        "60",
+        "51",
+        "59"
+      ]
+    },
+    {
+      "language": "Hindi",
+      "query": "मैंने पुराना बैंक खाता हमेशा के लिए बंद कर दिया था",
+      "expected": "1",
+      "returned": [
+        "1",
+        "6",
+        "54"
+      ]
+    },
+    {
+      "language": "Hindi",
+      "query": "बैंक में पहचान का सत्यापन अधूरा है",
+      "expected": "3",
+      "returned": [
+        "3",
+        "11",
+        "55"
+      ]
+    },
+    {
+      "language": "Hindi",
+      "query": "अब मैं बालिग हूँ और बैंक ने फिर कागज मांगे हैं",
+      "expected": "4",
+      "returned": [
+        "3",
+        "4",
+        "54"
+      ]
+    },
+    {
+      "language": "Hindi",
+      "query": "कई साल इस्तेमाल नहीं किया तो खाता निष्क्रिय हो गया",
+      "expected": "6",
+      "returned": [
+        "6",
+        "1",
+        "12"
+      ]
+    },
+    {
+      "language": "Hindi",
+      "query": "आधार एनपीसीआई में नहीं जुड़ा है",
+      "expected": "11",
+      "returned": [
+        "11",
+        "59",
+        "1"
+      ]
+    },
+    {
+      "language": "Hindi",
+      "query": "बैंक ने मेरा खाता फ्रीज कर दिया",
+      "expected": "12",
+      "returned": [
+        "12",
+        "1",
+        "6"
+      ]
+    },
+    {
+      "language": "Hindi",
+      "query": "मेरे कॉलेज ने अभी पंजीकरण नहीं किया",
+      "expected": "43",
+      "returned": [
+        "43",
+        "51",
+        "11"
+      ]
+    },
+    {
+      "language": "Hindi",
+      "query": "जानकारी कम होने से आवेदन रद्द हुआ",
+      "expected": "51",
+      "returned": [
+        "51",
+        "59",
+        "1"
+      ]
+    },
+    {
+      "language": "Hindi",
+      "query": "मेरे बैंक का दूसरे बैंक में विलय हुआ",
+      "expected": "54",
+      "returned": [
+        "54",
+        "1",
+        "55"
+      ]
+    },
+    {
+      "language": "Hindi",
+      "query": "भुगतान सफल दिख रहा है फिर भी रकम नहीं मिली",
+      "expected": "55",
+      "returned": [
+        "55",
+        "3",
+        "11"
+      ]
+    },
+    {
+      "language": "Hindi",
+      "query": "मैंने आधार का नंबर गलत भरा",
+      "expected": "59",
+      "returned": [
+        "59",
+        "11",
+        "60"
+      ]
+    },
+    {
+      "language": "Hindi",
+      "query": "फॉर्म में लिंग का विकल्प स्वीकार नहीं हो रहा",
+      "expected": "60",
+      "returned": [
+        "60",
+        "51",
+        "59"
+      ]
+    },
+    {
+      "language": "Marathi",
+      "query": "माझे जुने खाते कायमचे बंद केले",
+      "expected": "1",
+      "returned": [
+        "1",
+        "6",
+        "12"
+      ]
+    },
+    {
+      "language": "Marathi",
+      "query": "बँकेत ओळख पडताळणी राहिली आहे",
+      "expected": "3",
+      "returned": [
+        "3",
+        "55",
+        "1"
+      ]
+    },
+    {
+      "language": "Marathi",
+      "query": "अठरा वर्षे पूर्ण झाल्यावर बँक नवीन कागदपत्रे मागते",
+      "expected": "4",
+      "returned": [
+        "4",
+        "54",
+        "3"
+      ]
+    },
+    {
+      "language": "Marathi",
+      "query": "खूप दिवस व्यवहार नसल्याने खाते निष्क्रिय झाले",
+      "expected": "6",
+      "returned": [
+        "6",
+        "1",
+        "12"
+      ]
+    },
+    {
+      "language": "Marathi",
+      "query": "बँक खात्याला आधार जोडलेला नाही",
+      "expected": "11",
+      "returned": [
+        "11",
+        "1",
+        "6"
+      ]
+    },
+    {
+      "language": "Marathi",
+      "query": "माझे खाते बँकेने गोठवले",
+      "expected": "12",
+      "returned": [
+        "1",
+        "12",
+        "6"
+      ]
+    },
+    {
+      "language": "Marathi",
+      "query": "कॉलेजने पोर्टलवर नोंदणी केलेली नाही",
+      "expected": "43",
+      "returned": [
+        "43",
+        "51",
+        "59"
+      ]
+    },
+    {
+      "language": "Marathi",
+      "query": "अपूर्ण माहितीमुळे अर्ज फेटाळला",
+      "expected": "51",
+      "returned": [
+        "51",
+        "59",
+        "60"
+      ]
+    },
+    {
+      "language": "Marathi",
+      "query": "आमची बँक दुसऱ्या बँकेत विलीन झाली",
+      "expected": "54",
+      "returned": [
+        "54",
+        "1",
+        "55"
+      ]
+    },
+    {
+      "language": "Marathi",
+      "query": "व्यवहार यशस्वी पण खात्यात रक्कम आली नाही",
+      "expected": "55",
+      "returned": [
+        "55",
+        "6",
+        "1"
+      ]
+    },
+    {
+      "language": "Marathi",
+      "query": "आधार क्रमांक चुकून वेगळा टाकला",
+      "expected": "59",
+      "returned": [
+        "59",
+        "11",
+        "55"
+      ]
+    },
+    {
+      "language": "Marathi",
+      "query": "अर्जातील लिंग चुकीचे दाखवत आहे",
+      "expected": "60",
+      "returned": [
+        "60",
+        "59",
+        "51"
+      ]
+    },
+    {
+      "language": "Telugu",
+      "query": "నా పాత బ్యాంకు ఖాతాను శాశ్వతంగా మూసేశాను",
+      "expected": "1",
+      "returned": [
+        "1",
+        "6",
+        "54"
+      ]
+    },
+    {
+      "language": "Telugu",
+      "query": "బ్యాంకులో గుర్తింపు ధృవీకరణ ఇంకా పూర్తి కాలేదు",
+      "expected": "3",
+      "returned": [
+        "3",
+        "55",
+        "11"
+      ]
+    },
+    {
+      "language": "Telugu",
+      "query": "నాకు పద్దెనిమిది ఏళ్లు నిండాక బ్యాంకు పత్రాలు అడిగింది",
+      "expected": "4",
+      "returned": [
+        "4",
+        "1",
+        "3"
+      ]
+    },
+    {
+      "language": "Telugu",
+      "query": "లావాదేవీలు లేక ఖాతా నిష్క్రియంగా మారింది",
+      "expected": "6",
+      "returned": [
+        "6",
+        "55",
+        "1"
+      ]
+    },
+    {
+      "language": "Telugu",
+      "query": "బ్యాంక్ ఖాతాకు ఆధార్ అనుసంధానం కాలేదు",
+      "expected": "11",
+      "returned": [
+        "11",
+        "1",
+        "6"
+      ]
+    },
+    {
+      "language": "Telugu",
+      "query": "బ్యాంకు నా ఖాతాను ఫ్రీజ్ చేసింది",
+      "expected": "12",
+      "returned": [
+        "12",
+        "1",
+        "6"
+      ]
+    },
+    {
+      "language": "Telugu",
+      "query": "మా కళాశాల ఇంకా నమోదు చేసుకోలేదు",
+      "expected": "43",
+      "returned": [
+        "43",
+        "51",
+        "11"
+      ]
+    },
+    {
+      "language": "Telugu",
+      "query": "వివరాలు పూర్తిగా ఇవ్వక దరఖాస్తు తిరస్కరించారు",
+      "expected": "51",
+      "returned": [
+        "51",
+        "59",
+        "60"
+      ]
+    },
+    {
+      "language": "Telugu",
+      "query": "మా బ్యాంకు మరో బ్యాంకులో కలిసిపోయింది",
+      "expected": "54",
+      "returned": [
+        "54",
+        "1",
+        "55"
+      ]
+    },
+    {
+      "language": "Telugu",
+      "query": "చెల్లింపు విజయవంతం అని ఉంది కానీ డబ్బు రాలేదు",
+      "expected": "55",
+      "returned": [
+        "55",
+        "1",
+        "6"
+      ]
+    },
+    {
+      "language": "Telugu",
+      "query": "ఆధార్ సంఖ్య తప్పుగా నమోదు చేశాను",
+      "expected": "59",
+      "returned": [
+        "59",
+        "11",
+        "60"
+      ]
+    },
+    {
+      "language": "Telugu",
+      "query": "లింగం వివరాలలో పొరపాటు వచ్చింది",
+      "expected": "60",
+      "returned": [
+        "60",
+        "51",
+        "59"
+      ]
+    },
+    {
+      "language": "Hinglish",
+      "query": "Purana khata permanently band kar diya",
+      "expected": "1",
+      "returned": [
+        "1",
+        "6",
+        "54"
+      ]
+    },
+    {
+      "language": "Hinglish",
+      "query": "Bank mein KYC complete karna reh gaya",
+      "expected": "3",
+      "returned": [
+        "3",
+        "4",
+        "1"
+      ]
+    },
+    {
+      "language": "Hinglish",
+      "query": "Minor wala account tha ab 18 ka ho gaya",
+      "expected": "4",
+      "returned": [
+        "4",
+        "1",
+        "6"
+      ]
+    },
+    {
+      "language": "Hinglish",
+      "query": "Bahut time se use nahi kiya account dormant ho gaya",
+      "expected": "6",
+      "returned": [
+        "6",
+        "1",
+        "55"
+      ]
+    },
+    {
+      "language": "Hinglish",
+      "query": "NPCI mein aadhaar seed nahi hua",
+      "expected": "11",
+      "returned": [
+        "11",
+        "59",
+        "51"
+      ]
+    },
+    {
+      "language": "Hinglish",
+      "query": "Bank ne credit freeze laga diya",
+      "expected": "12",
+      "returned": [
+        "12",
+        "1",
+        "54"
+      ]
+    },
+    {
+      "language": "Hinglish",
+      "query": "College ka registration abhi tak nahi hua",
+      "expected": "43",
+      "returned": [
+        "43",
+        "51",
+        "3"
+      ]
+    },
+    {
+      "language": "Hinglish",
+      "query": "Incomplete details ki wajah se form reject hua",
+      "expected": "51",
+      "returned": [
+        "51",
+        "59",
+        "60"
+      ]
+    },
+    {
+      "language": "Hinglish",
+      "query": "Meri bank merge ho gayi",
+      "expected": "54",
+      "returned": [
+        "54",
+        "1",
+        "55"
+      ]
+    },
+    {
+      "language": "Hinglish",
+      "query": "Payment success hai lekin balance same hai",
+      "expected": "55",
+      "returned": [
+        "55",
+        "3",
+        "54"
+      ]
+    },
+    {
+      "language": "Hinglish",
+      "query": "Aadhaar number galat daal diya",
+      "expected": "59",
+      "returned": [
+        "59",
+        "11",
+        "60"
+      ]
+    },
+    {
+      "language": "Hinglish",
+      "query": "Gender field accept nahi ho rahi",
+      "expected": "60",
+      "returned": [
+        "60",
+        "59",
+        "51"
+      ]
+    }
+  ]
+}

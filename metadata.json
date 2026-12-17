@@ -1,0 +1,6 @@
+{
+  "name": "HaqSetu V5",
+  "description": "Multilingual civic guidance tool helping Maharashtra students understand MahaDBT scholarship payment failures using BharatGen Param 2 Embedding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

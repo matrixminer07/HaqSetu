@@ -1,0 +1,60 @@
+English|1|I permanently shut my savings account last month
+English|3|The branch still needs my identity documents for KYC
+English|4|I just became an adult and my minor account needs new documents
+English|6|My savings account went dormant after years of no use
+English|11|NPCI mapper cannot find my Aadhaar link
+English|12|My bank has blocked all incoming credits
+English|43|My college hasn't registered on the scholarship portal
+English|51|My application was rejected because details were missing
+English|54|My old bank was absorbed by a different bank
+English|55|The status says successful but my balance has not changed
+English|59|I entered an incorrect Aadhaar in my profile
+English|60|My gender selection was refused
+Hindi|1|मैंने पुराना बैंक खाता हमेशा के लिए बंद कर दिया था
+Hindi|3|बैंक में पहचान का सत्यापन अधूरा है
+Hindi|4|अब मैं बालिग हूँ और बैंक ने फिर कागज मांगे हैं
+Hindi|6|कई साल इस्तेमाल नहीं किया तो खाता निष्क्रिय हो गया
+Hindi|11|आधार एनपीसीआई में नहीं जुड़ा है
+Hindi|12|बैंक ने मेरा खाता फ्रीज कर दिया
+Hindi|43|मेरे कॉलेज ने अभी पंजीकरण नहीं किया
+Hindi|51|जानकारी कम होने से आवेदन रद्द हुआ
+Hindi|54|मेरे बैंक का दूसरे बैंक में विलय हुआ
+Hindi|55|भुगतान सफल दिख रहा है फिर भी रकम नहीं मिली
+Hindi|59|मैंने आधार का नंबर गलत भरा
+Hindi|60|फॉर्म में लिंग का विकल्प स्वीकार नहीं हो रहा
+Marathi|1|माझे जुने खाते कायमचे बंद केले
+Marathi|3|बँकेत ओळख पडताळणी राहिली आहे
+Marathi|4|अठरा वर्षे पूर्ण झाल्यावर बँक नवीन कागदपत्रे मागते
+Marathi|6|खूप दिवस व्यवहार नसल्याने खाते निष्क्रिय झाले
+Marathi|11|बँक खात्याला आधार जोडलेला नाही
+Marathi|12|माझे खाते बँकेने गोठवले
+Marathi|43|कॉलेजने पोर्टलवर नोंदणी केलेली नाही
+Marathi|51|अपूर्ण माहितीमुळे अर्ज फेटाळला
+Marathi|54|आमची बँक दुसऱ्या बँकेत विलीन झाली
+Marathi|55|व्यवहार यशस्वी पण खात्यात रक्कम आली नाही
+Marathi|59|आधार क्रमांक चुकून वेगळा टाकला
+Marathi|60|अर्जातील लिंग चुकीचे दाखवत आहे
+Telugu|1|నా పాత బ్యాంకు ఖాతాను శాశ్వతంగా మూసేశాను
+Telugu|3|బ్యాంకులో గుర్తింపు ధృవీకరణ ఇంకా పూర్తి కాలేదు
+Telugu|4|నాకు పద్దెనిమిది ఏళ్లు నిండాక బ్యాంకు పత్రాలు అడిగింది
+Telugu|6|లావాదేవీలు లేక ఖాతా నిష్క్రియంగా మారింది
+Telugu|11|బ్యాంక్ ఖాతాకు ఆధార్ అనుసంధానం కాలేదు
+Telugu|12|బ్యాంకు నా ఖాతాను ఫ్రీజ్ చేసింది
+Telugu|43|మా కళాశాల ఇంకా నమోదు చేసుకోలేదు
+Telugu|51|వివరాలు పూర్తిగా ఇవ్వక దరఖాస్తు తిరస్కరించారు
+Telugu|54|మా బ్యాంకు మరో బ్యాంకులో కలిసిపోయింది
+Telugu|55|చెల్లింపు విజయవంతం అని ఉంది కానీ డబ్బు రాలేదు
+Telugu|59|ఆధార్ సంఖ్య తప్పుగా నమోదు చేశాను
+Telugu|60|లింగం వివరాలలో పొరపాటు వచ్చింది
+Hinglish|1|Purana khata permanently band kar diya
+Hinglish|3|Bank mein KYC complete karna reh gaya
+Hinglish|4|Minor wala account tha ab 18 ka ho gaya
+Hinglish|6|Bahut time se use nahi kiya account dormant ho gaya
+Hinglish|11|NPCI mein aadhaar seed nahi hua
+Hinglish|12|Bank ne credit freeze laga diya
+Hinglish|43|College ka registration abhi tak nahi hua
+Hinglish|51|Incomplete details ki wajah se form reject hua
+Hinglish|54|Meri bank merge ho gayi
+Hinglish|55|Payment success hai lekin balance same hai
+Hinglish|59|Aadhaar number galat daal diya
+Hinglish|60|Gender field accept nahi ho rahi

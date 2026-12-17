@@ -1,0 +1,300 @@
+English|1|I permanently shut my savings account last month
+English|3|The branch still needs my identity documents for KYC
+English|4|I just became an adult and my minor account needs new documents
+English|6|My savings account went dormant after years of no use
+English|11|NPCI mapper cannot find my Aadhaar link
+English|12|My bank has blocked all incoming credits
+English|43|My college hasn't registered on the scholarship portal
+English|51|My application was rejected because details were missing
+English|54|My old bank was absorbed by a different bank
+English|55|The status says successful but my balance has not changed
+English|59|I entered an incorrect Aadhaar in my profile
+English|60|My gender selection was refused
+Hindi|1|मैंने पुराना बैंक खाता हमेशा के लिए बंद कर दिया था
+Hindi|3|बैंक में पहचान का सत्यापन अधूरा है
+Hindi|4|अब मैं बालिग हूँ और बैंक ने फिर कागज मांगे हैं
+Hindi|6|कई साल इस्तेमाल नहीं किया तो खाता निष्क्रिय हो गया
+Hindi|11|आधार एनपीसीआई में नहीं जुड़ा है
+Hindi|12|बैंक ने मेरा खाता फ्रीज कर दिया
+Hindi|43|मेरे कॉलेज ने अभी पंजीकरण नहीं किया
+Hindi|51|जानकारी कम होने से आवेदन रद्द हुआ
+Hindi|54|मेरे बैंक का दूसरे बैंक में विलय हुआ
+Hindi|55|भुगतान सफल दिख रहा है फिर भी रकम नहीं मिली
+Hindi|59|मैंने आधार का नंबर गलत भरा
+Hindi|60|फॉर्म में लिंग का विकल्प स्वीकार नहीं हो रहा
+Marathi|1|माझे जुने खाते कायमचे बंद केले
+Marathi|3|बँकेत ओळख पडताळणी राहिली आहे
+Marathi|4|अठरा वर्षे पूर्ण झाल्यावर बँक नवीन कागदपत्रे मागते
+Marathi|6|खूप दिवस व्यवहार नसल्याने खाते निष्क्रिय झाले
+Marathi|11|बँक खात्याला आधार जोडलेला नाही
+Marathi|12|माझे खाते बँकेने गोठवले
+Marathi|43|कॉलेजने पोर्टलवर नोंदणी केलेली नाही
+Marathi|51|अपूर्ण माहितीमुळे अर्ज फेटाळला
+Marathi|54|आमची बँक दुसऱ्या बँकेत विलीन झाली
+Marathi|55|व्यवहार यशस्वी पण खात्यात रक्कम आली नाही
+Marathi|59|आधार क्रमांक चुकून वेगळा टाकला
+Marathi|60|अर्जातील लिंग चुकीचे दाखवत आहे
+Telugu|1|నా పాత బ్యాంకు ఖాతాను శాశ్వతంగా మూసేశాను
+Telugu|3|బ్యాంకులో గుర్తింపు ధృవీకరణ ఇంకా పూర్తి కాలేదు
+Telugu|4|నాకు పద్దెనిమిది ఏళ్లు నిండాక బ్యాంకు పత్రాలు అడిగింది
+Telugu|6|లావాదేవీలు లేక ఖాతా నిష్క్రియంగా మారింది
+Telugu|11|బ్యాంక్ ఖాతాకు ఆధార్ అనుసంధానం కాలేదు
+Telugu|12|బ్యాంకు నా ఖాతాను ఫ్రీజ్ చేసింది
+Telugu|43|మా కళాశాల ఇంకా నమోదు చేసుకోలేదు
+Telugu|51|వివరాలు పూర్తిగా ఇవ్వక దరఖాస్తు తిరస్కరించారు
+Telugu|54|మా బ్యాంకు మరో బ్యాంకులో కలిసిపోయింది
+Telugu|55|చెల్లింపు విజయవంతం అని ఉంది కానీ డబ్బు రాలేదు
+Telugu|59|ఆధార్ సంఖ్య తప్పుగా నమోదు చేశాను
+Telugu|60|లింగం వివరాలలో పొరపాటు వచ్చింది
+Hinglish|1|Purana khata permanently band kar diya
+Hinglish|3|Bank mein KYC complete karna reh gaya
+Hinglish|4|Minor wala account tha ab 18 ka ho gaya
+Hinglish|6|Bahut time se use nahi kiya account dormant ho gaya
+Hinglish|11|NPCI mein aadhaar seed nahi hua
+Hinglish|12|Bank ne credit freeze laga diya
+Hinglish|43|College ka registration abhi tak nahi hua
+Hinglish|51|Incomplete details ki wajah se form reject hua
+Hinglish|54|Meri bank merge ho gayi
+Hinglish|55|Payment success hai lekin balance same hai
+Hinglish|59|Aadhaar number galat daal diya
+Hinglish|60|Gender field accept nahi ho rahi
+English|2|Bank says my deposit is unclaimed
+Hindi|2|जमा पर किसी ने दावा नहीं किया
+Marathi|2|माझी ठेव बेवारस दाखवते
+Telugu|2|డిపాజిట్ ఎవరూ క్లెయిమ్ చేయలేదంటున్నారు
+Hinglish|2|mera deposit unclaimed dikha raha
+English|7|This instalment is bigger than what I can receive in one go
+Hindi|7|एक बार में इतनी रकम नहीं आ सकती
+Marathi|7|एका वेळी इतके पैसे येऊ शकत नाहीत
+Telugu|7|ఒక్కసారి ఇంత మొత్తం తీసుకోలేనన్నారు
+Hinglish|7|ek baar mein itna credit allowed nahi
+English|8|I have used up the cumulative credit ceiling
+Hindi|8|पूरे खाते की जमा सीमा भर गई
+Marathi|8|एकूण जमा रकमेची मर्यादा संपली
+Telugu|8|ఖాతా మొత్తం జమ హద్దు దాటింది
+Hinglish|8|poore saal ka account limit cross
+English|14|I submitted my fixed deposit instead of savings
+Hindi|14|मैंने बचत की जगह कर्ज वाला खाता दिया
+Marathi|14|बचत खात्याऐवजी मुदत ठेव दिली
+Telugu|14|పొదుపు బదులు రుణ ఖాతా ఇచ్చాను
+Hinglish|14|loan wale account par scholarship reject
+English|15|There is no record of this account at the branch
+Hindi|15|बैंक के रिकॉर्ड में ऐसा खाता नहीं है
+Marathi|15|बँकेच्या नोंदीत हे खातेच नाही
+Telugu|15|బ్యాంకు రికార్డులో ఖాతా లేదంటున్నారు
+Hinglish|15|bank bola aisa account hai hi nahi
+English|19|Bank spells my surname differently
+Hindi|19|बैंक में उपनाम अलग लिखा है
+Marathi|19|बँकेत माझे आडनाव वेगळे आहे
+Telugu|19|బ్యాంకులో ఇంటిపేరు వేరుగా ఉంది
+Hinglish|19|passbook aur form ke naam match nahi
+English|22|Receiving bank cannot participate in clearing
+Hindi|22|बैंक को क्लियरिंग से रोका गया
+Marathi|22|बँकेला क्लिअरिंग करण्याची परवानगी नाही
+Telugu|22|బ్యాంకుకు క్లియరింగ్ అనుమతి లేదు
+Hinglish|22|bank clearing suspend ho gaya
+English|26|The form rejects the calendar date
+Hindi|26|दिन और महीना डालने पर त्रुटि आई
+Marathi|26|दिनांक स्वीकारला जात नाही
+Telugu|26|నేను ఇచ్చిన తేదీ అంగీకరించలేదు
+Hinglish|26|form meri date accept nahi karta
+English|30|My bank unlinked Aadhaar after it worked earlier
+Hindi|30|पहले जुड़ा आधार बैंक ने हटा दिया
+Marathi|30|आधी जोडलेला आधार बँकेने काढला
+Telugu|30|ముందు ఉన్న ఆధార్ లింకును బ్యాంకు తీసేసింది
+Hinglish|30|pehle linked tha ab NPCI se hata diya
+English|33|Portal calls my UID inactive
+Hindi|33|आधार अब सक्रिय नहीं दिखता
+Marathi|33|माझा आधार सक्रिय नाही असे दाखवते
+Telugu|33|ఆధార్ యాక్టివ్ కాదంటోంది
+Hinglish|33|UID ab active nahi dikhata
+English|42|PFMS cannot recognise the name of my post office
+Hindi|42|डाकघर का नाम सूची से नहीं मिलता
+Marathi|42|टपाल कार्यालयाचे नाव यादीत नाही
+Telugu|42|పోస్టాఫీసు పేరు జాబితాలో లేదు
+Hinglish|42|bank ka naam master list mein nahi
+English|44|PFMS rejects my savings account digits
+Hindi|44|पीएफएमएस खाता नंबर स्वीकार नहीं करता
+Marathi|44|पीएफएमएसने खाते क्रमांक नाकारला
+Telugu|44|పీఎఫ్‌ఎంఎస్ ఖాతా నంబరు తిరస్కరించింది
+Hinglish|44|PFMS account no galat bata raha
+English|45|The branch IFSC is no longer active
+Hindi|45|मेरी शाखा का IFSC अब चालू नहीं है
+Marathi|45|शाखेचा IFSC बंद झाला
+Telugu|45|శాఖ IFSC పనిచేయడం లేదు
+Hinglish|45|IFSC inactive bol raha
+English|46|I chose the wrong post office branch
+Hindi|46|गलत बैंक शाखा चुनी गई
+Marathi|46|मी दुसरी शाखा निवडली
+Telugu|46|వేరే శాఖను ఎంచుకున్నాను
+Hinglish|46|branch selection wrong ho gaya
+English|49|This scholarship rejects my beneficiary category
+Hindi|49|योजना में मेरी लाभार्थी श्रेणी नहीं आती
+Marathi|49|माझा लाभार्थी प्रकार या योजनेत बसत नाही
+Telugu|49|నా లబ్ధిదారు రకం ఈ పథకానికి సరిపోదు
+Hinglish|49|scheme beneficiary type match nahi ho raha
+English|57|My IFSC points to a different bank name
+Hindi|57|IFSC दूसरे बैंक का दिख रहा है
+Marathi|57|IFSC दुसऱ्या बँकेचा दिसतो
+Telugu|57|IFSC మరో బ్యాంకును చూపిస్తోంది
+Hinglish|57|IFSC aur bank name alag hain
+Gujarati|1|મારું ખાતું બંધ કર્યું છે
+Bengali|1|আমার অ্যাকাউন্ট বন্ধ করা হয়েছে
+Informal|1|my acnt permanently closd
+Gujarati|3|કે વાય સી અધૂરું છે
+Bengali|3|কেওয়াইসি এখনও বাকি
+Informal|3|kyc documnts pendng
+Gujarati|4|હું અઢાર વર્ષનો થયો અને બેંકે કાગળો માંગ્યા
+Bengali|4|আঠারো হতেই ব্যাংক আবার নথি চেয়েছে
+Informal|4|turned eighteen minor ac needs updating
+Gujarati|6|ખાતું લાંબા સમયથી નિષ્ક્રિય છે
+Bengali|6|অনেক দিন লেনদেন না করায় অ্যাকাউন্ট নিষ্ক্রিয়
+Informal|6|dormnt savings ac
+Gujarati|11|આધાર ખાતા સાથે જોડાયેલું નથી
+Bengali|11|আধার ব্যাংকের সঙ্গে যুক্ত হয়নি
+Informal|11|npc i mapper not seeded
+Gujarati|12|બેંકે ખાતું ફ્રીઝ કર્યું
+Bengali|12|ব্যাংক আমার অ্যাকাউন্ট ফ্রিজ করেছে
+Informal|12|ac frozn credits blockd
+Gujarati|43|કોલેજની નોંધણી બાકી છે
+Bengali|43|কলেজের নিবন্ধন বাকি
+Informal|43|institut reg pending
+Gujarati|51|અધૂરી માહિતીથી અરજી નકારી
+Bengali|51|তথ্য অসম্পূর্ণ বলে আবেদন বাতিল
+Informal|51|aplication rejected incomplete info
+Gujarati|54|મારી બેંક બીજી બેંકમાં ભળી ગઈ
+Bengali|54|আমার ব্যাংক অন্য ব্যাংকের সঙ্গে মিশেছে
+Informal|54|bnk mergr issue
+Gujarati|55|સફળ બતાવે છે પણ પૈસા નથી આવ્યા
+Bengali|55|সফল দেখাচ্ছে অথচ টাকা জমা পড়েনি
+Informal|55|sucess shown no credit
+Gujarati|59|આધાર નંબર ખોટો ભર્યો
+Bengali|59|ভুল আধার নম্বর দিয়েছি
+Informal|59|adhar numbr invalid
+Gujarati|60|લિંગની પસંદગી ખોટી છે
+Bengali|60|লিঙ্গের ঘরে ভুল আছে
+Informal|60|gendr field err
+Gujarati|2|ખાતું દાવા વગરનું બતાવે છે
+Bengali|2|অ্যাকাউন্ট দাবিহীন দেখাচ্ছে
+Informal|2|deaf ac unclaimd
+Gujarati|7|એક વ્યવહાર માટે રકમ વધારે છે
+Bengali|7|একবারে এত টাকা নেওয়া যায় না
+Informal|7|single txn over cap
+Gujarati|8|કુલ જમાની મર્યાદા પૂરી થઈ
+Bengali|8|মোট জমার সীমা পেরিয়েছে
+Informal|8|total crdit cap met
+Gujarati|14|લોન ખાતું ચાલતું નથી
+Bengali|14|ঋণের অ্যাকাউন্ট গ্রহণ করছে না
+Informal|14|ppf type rejectd
+Gujarati|15|બેંકને ખાતું મળતું નથી
+Bengali|15|ব্যাংক অ্যাকাউন্ট খুঁজে পাচ্ছে না
+Informal|15|no such ac exists
+Gujarati|19|બેંકમાં નામ અલગ છે
+Bengali|19|ব্যাংকে নামের বানান আলাদা
+Informal|19|beneficary name diffrent
+Gujarati|22|બેંકનું ક્લિયરિંગ અટક્યું
+Bengali|22|ব্যাংকের ক্লিয়ারিং বন্ধ
+Informal|22|clearing suspened
+Gujarati|26|તારીખ ખોટી છે
+Bengali|26|তারিখ নিচ্ছে না
+Informal|26|invlaid date
+Gujarati|30|બેંકે આધાર લિંક દૂર કરી
+Bengali|30|ব্যাংক আগের আধার সংযোগ সরিয়েছে
+Informal|30|aadhaar de seeded by bnk
+Gujarati|33|આધાર નિષ્ક્રિય છે
+Bengali|33|আধার নিষ্ক্রিয় দেখাচ্ছে
+Informal|33|uid inactiv
+Gujarati|42|ટપાલ કચેરીનું નામ ખોટું છે
+Bengali|42|ডাকঘরের নাম ভুল
+Informal|42|post offce name err
+Gujarati|44|ખાતા નંબરને નકાર્યો
+Bengali|44|অ্যাকাউন্ট নম্বর মানছে না
+Informal|44|pfms ac no invalid
+Gujarati|45|IFSC સક્રિય નથી
+Bengali|45|IFSC সক্রিয় নয়
+Informal|45|ifsc inactiv
+Gujarati|46|ખોટી શાખા પસંદ કરી
+Bengali|46|ভুল শাখা বেছেছি
+Informal|46|brnch incorrect
+Gujarati|49|લાભાર્થી વર્ગ યોજના સાથે મેળ ખાતો નથી
+Bengali|49|প্রকল্পে সুবিধাভোগীর ধরন মিলছে না
+Informal|49|beneficary typ wrong scheme
+Gujarati|57|IFSC બીજી બેંકનો છે
+Bengali|57|IFSC অন্য ব্যাংকের
+Informal|57|ifsc bank nm mismatch
+Challenge|12|They let me log in but have put a freeze on deposits
+Challenge|1|I shut down this account last summer
+Challenge|4|They want fresh paperwork since I am no longer a minor
+Challenge|3|My identity check at the branch remains unfinished
+Challenge|6|I stopped using my account for years and now it sleeps
+Challenge|11|There is no entry for my Aadhaar in the payment mapper
+Challenge|43|My school has yet to sign up for disbursement
+Challenge|51|They rejected the form for leaving fields empty
+Challenge|54|Two lenders became one and the old one disappeared
+Challenge|55|The portal says paid but the statement shows nothing
+Challenge|59|One digit of my Aadhaar was entered incorrectly
+Challenge|60|The portal complains about the gender option
+Challenge|19|Recipient and passbook spellings disagree
+Challenge|30|The branch deleted the existing Aadhaar mapping
+Challenge|45|My forms branch routing code has expired
+Challenge|57|The routing code references the wrong lender
+Ambiguous|clarify|Scholarship help
+Ambiguous|clarify|Where is my scholarship
+Ambiguous|clarify|My application is stuck
+Ambiguous|clarify|I need help with a payment
+Ambiguous|clarify|Nothing has arrived yet
+Ambiguous|clarify|My status changed
+Ambiguous|clarify|My transfer failed
+Ambiguous|clarify|Bank problem
+Ambiguous|clarify|I need help with my account
+Ambiguous|clarify|Scholarship approved but unpaid
+Ambiguous|clarify|I have an error
+Ambiguous|clarify|Payment delayed
+Ambiguous|clarify|पैसे नहीं आए
+Ambiguous|clarify|मेरी छात्रवृत्ति कहाँ है
+Ambiguous|clarify|भुगतान नहीं हुआ
+Ambiguous|clarify|मेरा आवेदन अटका है
+Ambiguous|clarify|मदद चाहिए
+Ambiguous|clarify|शिष्यवृत्ती आली नाही
+Ambiguous|clarify|अर्जाची स्थिती काय
+Ambiguous|clarify|पैसे आले नाहीत
+Ambiguous|clarify|बँकेचा प्रश्न आहे
+Ambiguous|clarify|मदत हवी
+Ambiguous|clarify|డబ్బు రాలేదు
+Ambiguous|clarify|స్కాలర్‌షిప్ ఎక్కడ ఉంది
+Ambiguous|clarify|దరఖాస్తు ఆగింది
+Ambiguous|clarify|సహాయం కావాలి
+Ambiguous|clarify|Paise nahi aaye
+Ambiguous|clarify|Scholarship kab milegi
+Ambiguous|clarify|Form stuck hai
+Ambiguous|clarify|Payment ka issue hai
+Unrelated|outside|How do I cook biryani
+Unrelated|outside|Book a railway ticket
+Unrelated|outside|Who won the cricket match
+Unrelated|outside|What is the capital of Brazil
+Unrelated|outside|Tell me a joke
+Unrelated|outside|Write Python code
+Unrelated|outside|What is the weather
+Unrelated|outside|Movie timings
+Unrelated|outside|Recommend a song
+Unrelated|outside|Find hotels
+Unrelated|outside|Flight prices
+Unrelated|outside|Show football scores
+Unrelated|outside|Tell a bedtime story
+Unrelated|outside|How to bake bread
+Unrelated|outside|Translate this poem
+Unrelated|outside|What is photosynthesis
+Unrelated|outside|Teach me chess
+Unrelated|outside|Where is the moon
+Unrelated|outside|Buy a laptop
+Unrelated|outside|Explain gravity
+Unrelated|outside|आज का मौसम
+Unrelated|outside|ट्रेन का टिकट
+Unrelated|outside|क्रिकेट किसने जीता
+Unrelated|outside|गाना सुनाओ
+Unrelated|outside|चहा कसा बनवायचा
+Unrelated|outside|आज पाऊस पडेल का
+Unrelated|outside|సినిమా టికెట్లు
+Unrelated|outside|రైలు సమయం
+Unrelated|outside|Aaj ka weather
+Unrelated|outside|Pizza recipe
