@@ -1,8 +1,9 @@
-"""V5 unit and regression tests. Requires no PARAM_API_KEY."""
+"""V6.1 unit and regression tests. Requires no PARAM_API_KEY."""
 import json
 import sys
 import tempfile
 import threading
+import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -14,7 +15,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 import app
 import retrieval
 
-# 1. Data & reference integrity
+# 1. Data & reference integrity (24-slot registry with zero Hindi clones or '(Bengali)' placeholders)
 assert len(app.ROWS) == 28
 assert len(app.ACTIONS) == 28
 assert sum(len(x) for x in app.REFS.values()) == 48
@@ -23,28 +24,56 @@ assert len(set(i for x in app.REFS.values() for i in x)) == 48
 v5 = json.loads((ROOT / 'src' / 'data_v5.json').read_text(encoding='utf8'))
 assert len(v5['groups']) == 4
 assert len(v5['issues']) == 28
+for g in v5['groups']:
+    for field in ('labels', 'descs'):
+        assert len(g[field]) == 24
+        assert all(isinstance(g[field][i], str) and g[field][i].strip() for i in range(4))
+        assert all(g[field][i] == '' for i in range(4, 24))
+
 for r in app.ROWS:
     iid = r[0]
     item = v5['issues'][iid]
     assert item['dest'] == r[1]
     for field in ('titles', 'explanations', 'actions', 'contact', 'questions'):
-        assert len(item[field]) == 24 and all(isinstance(x, str) and x.strip() for x in item[field])
+        arr = item[field]
+        assert len(arr) == 24
+        assert all(isinstance(arr[i], str) and arr[i].strip() for i in range(4))
+        assert '(Bengali)' not in arr[4]
+        assert arr[4] != arr[1]
+        assert all(arr[i] == '' for i in range(5, 24)), f'Unexpected clone in {iid}.{field}[5..23]'
     assert len(item['steps']) == 3 and all(len(s) == 24 for s in item['steps'])
+    assert all(s[i].strip() for s in item['steps'] for i in range(4))
+    assert all(s[i] == '' for s in item['steps'] for i in range(4, 24))
     assert len(item['checklist']) == 3 and all(len(c) == 24 for c in item['checklist'])
+    assert all(c[i].strip() for c in item['checklist'] for i in range(4))
+    assert all(c[i] == '' for c in item['checklist'] for i in range(4, 24))
     assert len(item['related']) >= 2
 
-# 2. Multi-vector facet construction & deterministic scoring
+# 2. Multi-vector facet construction, Issue #4 trusted bypass, and strict user guard preservation
 facets = retrieval.build_multivector_texts(app.ROWS, app.ACTIONS)
 assert len(facets) == 28
 assert all(set(f.keys()) == {'id', 'en', 'indic', 'cues'} for f in facets)
+f4 = next(f for f in facets if f['id'] == '4')
+assert '18' in f4['indic'] and '१८' in f4['indic']
+assert f4['indic'] in app.TRUSTED_FACETS
 
-def fake_embed(text, stage=''):
+with patch.object(app, 'LIVE', True), patch.object(app, 'KEY', 'test_dummy_key'), patch.object(app, 'request_vector', return_value=[0.1] * 2048):
+    # Trusted Issue #4 facet (>2 digits) must succeed
+    vec4 = app.embed(f4['indic'], 'Guide facet', trusted=True)
+    assert len(vec4) == 2048
+    # Untrusted user input with >2 digits or phone numbers MUST still be rejected
+    try:
+        app.embed('My mobile is 9876543210', 'Search query', trusted=False)
+        raise AssertionError('Expected ValueError for untrusted user PII')
+    except ValueError:
+        pass
+
+def fake_embed(text, stage='', trusted=False):
     vec = [0.0] * 2048
     for idx, f in enumerate(facets):
         if text in (f['en'], f['indic'], f['cues']):
             vec[idx] = 1.0
             return vec
-    # Query 'freeze' points to row index 5 (id '12')
     vec[5] = 1.0
     return vec
 
@@ -61,7 +90,7 @@ assert cache.get('k1') is None
 cache.put('k1', [1.0])
 cache.put('k2', [2.0])
 assert cache.get('k1') == [1.0]
-cache.put('k3', [3.0]) # evicts k2
+cache.put('k3', [3.0])
 assert cache.get('k2') is None
 assert cache.stats()['hits'] == 1 and cache.stats()['misses'] == 2
 
@@ -71,7 +100,15 @@ assert dec == 'clarify' and reason == 'below_clarify_threshold'
 dec2, reason2 = retrieval.decision_with_reason('My account is frozen', [('12', 0.75), ('6', 0.50)], True, app.PATTERNS, th)
 assert dec2 == 'match' and reason2 == 'confident_match'
 
-# 4. Real V3 evaluation analytics & cross-language consistency
+# 4. Language detection regressions (danda punctuation, Ol Chiki, Meetei Mayek, Hinglish vs English)
+assert retrieval.detect_language('আমার ব্যাংক অ্যাকাউন্টটি ফ্রিজ করা হয়েছে।') == 4
+assert retrieval.detect_language('মোৰ বেংক একাউণ্ট বন্ধ হৈছে।') == 11
+assert retrieval.detect_language('ᱤᱧᱟᱜ ᱵᱮᱸᱠ ᱠᱷᱟᱛᱟ ᱵᱚᱱᱫᱚ ᱟᱠᱟᱱᱟ') == 22
+assert retrieval.detect_language('ঐগী বেঙ্ক একাউন্ট থিংজিল্লে') == 19
+assert retrieval.detect_language('mera bank account freeze ho gaya hai') == 23
+assert retrieval.detect_language('My scholarship bank account is frozen') == 0
+
+# 5. Real V3 evaluation analytics & cross-language consistency
 p_v3 = json.loads((ROOT / 'evaluation' / 'param2.json').read_text(encoding='utf8'))
 k_v3 = json.loads((ROOT / 'evaluation' / 'keyword.json').read_text(encoding='utf8'))
 ana_p = retrieval.compute_eval_analytics(p_v3, app.ROWS)
@@ -81,9 +118,10 @@ assert sum(sum(row_dict.values()) for row_dict in ana_p['destConfusion'].values(
 cl_p = retrieval.cross_language_consistency(p_v3['results'], app.ROWS)
 assert cl_p['issuesEvaluated'] == 28 and cl_p['unanimousTop1'] > 0
 
-# 5. Page generation, offline preview, PWA assets, and HTTP handler smoke test
+# 6. Page generation, offline preview, PWA assets, and HTTP handler regression tests
 offline_html = app.page(True)
 assert b'HaqSetu Pocket Pass' in offline_html
+assert b'HAQSETU_I18N' in offline_html
 assert b'manifest.webmanifest' in offline_html
 for pwa_file in ('index.html', 'manifest.webmanifest', 'sw.js', 'icon.svg', 'pwa-192.png', 'pwa-512.png', 'apple-touch-icon.png'):
     assert (ROOT / 'docs' / pwa_file).exists(), f'Missing docs/{pwa_file}'
@@ -96,6 +134,8 @@ with tempfile.TemporaryDirectory() as t, patch.object(app, 'ROOT', Path(t)), pat
     try:
         with urllib.request.urlopen(f'http://127.0.0.1:{port}/health', timeout=5) as r:
             assert json.load(r)['ok'] is True
+
+        # Relevant query -> match
         req = urllib.request.Request(
             f'http://127.0.0.1:{port}/search',
             data=json.dumps({'q': 'account frozen', 'includeDiagnostics': True}).encode(),
@@ -106,15 +146,40 @@ with tempfile.TemporaryDirectory() as t, patch.object(app, 'ROOT', Path(t)), pat
             assert res['decision'] == 'match'
             assert res['keyword'][0][0] == '12'
             assert res['diagnostics']['mode'] == 'keyword'
-        ev_req = urllib.request.Request(
-            f'http://127.0.0.1:{port}/event',
-            data=json.dumps({'event': 'pocket_pass'}).encode(),
-            headers={'Content-Type': 'application/json'}
-        )
-        with urllib.request.urlopen(ev_req, timeout=5) as r:
-            assert json.load(r)['pocket_pass'] == 1
+
+        # Unrelated queries -> outside (zero false scholarship recommendations)
+        for unrelated in ('How many planets orbit the sun?', 'How can I learn to play guitar?', 'Best biryani recipe'):
+            u_req = urllib.request.Request(
+                f'http://127.0.0.1:{port}/search',
+                data=json.dumps({'q': unrelated}).encode(),
+                headers={'Content-Type': 'application/json'}
+            )
+            with urllib.request.urlopen(u_req, timeout=5) as r:
+                u_res = json.load(r)
+                assert u_res['decision'] == 'outside', f'Expected outside for {unrelated!r}, got {u_res}'
+
+        # Counters accept lang-0..lang-23 and reject lang-24
+        for li in (0, 4, 19, 22, 23):
+            ev_req = urllib.request.Request(
+                f'http://127.0.0.1:{port}/event',
+                data=json.dumps({'event': f'lang-{li}'}).encode(),
+                headers={'Content-Type': 'application/json'}
+            )
+            with urllib.request.urlopen(ev_req, timeout=5) as r:
+                assert json.load(r)[f'lang-{li}'] == 1
+
+        try:
+            bad_req = urllib.request.Request(
+                f'http://127.0.0.1:{port}/event',
+                data=json.dumps({'event': 'lang-24'}).encode(),
+                headers={'Content-Type': 'application/json'}
+            )
+            urllib.request.urlopen(bad_req, timeout=5)
+            raise AssertionError('Expected HTTP 400 for lang-24')
+        except urllib.error.HTTPError as exc:
+            assert exc.code == 400
     finally:
         srv.shutdown()
         srv.server_close()
 
-print('V5 unit, multi-vector, cache, diagnostics, analytics, PWA, and HTTP handler tests passed')
+print('V6.1 unit, 24-lang registry, trusted multi-vector, detection, offline scope, counters, and HTTP handler tests passed')

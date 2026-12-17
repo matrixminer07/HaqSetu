@@ -1,6 +1,31 @@
-/* HaqSetu V5 · Pocket Pass & Local Progress Tracker (stores issue IDs & completion states only; never query text) */
+/* HaqSetu V6.1 · Pocket Pass & Local Progress Tracker (24-language safe registry; stores issue IDs & completion states only) */
 const PROGRESS_KEY = 'haqsetu_v5_progress';
-const LANG_NAMES = ['English', 'हिन्दी (Hindi)', 'मराठी (Marathi)', 'తెలుగు (Telugu)'];
+
+function _i18n() {
+  return (typeof HAQSETU_I18N !== 'undefined') ? HAQSETU_I18N : null;
+}
+
+function _normLang(idx, fallback = 0) {
+  const n = Number(idx);
+  const reg = _i18n();
+  const max = reg ? reg.LANGUAGES.length - 1 : 23;
+  if (!Number.isInteger(n) || n < 0 || n > max) return fallback;
+  return n;
+}
+
+function _langDisplayName(idx) {
+  const reg = _i18n();
+  if (reg) return reg.langName(idx);
+  return 'Language #' + _normLang(idx);
+}
+
+function _escPocket(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 function loadProgress() {
   try {
@@ -19,7 +44,9 @@ function loadProgress() {
         }
       }
     }
-    const staffLang = parsed && parsed.prefs && Number.isInteger(parsed.prefs.staffLang) ? Math.min(3, Math.max(0, parsed.prefs.staffLang)) : 2;
+    const staffLang = (parsed && parsed.prefs && Number.isInteger(parsed.prefs.staffLang))
+      ? _normLang(parsed.prefs.staffLang, 2)
+      : 2;
     return { saved, prefs: { staffLang } };
   } catch {
     return { saved: {}, prefs: { staffLang: 2 } };
@@ -72,7 +99,7 @@ function setIssueStatus(id, status) {
 
 function setStaffLangPref(staffLang) {
   const st = loadProgress();
-  st.prefs.staffLang = Math.min(3, Math.max(0, Number(staffLang) || 0));
+  st.prefs.staffLang = _normLang(staffLang, 2);
   saveProgress(st);
   return st;
 }
@@ -90,43 +117,66 @@ function renderPocketPass(ctx) {
   root.replaceChildren();
   if (!rowObj || !v5Issue) return;
 
+  const reg = _i18n();
   const progress = loadProgress();
-  let sLang = Number.isInteger(studentLangInit) ? studentLangInit : 0;
-  let oLang = progress.prefs.staffLang;
-  if (oLang === sLang && sLang === 0) oLang = 2; // Default helpful pair EN <-> Marathi in Maharashtra
+  let sLang = _normLang(studentLangInit, 0);
+  let oLang = _normLang(progress.prefs.staffLang, 2);
+  if (oLang === sLang && sLang === 0) oLang = 2; // Helpful default EN <-> Marathi in Maharashtra
 
   const pass = document.createElement('section');
   pass.className = 'pocketPass';
   pass.setAttribute('aria-label', 'HaqSetu Pocket Pass');
 
-  const greetOfficer = [
-    'Hello, my MahaDBT scholarship payment showed this status. Could you please help check this?',
-    'नमस्ते, मेरी MahaDBT छात्रवृत्ति के भुगतान में यह स्थिति दिखी है। कृपया इसे जाँचने में मदद करें।',
-    'नमस्कार, माझ्या MahaDBT शिष्यवृत्ती देयकात ही स्थिती दिसत आहे. कृपया ती तपासण्यास मदत कराल का?',
-    'నమస్కారం, నా MahaDBT స్కాలర్‌షిప్ చెల్లింపులో ఈ స్థితి కనిపించింది. దయచేసి దీన్ని తనిఖీ చేయగలరా?'
-  ];
-  const destLabel = [
-    { Bank: 'Bank branch', College: 'College scholarship desk', Profile: 'MahaDBT portal profile' },
-    { Bank: 'बैंक शाखा', College: 'कॉलेज छात्रवृत्ति डेस्क', Profile: 'MahaDBT पोर्टल प्रोफ़ाइल' },
-    { Bank: 'बँक शाखा', College: 'महाविद्यालय शिष्यवृत्ती कक्ष', Profile: 'MahaDBT पोर्टल प्रोफाइल' },
-    { Bank: 'బ్యాంకు శాఖ', College: 'కళాశాల స్కాలర్‌షిప్ డెస్క్', Profile: 'MahaDBT పోర్టల్ ప్రొఫైల్' }
-  ];
+  function pickArr(arr, idx) {
+    if (reg) return reg.pick(arr, idx);
+    const candidate = Array.isArray(arr) ? arr[idx] : '';
+    if (typeof candidate === 'string' && candidate.trim()) return { text: candidate, fallback: false };
+    const en = Array.isArray(arr) && typeof arr[0] === 'string' ? arr[0] : '';
+    return { text: en, fallback: idx !== 0 && Boolean(en) };
+  }
+
+  function resolveField(field, idx) {
+    return pickArr(v5Issue[field], idx);
+  }
+
+  function getDest(idx) {
+    if (reg) return reg.destLabel(v5Issue.dest, idx);
+    return { text: v5Issue.dest || 'Office', fallback: false };
+  }
+
+  function getGreet(idx) {
+    if (reg) return reg.greetOfficer(idx);
+    return { text: 'Hello, my MahaDBT scholarship payment showed this status. Could you please help check this?', fallback: idx !== 0 };
+  }
+
+  function getOfficerHeader(idx) {
+    if (reg) return reg.showToOfficerLabel(idx);
+    return { text: 'Show to officer', fallback: idx !== 0 };
+  }
 
   function buildPlainText() {
     const refText = 'MahaDBT FAQ #' + refsList.join(', #');
+    const sDest = getDest(sLang).text;
+    const oDest = getDest(oLang).text;
+    const sTitle = resolveField('titles', sLang).text;
+    const sExp = resolveField('explanations', sLang).text;
+    const sQ = resolveField('questions', sLang).text;
+    const oTitle = resolveField('titles', oLang).text;
+    const oAct = resolveField('actions', oLang).text;
+    const oQ = resolveField('questions', oLang).text;
     return [
       'HaqSetu Pocket Pass · ' + refText,
-      'Office: ' + destLabel[sLang][v5Issue.dest] + ' / ' + destLabel[oLang][v5Issue.dest],
+      'Office: ' + sDest + ' / ' + oDest,
       '',
-      '[' + LANG_NAMES[sLang] + ']',
-      v5Issue.titles[sLang],
-      v5Issue.explanations[sLang],
-      'Question: ' + v5Issue.questions[sLang],
+      '[' + _langDisplayName(sLang) + ']',
+      sTitle,
+      sExp,
+      'Question: ' + sQ,
       '',
-      '[' + LANG_NAMES[oLang] + ']',
-      greetOfficer[oLang],
-      v5Issue.titles[oLang] + ': ' + v5Issue.actions[oLang],
-      'Question: ' + v5Issue.questions[oLang],
+      '[' + _langDisplayName(oLang) + ']',
+      getGreet(oLang).text,
+      oTitle + ': ' + oAct,
+      'Question: ' + oQ,
       '',
       'Official source: ' + sourceUrl
     ].join('\n');
@@ -134,10 +184,29 @@ function renderPocketPass(ctx) {
 
   function draw() {
     pass.replaceChildren();
+    const sMeta = reg ? reg.langMeta(sLang) : { code: 'en', rtl: false };
+    const oMeta = reg ? reg.langMeta(oLang) : { code: 'mr', rtl: false };
+
+    const sTitle = resolveField('titles', sLang);
+    const sExp = resolveField('explanations', sLang);
+    const sQ = resolveField('questions', sLang);
+    const sDest = getDest(sLang);
+
+    const oGreet = getGreet(oLang);
+    const oHead = getOfficerHeader(oLang);
+    const oTitle = resolveField('titles', oLang);
+    const oAct = resolveField('actions', oLang);
+    const oQ = resolveField('questions', oLang);
+
+    const sHasFallback = sTitle.fallback || sExp.fallback || sQ.fallback || sDest.fallback;
+    const oHasFallback = oGreet.fallback || oHead.fallback || oTitle.fallback || oAct.fallback || oQ.fallback;
+
     const header = document.createElement('div');
     header.className = 'line pocketHeader';
     const titleBox = document.createElement('div');
-    titleBox.innerHTML = '<div class="eyebrow">HaqSetu Pocket Pass · ' + destLabel[sLang][v5Issue.dest] + ' · MahaDBT #' + refsList.join(', #') + '</div><h3>' + t('Bilingual assistance card', 'द्विभाषी सहायता कार्ड', 'द्विभाषिक मदत कार्ड', 'ద్విభాషా సహాయ కార్డు') + '</h3>';
+    titleBox.innerHTML =
+      '<div class="eyebrow">HaqSetu Pocket Pass · ' + _escPocket(sDest.text) + ' · MahaDBT #' + _escPocket(refsList.join(', #')) + '</div>' +
+      '<h3>' + _escPocket(t('Bilingual assistance card', 'द्विभाषी सहायता कार्ड', 'द्विभाषिक मदत कार्ड', 'ద్విభాషా సహాయ కార్డు')) + '</h3>';
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'noprint';
@@ -152,13 +221,14 @@ function renderPocketPass(ctx) {
     const langRow = document.createElement('div');
     langRow.className = 'pocketLangRow noprint';
 
+    const allLangs = reg ? reg.LANGUAGES : [{ idx: 0 }, { idx: 1 }, { idx: 2 }, { idx: 3 }];
     function makeLangPicker(labelText, value, onChange) {
       const lbl = document.createElement('label');
       lbl.textContent = labelText;
       const sel = document.createElement('select');
-      LANG_NAMES.forEach((n, idx) => sel.add(new Option(n, String(idx))));
-      sel.value = String(value);
-      sel.onchange = () => onChange(Number(sel.value));
+      allLangs.forEach((_, idx) => sel.add(new Option(_langDisplayName(idx), String(idx))));
+      sel.value = String(_normLang(value, 0));
+      sel.onchange = () => onChange(_normLang(sel.value, 0));
       lbl.append(sel);
       return lbl;
     }
@@ -169,27 +239,40 @@ function renderPocketPass(ctx) {
     );
     pass.append(langRow);
 
+    if (sHasFallback || oHasFallback) {
+      const fb = document.createElement('div');
+      fb.className = 'fallbackBanner pocketFallbackBanner';
+      fb.setAttribute('role', 'status');
+      const parts = [];
+      if (sHasFallback) parts.push(_langDisplayName(sLang));
+      if (oHasFallback && oLang !== sLang) parts.push(_langDisplayName(oLang));
+      fb.textContent = 'English fallback active on card fields where translations are not yet complete (' + parts.join(' & ') + ').';
+      pass.append(fb);
+    }
+
     const cols = document.createElement('div');
     cols.className = 'pocketCols';
 
     const left = document.createElement('div');
     left.className = 'pocketCol';
-    left.lang = ['en', 'hi', 'mr', 'te'][sLang];
+    left.lang = sMeta.code;
+    left.dir = sMeta.rtl ? 'rtl' : 'ltr';
     left.innerHTML =
-      '<div class="eyebrow">' + t('For you', 'आपके लिए', 'तुमच्यासाठी', 'మీ కోసం') + ' · ' + LANG_NAMES[sLang] + '</div>' +
-      '<h4>' + v5Issue.titles[sLang] + '</h4>' +
-      '<p>' + v5Issue.explanations[sLang] + '</p>' +
-      '<p class="pocketQuestion">' + v5Issue.questions[sLang] + '</p>';
+      '<div class="eyebrow">' + _escPocket(t('For you', 'आपके लिए', 'तुमच्यासाठी', 'మీ కోసం')) + ' · ' + _escPocket(_langDisplayName(sLang)) + (sHasFallback ? ' · English fallback' : '') + '</div>' +
+      '<h4>' + _escPocket(sTitle.text) + '</h4>' +
+      '<p>' + _escPocket(sExp.text) + '</p>' +
+      '<p class="pocketQuestion">' + _escPocket(sQ.text) + '</p>';
 
     const right = document.createElement('div');
     right.className = 'pocketCol staffCol';
-    right.lang = ['en', 'hi', 'mr', 'te'][oLang];
+    right.lang = oMeta.code;
+    right.dir = oMeta.rtl ? 'rtl' : 'ltr';
     right.innerHTML =
-      '<div class="eyebrow">' + ['Show to officer', 'अधिकारी को दिखाएँ', 'अधिकाऱ्याला दाखवा', 'అధికారికి చూపించండి'][oLang] + ' · ' + LANG_NAMES[oLang] + '</div>' +
-      '<p>' + greetOfficer[oLang] + '</p>' +
-      '<h4>' + v5Issue.titles[oLang] + '</h4>' +
-      '<p>' + v5Issue.actions[oLang] + '</p>' +
-      '<p class="pocketQuestion">' + v5Issue.questions[oLang] + '</p>';
+      '<div class="eyebrow">' + _escPocket(oHead.text) + ' · ' + _escPocket(_langDisplayName(oLang)) + (oHasFallback ? ' · English fallback' : '') + '</div>' +
+      '<p>' + _escPocket(oGreet.text) + '</p>' +
+      '<h4>' + _escPocket(oTitle.text) + '</h4>' +
+      '<p>' + _escPocket(oAct.text) + '</p>' +
+      '<p class="pocketQuestion">' + _escPocket(oQ.text) + '</p>';
 
     cols.append(left, right);
     pass.append(cols);
@@ -234,7 +317,7 @@ function renderPocketPass(ctx) {
       const txt = buildPlainText();
       if (navigator.share) {
         try {
-          await navigator.share({ title: 'HaqSetu Pocket Pass · ' + v5Issue.titles[sLang], text: txt });
+          await navigator.share({ title: 'HaqSetu Pocket Pass · ' + sTitle.text, text: txt });
           return;
         } catch {
           // User cancelled or share unsupported in context; fall back to copy

@@ -14,7 +14,7 @@ body{
   margin:0;
   color:var(--ink);
   background:var(--ivory);
-  font:15px/1.6 "Noto Sans","Noto Sans Devanagari","Noto Sans Telugu","Segoe UI",system-ui,-apple-system,sans-serif;
+  font:15px/1.6 "Noto Sans","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Telugu","Noto Sans Gujarati","Noto Sans Tamil","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Gurmukhi","Noto Sans Oriya","Noto Sans Ol Chiki","Noto Sans Meetei Mayek","Noto Naskh Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
 }
 button,select,input{font:inherit;color:inherit}
 button,select{
@@ -99,7 +99,11 @@ nav a{
   border-color:var(--deep);
 }
 .primary:hover{background:#00745d}
-.headerActions{flex-shrink:0}
+.headerActions{
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:8px;
+}
 .hero{
   background:linear-gradient(115deg,#e2f2e9,#f1f5df);
   border-radius:24px;
@@ -426,8 +430,14 @@ h3{font-size:18.5px;letter-spacing:-0.3px}
   padding:16px;
   z-index:200;
 }
-.modalCard{max-width:420px;width:100%}
-.modalCard p{margin:12px 0 18px}
+.modalCard{
+  max-width:460px;
+  width:100%;
+  max-height:90vh;
+  overflow-y:auto;
+}
+.grievanceCard,.glossaryCard,.verifyCard{max-width:680px}
+.modalCard p{margin:10px 0 14px}
 
 /* Judge & Institution Dashboards */
 .pair{grid-template-columns:1.15fr 1fr}
@@ -598,20 +608,44 @@ footer{border-top:1px solid var(--edge);padding:24px 0;margin-top:42px}
   .answer:before{content:"HaqSetu V5 · MahaDBT Scholarship Guidance";display:block;font:20px Georgia,serif;margin-bottom:14px;color:#075747}
 }
 
+.headerBar{flex-wrap:wrap}
+@media(max-width:700px){
+  .headerBar{padding:10px 0;gap:10px}
+  .headerActions{width:100%;justify-content:flex-start}
+  .headerActions button,.headerActions select{flex:1 1 auto;min-width:120px}
+  .detectedLangBanner{flex-direction:column;align-items:flex-start;gap:8px}
+}
+
 .detectedLangBanner{
   background:#e5f6f0;
   border:1px solid #bcead8;
   color:#06483b;
   padding:10px 18px;
   border-radius:10px;
-  margin:10px auto 18px;
+  margin:10px auto 14px;
   width:92%;
   max-width:1160px;
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
   font-size:13.5px;
   font-weight:600;
+}
+.fallbackBanner{
+  background:#fff4df;
+  border:1px solid #ebd09f;
+  color:#5b390c;
+  padding:10px 16px;
+  border-radius:10px;
+  margin:8px auto 16px;
+  font-size:13.5px;
+  font-weight:600;
+}
+.pocketFallbackBanner{
+  margin:0 0 14px;
+  width:100%;
 }
 .linkBtn{
   background:none;
@@ -619,8 +653,154 @@ footer{border-top:1px solid var(--edge);padding:24px 0;margin-top:42px}
   color:var(--deep);
   cursor:pointer;
   text-decoration:underline;
-  padding:0;
+  padding:4px 2px;
   min-height:auto;
   font-weight:700;
+}
+
+/* V6.1 Grievance, Glossary & Source Verification Modals */
+.grievanceFormGrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:14px;
+}
+@media(max-width:640px){
+  .grievanceFormGrid{grid-template-columns:1fr}
+}
+.formGroup{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.formGroup label{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--hint);
+}
+.formGroup input,.formGroup select{
+  width:100%;
+  border:1px solid #abcbbf;
+  border-radius:10px;
+  padding:9px 12px;
+  background:#fff;
+  font-size:14.5px;
+  min-height:42px;
+}
+.letterPreview{
+  margin:0;
+  padding:14px 16px;
+  border:1px solid var(--edge);
+  border-radius:12px;
+  background:#f8fbf9;
+  color:var(--ink);
+  font:13.5px/1.6 "Noto Sans","Noto Sans Devanagari","Noto Sans Telugu","Segoe UI",system-ui,sans-serif;
+  white-space:pre-wrap;
+  word-break:break-word;
+  max-height:240px;
+  overflow-y:auto;
+}
+.modalStatus:not(:empty){
+  margin-top:10px;
+  padding:8px 12px;
+  border-radius:8px;
+  background:#e7f5ed;
+  border:1px solid #b5dec9;
+  color:#075747;
+  font-size:13.5px;
+  font-weight:600;
+}
+.glossaryList{
+  display:grid;
+  gap:10px;
+  margin-top:8px;
+}
+.glossaryItem{
+  border:1px solid var(--edge);
+  border-radius:12px;
+  padding:12px 14px;
+  background:#f8fbf9;
+}
+.glossaryItem b{
+  display:block;
+  color:var(--deep);
+  margin-bottom:4px;
+}
+.glossaryItem p{margin:0;font-size:14px}
+.verificationInfo{
+  border:1px solid var(--edge);
+  border-radius:12px;
+  padding:12px 14px;
+  background:#f8fbf9;
+  margin-bottom:14px;
+}
+.verificationInfo p{margin:6px 0;font-size:13.5px;color:var(--ink)}
+.verifyTableWrap{
+  max-height:260px;
+  overflow-y:auto;
+  border:1px solid var(--edge);
+  border-radius:10px;
+}
+
+/* Simple Mode (low-literacy / larger targets) */
+body.simple-mode{
+  font-size:18px;
+  line-height:1.75;
+}
+body.simple-mode button,
+body.simple-mode select,
+body.simple-mode input{
+  min-height:52px;
+  font-size:16.5px;
+}
+body.simple-mode .hero{min-height:220px}
+body.simple-mode #art,
+body.simple-mode .journeyBar{display:none}
+body.simple-mode .resGrid,
+body.simple-mode .pocketCols{grid-template-columns:1fr}
+body.simple-mode .tiles,
+body.simple-mode .groupGrid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+body.simple-mode .stepList li{padding:8px 0;font-size:17px}
+
+/* Accessible High-Contrast Mode */
+body.high-contrast{
+  --ivory:#ffffff;
+  --surface:#ffffff;
+  --ink:#000000;
+  --hint:#1a1a1a;
+  --edge:#000000;
+  --deep:#00382e;
+  --green:#004d3f;
+  background:#ffffff;
+  color:#000000;
+}
+body.high-contrast .panel,
+body.high-contrast button,
+body.high-contrast select,
+body.high-contrast input,
+body.high-contrast .resBlock,
+body.high-contrast .glossaryItem,
+body.high-contrast .verificationInfo,
+body.high-contrast .letterPreview,
+body.high-contrast .pocketCol,
+body.high-contrast .fallbackBanner,
+body.high-contrast .detectedLangBanner{
+  border:2px solid #000000;
+  color:#000000;
+  background:#ffffff;
+}
+body.high-contrast .primary,
+body.high-contrast .active,
+body.high-contrast .groupCard.active,
+body.high-contrast .metric:first-child{
+  background:#000000;
+  color:#ffffff;
+  border-color:#000000;
+}
+body.high-contrast .groupCard.active small,
+body.high-contrast .metric:first-child small{color:#ffffff}
+body.high-contrast :focus-visible{
+  outline:4px solid #ffbf00;
+  outline-offset:2px;
 }
 

@@ -26,35 +26,20 @@ for (const x of [213, 463]) {
   }
 }
 
-const LANGUAGES = [
-  { code: 'en', name: 'English', native: 'English', rtl: false },
-  { code: 'hi', name: 'Hindi', native: 'हिन्दी', rtl: false },
-  { code: 'mr', name: 'Marathi', native: 'मराठी', rtl: false },
-  { code: 'te', name: 'Telugu', native: 'తెలుగు', rtl: false },
-  { code: 'bn', name: 'Bengali', native: 'বাংলা', rtl: false },
-  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', rtl: false },
-  { code: 'ta', name: 'Tamil', native: 'தமிழ்', rtl: false },
-  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', rtl: false },
-  { code: 'ml', name: 'Malayalam', native: 'മലയാളം', rtl: false },
-  { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ', rtl: false },
-  { code: 'or', name: 'Odia', native: 'ଓଡ଼ିଆ', rtl: false },
-  { code: 'as', name: 'Assamese', native: 'অসমীয়া', rtl: false },
-  { code: 'ur', name: 'Urdu', native: 'اردو', rtl: true },
-  { code: 'ks', name: 'Kashmiri', native: 'कॉशुर', rtl: true },
-  { code: 'sd', name: 'Sindhi', native: 'سنڌي', rtl: true },
-  { code: 'sa', name: 'Sanskrit', native: 'संस्कृतम्', rtl: false },
-  { code: 'ne', name: 'Nepali', native: 'नेपाली', rtl: false },
-  { code: 'kok', name: 'Konkani', native: 'कोंकणी', rtl: false },
-  { code: 'mai', name: 'Maithili', native: 'मैथिली', rtl: false },
-  { code: 'mni', name: 'Manipuri', native: 'মৈতৈলোন', rtl: false },
-  { code: 'bodo', name: 'Bodo', native: 'बड़ो', rtl: false },
-  { code: 'doi', name: 'Dogri', native: 'डोगरी', rtl: false },
-  { code: 'sat', name: 'Santali', native: 'संताली', rtl: false },
-  { code: 'hinglish', name: 'Hinglish', native: 'Hinglish', rtl: false }
-];
+const LANGUAGES = (typeof HAQSETU_I18N !== 'undefined' && HAQSETU_I18N.LANGUAGES)
+  ? HAQSETU_I18N.LANGUAGES
+  : [
+      { idx: 0, code: 'en', name: 'English', native: 'English', rtl: false, coverage: 'full' },
+      { idx: 1, code: 'hi', name: 'Hindi', native: 'हिन्दी', rtl: false, coverage: 'full' },
+      { idx: 2, code: 'mr', name: 'Marathi', native: 'मराठी', rtl: false, coverage: 'full' },
+      { idx: 3, code: 'te', name: 'Telugu', native: 'తెలుగు', rtl: false, coverage: 'full' }
+    ];
 
 let lang = parseInt(localStorage.getItem('haqsetu_lang') || '0', 10);
 if (isNaN(lang) || lang < 0 || lang >= LANGUAGES.length) lang = 0;
+let manualLangOverride = localStorage.getItem('haqsetu_lang_manual') === '1';
+let langFallbackUsed = false;
+let v6 = null;
 
 window.addEventListener('DOMContentLoaded', () => {
   const sel = document.getElementById('lang');
@@ -74,21 +59,37 @@ let currentStep = 1;
 let session = {};
 let replayMode = false;
 
-const t = (...args) => {
-  let arr = Array.isArray(args[0]) ? args[0] : args;
-  if (arr[lang] !== undefined && arr[lang] !== null && arr[lang] !== '') return arr[lang];
-  return arr[1] !== undefined && arr[1] !== null && arr[1] !== '' ? arr[1] : (arr[0] || '');
+const pickLocalized = arr => {
+  if (typeof HAQSETU_I18N !== 'undefined' && HAQSETU_I18N.pick) {
+    const res = HAQSETU_I18N.pick(arr, lang, () => { langFallbackUsed = true; });
+    return res.text;
+  }
+  const candidate = Array.isArray(arr) ? arr[lang] : '';
+  if (typeof candidate === 'string' && candidate.trim()) return candidate;
+  if (lang !== 0 && Array.isArray(arr) && arr[0]) langFallbackUsed = true;
+  return (Array.isArray(arr) && arr[0]) ? arr[0] : '';
 };
+
+const t = (...args) => {
+  const arr = Array.isArray(args[0]) ? args[0] : args;
+  return pickLocalized(arr);
+};
+
 const name = r => {
   if (!r) return '';
+  const v5i = v5IssueOf(r[0]);
+  if (v5i && Array.isArray(v5i.titles)) return pickLocalized(v5i.titles);
   if (Array.isArray(r[2])) return t(r[2]);
-  return (lang && r[lang + 3]) ? r[lang + 3] : r[2];
+  if (lang >= 1 && lang <= 3 && r[lang + 3]) return r[lang + 3];
+  if (lang !== 0) langFallbackUsed = true;
+  return r[2];
 };
+
 const dest = () => [
-  t('All', 'सभी', 'सर्व', 'అన్నీ'),
-  t('Bank', 'बैंक', 'बँक', 'బ్యాంకు'),
-  t('College', 'कॉलेज', 'महाविद्यालय', 'కళాశాల'),
-  t('Profile', 'प्रोफ़ाइल', 'प्रोफाइल', 'ప్రొఫైల్')
+  t(['All', 'सभी', 'सर्व', 'అన్నీ', 'সমস্ত']),
+  t(['Bank', 'बैंक', 'बँक', 'బ్యాంకు', 'ব্যাংক']),
+  t(['College', 'कॉलेज', 'महाविद्यालय', 'కళాశాల', 'কলেজ']),
+  t(['Profile', 'प्रोफ़ाइल', 'प्रोफाइल', 'ప్రొఫైల్', 'প্রোফাইল'])
 ];
 const cat = r => ['', 'Bank', 'College', 'Profile'].indexOf(r[1]);
 const icons = [
@@ -97,6 +98,30 @@ const icons = [
   'M2 9L12 4 22 9 12 14ZM6 12V17Q12 22 18 17V12M22 9V16',
   'M16 8A4 4 0 1 1 8 8A4 4 0 1 1 16 8ZM4 21Q4 14 12 14T20 21'
 ];
+
+function renderFallbackNotice() {
+  let banner = $('fallbackNoticeBanner');
+  const shouldShow = lang >= 4 || (langFallbackUsed && lang > 0);
+  if (!shouldShow) {
+    if (banner) banner.hidden = true;
+    return;
+  }
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'fallbackNoticeBanner';
+    banner.className = 'fallbackBanner wrap noprint';
+    banner.setAttribute('role', 'status');
+    const guide = $('guide');
+    const searchBox = $('searchBox');
+    if (searchBox && searchBox.parentNode) searchBox.after(banner);
+    else if (guide) guide.prepend(banner);
+  }
+  const msg = (typeof HAQSETU_I18N !== 'undefined' && HAQSETU_I18N.fallbackNotice)
+    ? HAQSETU_I18N.fallbackNotice(lang)
+    : 'Showing English fallback where translations are not yet complete.';
+  banner.textContent = msg;
+  banner.hidden = false;
+}
 
 function record(event) {
   if (replayMode) return;
@@ -110,13 +135,13 @@ function record(event) {
 function updateJourney(step) {
   currentStep = step;
   const labels = [
-    t('Describe problem', 'समस्या लिखें', 'समस्या लिहा', 'సమస్య రాయండి'),
-    t('Retrieve matches', 'विकल्प खोजें', 'पर्याय शोधा', 'ఫలితాలు చూడండి'),
-    t('Clarify ambiguity', 'संदिग्धता स्पष्ट करें', 'शंका स्पष्ट करा', 'సందేహం నివృత్తి'),
-    t('Confirm status', 'स्थिति चुनें', 'स्थिती निवडा', 'స్థితి నిర్ధారణ'),
-    t('Resolution plan', 'समाधान योजना', 'उपाय योजना', 'పరిష్కార ప్రణాళిక'),
-    t('Pocket Pass', 'Pocket Pass', 'Pocket Pass', 'Pocket Pass'),
-    t('Save & track', 'प्रगति सहेजें', 'प्रगती जतन करा', 'ప్రగతి సేవ్')
+    t(['Describe problem', 'समस्या लिखें', 'समस्या लिहा', 'సమస్య రాయండి', 'সমস্যা লিখুন']),
+    t(['Retrieve matches', 'विकल्प खोजें', 'पर्याय शोधा', 'ఫలితాలు చూడండి']),
+    t(['Clarify ambiguity', 'संदिग्धता स्पष्ट करें', 'शंका स्पष्ट करा', 'సందేహం నివృత్తి']),
+    t(['Confirm status', 'स्थिति चुनें', 'स्थिती निवडा', 'స్థితి నిర్ధారణ']),
+    t(['Resolution plan', 'समाधान योजना', 'उपाय योजना', 'పరిష్కార ప్రణాళిక']),
+    t(['Pocket Pass', 'Pocket Pass', 'Pocket Pass', 'Pocket Pass']),
+    t(['Save & track', 'प्रगति सहेजें', 'प्रगती जतन करा', 'ప్రగతి సేవ్'])
   ];
   const bar = $('journeyBar');
   bar.replaceChildren();
@@ -197,7 +222,7 @@ function renderGroups() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'groupCard' + (groupFilter === g.id ? ' active' : '');
-    b.innerHTML = '<span>' + g.labels[lang] + ' · ' + g.ids.length + '</span><small>' + g.descs[lang] + '</small>';
+    b.innerHTML = '<span>' + pickLocalized(g.labels) + ' · ' + g.ids.length + '</span><small>' + pickLocalized(g.descs) + '</small>';
     b.onclick = () => {
       groupFilter = (groupFilter === g.id) ? '' : g.id;
       filter = 0;
@@ -304,9 +329,9 @@ function answer(r, scroll = true) {
   const checks = savedEntry ? savedEntry.checks : [false, false, false];
   const isDone = savedEntry && savedEntry.status === 'done';
 
-  const explanationText = v5i ? v5i.explanations[lang] : (lang ? actions[rows.indexOf(r)][lang - 1] : r[3]);
-  const contactText = v5i ? v5i.contact[lang] : dest()[cat(r)];
-  const questionText = v5i ? v5i.questions[lang] : '';
+  const explanationText = v5i ? pickLocalized(v5i.explanations) : ((lang >= 1 && lang <= 3 && actions[rows.indexOf(r)]) ? actions[rows.indexOf(r)][lang - 1] : r[3]);
+  const contactText = v5i ? pickLocalized(v5i.contact) : dest()[cat(r)];
+  const questionText = v5i ? pickLocalized(v5i.questions) : '';
   const stepsList = v5i ? v5i.steps : [];
   const checklistItems = v5i ? v5i.checklist : [];
   const relatedIds = v5i ? v5i.related : [];
@@ -321,7 +346,7 @@ function answer(r, scroll = true) {
     '<p class="answerLead">' + explanationText + '</p>' +
     '<div class="resGrid">' +
     '<section class="resBlock"><h3>' + t('Numbered action plan', 'कदम-दर-कदम योजना', 'पायरी-पायरीने कृती योजना', 'దశలవారీ కార్యాచరణ ప్రణాళిక') + '</h3>' +
-    '<ol class="stepList">' + stepsList.map(s => '<li>' + s[lang] + '</li>').join('') + '</ol>' +
+    '<ol class="stepList">' + stepsList.map(s => '<li>' + pickLocalized(s) + '</li>').join('') + '</ol>' +
     '<p style="margin-top:12px;font-size:13.5px"><b>' + t('Recommended contact', 'संपर्क कार्यालय', 'संपर्क कार्यालय', 'సంప్రదించాల్సిన కార్యాలయం') + ':</b> ' + contactText + '</p>' +
     '</section>' +
     '<section class="resBlock"><h3>' + t('Preparation checklist', 'तैयारी जाँच सूची', 'तयारी तपासणी यादी', 'సిద్ధత చెక్‌లిస్ట్') + '</h3>' +
@@ -338,6 +363,7 @@ function answer(r, scroll = true) {
     '<a href="' + source + '" target="_blank" rel="noopener">MahaDBT official FAQ · ' + r[2] + ' ↗</a>' +
     '<div class="flex noprint">' +
     '<button id="openPassBtn" type="button" class="primary"></button>' +
+    '<button id="grievanceBtn" type="button"></button>' +
     '<button id="saveProgressBtn" type="button"></button>' +
     '<button id="print" type="button"></button>' +
     '</div></div>' +
@@ -359,7 +385,7 @@ function answer(r, scroll = true) {
       catalog();
     };
     const sp = document.createElement('span');
-    sp.textContent = item[lang];
+    sp.textContent = pickLocalized(item);
     lbl.append(cb, sp);
     clBox.append(lbl);
   });
@@ -378,6 +404,11 @@ function answer(r, scroll = true) {
 
   $('openPassBtn').textContent = t('Prepare HaqSetu Pocket Pass', 'HaqSetu Pocket Pass बनाएँ', 'HaqSetu Pocket Pass तयार करा', 'HaqSetu Pocket Pass తయారు చేయండి');
   $('openPassBtn').onclick = () => openPocketPassFor(r);
+
+  $('grievanceBtn').textContent = t('Draft grievance letter', 'शिकायत पत्र बनाएँ', 'तक्रार अर्ज लिहा', 'ఫిర్యాదు లేఖ రాయండి');
+  $('grievanceBtn').onclick = () => {
+    if (v6 && v6.renderGrievanceModal) v6.renderGrievanceModal(r[0]);
+  };
 
   $('saveProgressBtn').textContent = savedEntry
     ? (isDone ? t('Marked resolved ✓', 'पूर्ण चिह्नित ✓', 'पूर्ण केले ✓', 'పూర్తయినట్లు గుర్తించబడింది ✓') : t('Mark resolved', 'पूर्ण चिह्नित करें', 'पूर्ण झाले म्हणून नोंदवा', 'పూర్తయిందని గుర్తించండి'))
@@ -413,7 +444,7 @@ function answer(r, scroll = true) {
   const buttons = document.createElement('div');
   buttons.className = 'flex noprint vote';
   btn(buttons, t('Copy guidance', 'कॉपी करें', 'प्रत बनवा', 'కాపీ'), async () => {
-    const text = name(r) + '\n' + explanationText + '\n' + stepsList.map((s, i) => (i + 1) + '. ' + s[lang]).join('\n') + '\n' + questionText + '\n' + source;
+    const text = name(r) + '\n' + explanationText + '\n' + stepsList.map((s, i) => (i + 1) + '. ' + pickLocalized(s)).join('\n') + '\n' + questionText + '\n' + source;
     try {
       await navigator.clipboard.writeText(text);
       buttons.firstChild.textContent = t('Copied ✓', 'कॉपी हुआ ✓', 'कॉपी झाले ✓', 'కాపీ అయింది ✓');
@@ -437,6 +468,7 @@ function answer(r, scroll = true) {
   box.firstChild.append(buttons);
 
   if (pocketOpen) openPocketPassFor(r);
+  renderFallbackNotice();
   if (scroll) box.scrollIntoView({ block: 'nearest' });
 }
 
@@ -535,6 +567,7 @@ function uncertain(kind) {
 function translate() {
   lang = $('lang').selectedIndex;
   if (isNaN(lang) || lang < 0 || lang >= LANGUAGES.length) lang = 0;
+  langFallbackUsed = lang >= 4;
   localStorage.setItem('haqsetu_lang', lang);
   document.documentElement.dir = LANGUAGES[lang].rtl ? 'rtl' : 'ltr';
   document.documentElement.lang = LANGUAGES[lang].code;
@@ -573,16 +606,36 @@ function translate() {
   catalog();
   if (chosen) answer(chosen, false);
   else if (last) matches();
+  renderFallbackNotice();
+  if (v6 && v6.syncToolbarLabels) v6.syncToolbarLabels();
 }
-$('lang').onchange = translate;
+$('lang').onchange = () => {
+  manualLangOverride = true;
+  localStorage.setItem('haqsetu_lang_manual', '1');
+  translate();
+};
 $('browseStart').onclick = () => $('categoryWizard').scrollIntoView({ block: 'start' });
 
+const STOPWORDS = new Set((
+  'my the a an to has is was been i for of it and in are am were be being have had ' +
+  'how what why who when where which can could would should do does did may might must ' +
+  'will shall you your our their this that these those there here from with about by on at or as if so then than ' +
+  'में है का है। आहे'
+).split(/\s+/));
+
 function keywords(q) {
-  const tok = s => new Set(s.normalize().toLowerCase().trim().split(/\s+/).filter(w => !'my the a an to has is was been i for of it and in में है का है। आहे'.split(' ').includes(w)));
+  const tok = s => new Set(
+    s.normalize('NFC').toLowerCase()
+      .replace(/[?.,!;:'"()[\]{}<>/\\|\-_\u0964\u0965]+/g, ' ')
+      .trim()
+      .split(/\s+/)
+      .filter(w => w && !STOPWORDS.has(w))
+  );
   const a = tok(q);
+  if (!a.size) return [];
   return rows.map(r => {
     const b = tok(r.slice(2).join(' '));
-    return [r[0], [...a].filter(x => b.has(x)).length / Math.sqrt(b.size * Math.max(1, a.size))];
+    return [r[0], [...a].filter(x => b.has(x)).length / Math.sqrt(Math.max(1, b.size) * Math.max(1, a.size))];
   }).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
 }
 
@@ -594,9 +647,12 @@ function flagsFor(q) {
 
 function offlineDecision(q, pairs) {
   const f = flagsFor(q);
+  const scoped = Boolean(f.scope || f.specific || f.type);
   if (f.other && !f.scope && !f.type) return 'outside';
   if (!f.specific && !f.type && f.vague && q.trim().split(/\s+/).length <= 6) return 'clarify';
-  return pairs.length ? 'match' : (f.scope || f.specific || f.type) ? 'clarify' : 'outside';
+  const top1 = pairs.length ? pairs[0][1] : 0;
+  if (!scoped && top1 < 0.14) return 'outside';
+  return pairs.length ? 'match' : scoped ? 'clarify' : 'outside';
 }
 
 async function search(q, plot = false, mode = 'baseline', th = null) {
@@ -633,13 +689,17 @@ $('ask').onsubmit = async e => {
   try {
     const d = await search($('q').value);
     if (d.detectedLang !== undefined && !isNaN(d.detectedLang)) {
-      lang = d.detectedLang;
-      const sel = $('lang');
-      if (sel) sel.selectedIndex = lang;
-      localStorage.setItem('haqsetu_lang', lang);
-      document.documentElement.dir = LANGUAGES[lang].rtl ? 'rtl' : 'ltr';
-      document.documentElement.lang = LANGUAGES[lang].code;
-      renderDetectedLangBanner(lang);
+      const detIdx = Number(d.detectedLang);
+      const detInfo = d.detectedLangInfo || { lang: detIdx, confidence: 'high', candidates: [detIdx] };
+      if (!manualLangOverride && detIdx >= 0 && detIdx < LANGUAGES.length) {
+        const langChanged = (lang !== detIdx);
+        lang = detIdx;
+        const sel = $('lang');
+        if (sel) sel.selectedIndex = lang;
+        localStorage.setItem('haqsetu_lang', lang);
+        if (langChanged) translate();
+      }
+      renderDetectedLangBanner(detIdx, detInfo, manualLangOverride);
     }
     replayMode = false;
     const state = d.decision;
@@ -775,12 +835,17 @@ function resetGuide() {
 }
 $('clear').onclick = resetGuide;
 
-// Keyboard Escape support
+// Keyboard Escape support across all modals & Pocket Pass
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    if (!$('iosModal').hidden) {
-      $('iosModal').hidden = true;
-    } else if (pocketOpen) {
+    for (const id of ['iosModal', 'grievanceModal', 'glossaryModal', 'verificationModal']) {
+      const m = $(id);
+      if (m && !m.hidden) {
+        m.hidden = true;
+        return;
+      }
+    }
+    if (pocketOpen) {
       pocketOpen = false;
       $('pocketPassRoot').replaceChildren();
       updateJourney(5);
@@ -830,30 +895,80 @@ $('pwaInstallBtn').onclick = async () => {
 $('iosClose').onclick = () => { $('iosModal').hidden = true; };
 
 window.onhashchange = route;
+v6 = initV6Features({ $, btn, rows, row, t, lang: () => lang, v5IssueOf, refs });
 translate();
 route();
 
-function renderDetectedLangBanner(detectedIdx) {
+function renderDetectedLangBanner(detectedIdx, detInfo = null, isManual = false) {
   const langObj = LANGUAGES[detectedIdx] || LANGUAGES[0];
   let banner = $('detectedLangBanner');
   if (!banner) {
     banner = document.createElement('div');
     banner.id = 'detectedLangBanner';
-    banner.className = 'detectedLangBanner';
+    banner.className = 'detectedLangBanner noprint';
     const searchBox = $('searchBox');
     if (searchBox) searchBox.after(banner);
   }
   banner.replaceChildren();
-  const span = document.createElement('span');
-  span.textContent = 'Detected language: ' + langObj.native + ' (' + langObj.name + ')';
+  const left = document.createElement('span');
+  const display = langObj.native === langObj.name ? langObj.name : (langObj.native + ' (' + langObj.name + ')');
+  let msg = 'Detected query language: ' + display;
+  if (isManual && detectedIdx !== lang) {
+    const activeObj = LANGUAGES[lang] || LANGUAGES[0];
+    msg += ' · Manual override active (' + activeObj.name + ')';
+  } else if (detInfo && detInfo.confidence === 'uncertain') {
+    msg += ' · Uncertain match — please confirm if another language was intended';
+  }
+  left.textContent = msg;
+
+  const actions = document.createElement('div');
+  actions.className = 'flex';
+  if (isManual && detectedIdx !== lang) {
+    const useDetBtn = document.createElement('button');
+    useDetBtn.type = 'button';
+    useDetBtn.className = 'linkBtn';
+    useDetBtn.textContent = 'Switch to ' + langObj.name;
+    useDetBtn.onclick = () => {
+      manualLangOverride = false;
+      localStorage.removeItem('haqsetu_lang_manual');
+      $('lang').selectedIndex = detectedIdx;
+      translate();
+      renderDetectedLangBanner(detectedIdx, detInfo, false);
+    };
+    actions.append(useDetBtn);
+  }
+  if (detInfo && detInfo.confidence === 'uncertain' && Array.isArray(detInfo.candidates)) {
+    detInfo.candidates.filter(c => c !== lang && LANGUAGES[c]).slice(0, 2).forEach(candIdx => {
+      const candBtn = document.createElement('button');
+      candBtn.type = 'button';
+      candBtn.className = 'linkBtn';
+      candBtn.textContent = 'Use ' + LANGUAGES[candIdx].name;
+      candBtn.onclick = () => {
+        manualLangOverride = true;
+        localStorage.setItem('haqsetu_lang_manual', '1');
+        $('lang').selectedIndex = candIdx;
+        translate();
+        renderDetectedLangBanner(detectedIdx, detInfo, true);
+      };
+      actions.append(candBtn);
+    });
+  }
   const changeBtn = document.createElement('button');
   changeBtn.type = 'button';
   changeBtn.className = 'linkBtn';
-  changeBtn.textContent = 'Change / Manual override';
+  changeBtn.textContent = isManual ? 'Resume auto-detect' : 'Change language';
   changeBtn.onclick = () => {
-    $('lang').focus();
-    banner.remove();
+    if (isManual) {
+      manualLangOverride = false;
+      localStorage.removeItem('haqsetu_lang_manual');
+      $('lang').selectedIndex = detectedIdx;
+      translate();
+      renderDetectedLangBanner(detectedIdx, detInfo, false);
+    } else {
+      $('lang').focus();
+    }
   };
-  banner.append(span, changeBtn);
+  actions.append(changeBtn);
+  banner.append(left, actions);
 }
 

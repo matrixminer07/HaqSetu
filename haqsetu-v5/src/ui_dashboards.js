@@ -302,7 +302,15 @@ function initJudgeAndOps(ctx) {
         : '<p>Open a guidance card to see activity here.</p>';
     }
     chart('most', opened.filter(x => x[3]).slice(0, 8).map(x => [x[1], x[3]]));
-    chart('langs', ['English', 'Hindi', 'Marathi', 'Telugu'].map((l, i) => [l, n('lang-' + i)]));
+    const allLangs = (typeof HAQSETU_I18N !== 'undefined' && HAQSETU_I18N.LANGUAGES)
+      ? HAQSETU_I18N.LANGUAGES
+      : [{ idx: 0, name: 'English' }, { idx: 1, name: 'Hindi' }, { idx: 2, name: 'Marathi' }, { idx: 3, name: 'Telugu' }];
+    const langRows = allLangs
+      .map(m => [m.name, n('lang-' + m.idx), m.idx])
+      .filter(([_, count, idx]) => count > 0 || idx < 4)
+      .sort((a, b) => b[1] - a[1] || a[2] - b[2])
+      .map(([label, count]) => [label, count]);
+    chart('langs', langRows);
     chart('dest', ['Bank', 'College', 'Profile'].map(l => [l, rows.filter(r => r[1] === l).reduce((s, r) => s + n('issue-' + r[0]), 0)]));
 
     const prog = typeof loadProgress === 'function' ? loadProgress() : { saved: {} };

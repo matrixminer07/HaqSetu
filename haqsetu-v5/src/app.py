@@ -28,12 +28,24 @@ TIMEOUT = max(5, min(120, int(os.getenv('PARAM_TIMEOUT', '60'))))
 ROWS = [x.split('|') for x in (HERE/'issues.txt').read_text(encoding='utf8').splitlines()]
 ACTIONS = [x.split('|') for x in (HERE/'actions.txt').read_text(encoding='utf8').splitlines()]
 DOCS = [' '.join(x[2:]) for x in ROWS]
+TRUSTED_FACETS = set(DOCS) | {
+    f[k]
+    for f in retrieval.build_multivector_texts(ROWS, ACTIONS)
+    for k in ('en', 'indic', 'cues')
+}
 LOCK = threading.Lock()
 QUERY_CACHE = retrieval.QueryVectorCache(128)
 
+STOPWORDS = set(
+    'my the a an to has is was been i for of it and in are am were be being have had '
+    'how what why who when where which can could would should do does did may might must '
+    'will shall you your our their this that these those there here from with about by on at or as if so then than '
+    'में है का है। आहे'.split()
+)
+
 def tokens(s):
-    return {t for t in unicodedata.normalize('NFC', s.lower()).split() if t not in
-            'my the a an to has is was been i for of it and in में है का है। आहे'.split()}
+    clean = re.sub(r'[?.,!;:\'"()\[\]{}<>/\\|\-_\u0964\u0965]+', ' ', unicodedata.normalize('NFC', s.lower()))
+    return {t for t in clean.split() if t and t not in STOPWORDS}
 
 def guard(q):
     if not isinstance(q,str) or not 2 <= len(q.strip()) <= 400:
@@ -89,8 +101,8 @@ def request_vector(text, array=False):
     except (TypeError,KeyError,IndexError,ValueError,OverflowError):
         raise ServiceError('Expected a valid 2048-dimensional embedding. Check event response format.') from None
 
-def embed(s,stage='Search query'):
-    if s not in DOCS: guard(s)
+def embed(s,stage='Search query',trusted=False):
+    if not trusted and s not in TRUSTED_FACETS: guard(s)
     if not LIVE or not KEY.isascii() or not KEY.isprintable() or ' ' in KEY:
         raise ServiceError('Check the key. Paste only the original, unmasked token.')
     try:
@@ -169,7 +181,7 @@ def index():
 
 def mv_index():
     with LOCK:
-        return retrieval.multivector_index(embed, _data_dir(), URL, ROWS, ACTIONS, save)
+        return retrieval.multivector_index(lambda txt, stg='Guide facet': embed(txt, stg, trusted=True), _data_dir(), URL, ROWS, ACTIONS, save)
 
 def dot(a,b):
     return sum(x*y for x,y in zip(a,b,strict=True))
@@ -268,7 +280,7 @@ def counters(event=None):
     with sqlite3.connect(_data_dir()/'.usage.sqlite') as db:
         db.execute('create table if not exists counts (event text primary key,n integer)')
         if event:
-            valid={'issue-'+r[0] for r in ROWS}|{'helpful','unhelpful','clarify','outside','match','lang-0','lang-1','lang-2','lang-3','pocket_pass','checklist_done','browse_category'}
+            valid={'issue-'+r[0] for r in ROWS}|{'helpful','unhelpful','clarify','outside','match','pocket_pass','checklist_done','browse_category'}|{f'lang-{i}' for i in range(24)}
             if event not in valid:raise ValueError()
             db.execute('insert into counts values (?,1) on conflict(event) do update set n=n+1',(event,))
         return dict(db.execute('select event,n from counts'))
@@ -318,7 +330,7 @@ def _load_eval_bundle():
 
 def _read_scripts():
     parts=[]
-    for fname in ('ui_pocket.js','ui_dashboards.js','ui.js'):
+    for fname in ('ui_i18n.js','ui_pocket.js','ui_dashboards.js','ui_v6.js','ui.js'):
         fpath=HERE/fname
         if fpath.exists():
             parts.append(fpath.read_text(encoding='utf8'))
@@ -407,10 +419,11 @@ class Handler(BaseHTTPRequestHandler):
                 results=dict(similarity=dot(v1,v2),cache=QUERY_CACHE.stats())
             else:
                 kw=rank(q,False,True)
+                lang_info=retrieval.detect_language_info(q)
                 early=precheck(q)
                 if self.path=='/search' and not obj.get('plot') and not obj.get('includeDiagnostics') and early:
                     diag=retrieval.build_diagnostics(q,[],kw,LIVE,PATTERNS,tokens,DOCS,ROWS,thresholds,mode)
-                    return self.send(200,json.dumps(dict(param=[],keyword=kw,decision=early,diagnostics=diag)).encode())
+                    return self.send(200,json.dumps(dict(param=[],keyword=kw,decision=early,detectedLang=lang_info['lang'],detectedLangInfo=lang_info,diagnostics=diag)).encode())
                 v=None
                 cache_hit=False
                 pa=[]
@@ -428,7 +441,8 @@ class Handler(BaseHTTPRequestHandler):
                     keyword=kw,
                     param=pa,
                     decision=dec,
-                    detectedLang=retrieval.detect_language(q),
+                    detectedLang=lang_info['lang'],
+                    detectedLangInfo=lang_info,
                     mode=mode if LIVE else 'keyword',
                     diagnostics=diag,
                     cache=QUERY_CACHE.stats(),

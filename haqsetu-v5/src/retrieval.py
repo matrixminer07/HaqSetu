@@ -176,6 +176,10 @@ def decision_with_reason(
             return ('clarify', 'below_clarify_threshold') if scoped else ('outside', 'below_clarify_unscoped')
         if len(pairs) > 1 and (top1 - pairs[1][1]) < th['marginGap'] and top1 < th['marginCeiling']:
             return 'clarify', 'narrow_top2_margin'
+    else:
+        top1 = pairs[0][1]
+        if not scoped and top1 < 0.14:
+            return 'outside', 'below_keyword_floor'
     return 'match', 'confident_match' if live else 'keyword_overlap_match'
 
 
@@ -195,8 +199,8 @@ def build_diagnostics(
 ) -> dict:
     th = parse_thresholds(thresholds)
     flags = analyze_flags(q, patterns)
-    dec, reason = decision_with_reason(q, pairs, live, patterns, th)
     active_pairs = pairs if live else keyword_pairs
+    dec, reason = decision_with_reason(q, active_pairs, live, patterns, th)
     top1 = active_pairs[0][1] if len(active_pairs) > 0 else 0.0
     top2 = active_pairs[1][1] if len(active_pairs) > 1 else 0.0
     q_tokens = tokens_fn(q)
@@ -332,51 +336,186 @@ def cross_language_consistency(results: list[dict], rows: list[list[str]]) -> di
     }
 
 
-def detect_language(q: str) -> int:
-    """Deterministic Unicode script and vocabulary-based language detection across 24 language options."""
-    if not q or not isinstance(q, str):
-        return 0
+def _tokenize_words(text: str) -> list[str]:
+    clean = re.sub(r'[\u0964\u0965.,!?;:\'"()\[\]{}<>/\\|\-_]+', ' ', text.lower())
+    return [w for w in clean.split() if w]
+
+
+def detect_language_info(q: str) -> dict:
+    """Deterministic Unicode script counting and curated vocabulary language detection across 24 options."""
+    if not q or not isinstance(q, str) or not q.strip():
+        return {'lang': 0, 'confidence': 'uncertain', 'candidates': [0], 'script': 'none', 'reason': 'empty_input'}
+
+    # Strip shared punctuation (including Devanagari danda U+0964 / U+0965 used in Bengali & Assamese)
+    stripped = re.sub(r'[\u0964\u0965\s0-9.,!?;:\'"()\[\]{}<>/\\|\-_@#$%^&*+=~`]+', '', q)
+    if not stripped:
+        return {'lang': 0, 'confidence': 'uncertain', 'candidates': [0], 'script': 'none', 'reason': 'punctuation_only'}
+
+    counts = {
+        'arabic': len(re.findall(r'[\u0600-\u06ff]', stripped)),
+        'telugu': len(re.findall(r'[\u0c00-\u0c7f]', stripped)),
+        'tamil': len(re.findall(r'[\u0b80-\u0bff]', stripped)),
+        'kannada': len(re.findall(r'[\u0c80-\u0cff]', stripped)),
+        'malayalam': len(re.findall(r'[\u0d00-\u0d7f]', stripped)),
+        'gujarati': len(re.findall(r'[\u0a80-\u0aff]', stripped)),
+        'gurmukhi': len(re.findall(r'[\u0a00-\u0a7f]', stripped)),
+        'oriya': len(re.findall(r'[\u0b00-\u0b7f]', stripped)),
+        'ol_chiki': len(re.findall(r'[\u1c50-\u1c7f]', stripped)),
+        'meetei': len(re.findall(r'[\uabc0-\uabff]', stripped)),
+        'bengali': len(re.findall(r'[\u0980-\u09ff]', stripped)),
+        'devanagari': len(re.findall(r'[\u0900-\u0963\u0966-\u097f]', stripped)),
+        'latin': len(re.findall(r'[A-Za-z]', stripped)),
+    }
+
+    indic_scripts = [k for k, v in counts.items() if k != 'latin' and v > 0]
+    if indic_scripts:
+        script = max(indic_scripts, key=lambda k: counts[k])
+    elif counts['latin'] > 0:
+        script = 'latin'
+    else:
+        return {'lang': 0, 'confidence': 'uncertain', 'candidates': [0], 'script': 'other', 'reason': 'unknown_script'}
+
     ql = q.lower()
-    
-    # 1. Arabic script (Urdu, Kashmiri, Sindhi)
-    if re.search(r'[\u0600-\u06ff]', q):
-        if 'کشمیر' in q or 'कॉशुर' in q: return 13 # Kashmiri
-        if 'سنڌي' in q: return 14 # Sindhi
-        return 12 # Urdu
-        
-    # 2. Telugu
-    if re.search(r'[\u0c00-\u0c7f]', q): return 3
-    # 3. Tamil
-    if re.search(r'[\u0b80-\u0bff]', q): return 6
-    # 4. Bengali / Assamese
-    if re.search(r'[\u0980-\u09ff]', q):
-        if 'অসমীয়া' in q or 'বৰ্ষ' in q: return 11 # Assamese
-        return 4 # Bengali
-    # 5. Gujarati
-    if re.search(r'[\u0a80-\u0aff]', q): return 5
-    # 6. Kannada
-    if re.search(r'[\u0c80-\u0cff]', q): return 7
-    # 7. Malayalam
-    if re.search(r'[\u0d00-\u0d7f]', q): return 8
-    # 8. Punjabi (Gurmukhi)
-    if re.search(r'[\u0a00-\u0a7f]', q): return 9
-    # 9. Odia
-    if re.search(r'[\u0b00-\u0b7f]', q): return 10
-    
-    # 10. Devanagari (Hindi, Marathi, Nepali, Sanskrit, Dogri, Maithili, Konkani, Bodo)
-    if re.search(r'[\u0900-\u097f]', q):
-        if any(w in ql for w in ('आहे', 'माझे', 'बँकेचे', 'शिष्यवृत्ती', 'नाकारला', 'जुळत')): return 2 # Marathi
-        if any(w in ql for w in ('छ ', 'छैन', 'तपाईंको', 'नेपाली')): return 16 # Nepali
-        if any(w in ql for w in ('अस्ति', 'मम', 'भवतः', 'संस्कृतम्')): return 15 # Sanskrit
-        if any(w in ql for w in ('मैथिली', 'अछि')): return 18 # Maithili
-        if any(w in ql for w in ('डोगरी', 'सां')): return 21 # Dogri
-        if any(w in ql for w in ('कोंकणी', 'आसा')): return 17 # Konkani
-        return 1 # Default Hindi
-        
-    # 11. Roman script: check Hinglish vs English
-    hinglish_markers = ('mera', 'khata', 'freeze', 'hai', 'kya', 'nahi', 'kaise', 'aadhar', 'paisa', 'jama', 'band', 'scholarship', 'form', 'bank', 'account', 'college')
-    if any(w in ql.split() for w in hinglish_markers) and not any(w in ql.split() for w in ('the', 'and', 'my', 'is', 'for', 'account')):
-        return 23 # Hinglish
-        
-    return 0 # Default English
+    words = _tokenize_words(q)
+    word_set = set(words)
+
+    unique_map = {
+        'telugu': 3,
+        'tamil': 6,
+        'kannada': 7,
+        'malayalam': 8,
+        'gujarati': 5,
+        'gurmukhi': 9,
+        'oriya': 10,
+        'ol_chiki': 22,
+        'meetei': 19,
+    }
+    if script in unique_map:
+        return {
+            'lang': unique_map[script],
+            'confidence': 'high',
+            'candidates': [unique_map[script]],
+            'script': script,
+            'reason': f'unique_script_{script}',
+        }
+
+    if script == 'arabic':
+        # Sindhi distinct Perso-Arabic letters or vocabulary
+        if re.search(r'[ڄڃڇڊڍڌڏڙڦڪڳڱڻٻڀٺٿ]', q) or word_set & {'آهي', 'آهن', 'منهنجو', 'منهنجي', 'بينڪ', 'اڪائونٽ', 'پيسا', 'سنڌي', 'کاتي', 'بند'}:
+            if re.search(r'[ڄڃڇڊڍڌڏڙڦڪڳڱڻٻڀٺٿ]', q) or word_set & {'آهي', 'آهن', 'منهنجو', 'منهنجي', 'سنڌي', 'بينڪ', 'اڪائونٽ'}:
+                return {'lang': 14, 'confidence': 'high', 'candidates': [14, 12], 'script': 'arabic', 'reason': 'sindhi_markers'}
+        # Kashmiri distinct Perso-Arabic letters or vocabulary
+        if re.search(r'[ۄۆؠٲٳࢮ]', q) or word_set & {'میون', 'چھ', 'چُھ', 'کشمیر', 'پونسہ', 'اکاونٹ'} or 'कॉशुर' in q:
+            return {'lang': 13, 'confidence': 'high', 'candidates': [13, 12], 'script': 'arabic', 'reason': 'kashmiri_markers'}
+        if word_set & {'ہے', 'ہیں', 'میرا', 'میری', 'نہیں', 'اکاؤنٹ', 'بینک', 'روپے', 'طلبہ', 'وظیفہ', 'کھاتہ'}:
+            return {'lang': 12, 'confidence': 'high', 'candidates': [12], 'script': 'arabic', 'reason': 'urdu_markers'}
+        return {'lang': 12, 'confidence': 'uncertain', 'candidates': [12, 13, 14], 'script': 'arabic', 'reason': 'arabic_shared_uncertain'}
+
+    if script == 'bengali':
+        # Check Manipuri in Bengali script before 'ৱ' (shared in Manipuri loanwords like কেৱাইসি)
+        if word_set & {'মৈতৈলোন', 'ঐগী', 'লোইশিনখ্রে', 'অদোমগী', 'পৈশা', 'ফংদ্রি', 'বেঙ্ক', 'বেঙ্কতা', 'একাউন্ট', 'থিংজিল্লে', 'হাংদোকপা', 'স্কোলারশিপকী'}:
+            return {'lang': 19, 'confidence': 'high', 'candidates': [19, 4], 'script': 'bengali', 'reason': 'manipuri_markers'}
+        # Assamese distinct character ৰ (U+09F0), ৱ (U+09F1) or Assamese words
+        if 'ৰ' in q or 'ৱ' in q or word_set & {'অসমীয়া', 'মোৰ', 'হৈছে', 'নহয়', 'নহয়', 'আপোনাৰ', 'মই', 'কৰা', 'পোৱা', 'টকা', 'একাউণ্টটো', 'বেংকৰ', 'বৃত্তি', 'বেংকত'}:
+            return {'lang': 11, 'confidence': 'high', 'candidates': [11, 4], 'script': 'bengali', 'reason': 'assamese_markers'}
+        if word_set & {'আমার', 'আমি', 'হয়েছে', 'হয়েছে', 'হয়েছিল', 'হয়েছিল', 'ব্যাংক', 'অ্যাকাউন্ট', 'অ্যাকাউন্টটি', 'টাকা', 'বৃত্তি', 'স্কলারশিপ', 'বন্ধ', 'ফ্রিজ', 'আধার'}:
+            return {'lang': 4, 'confidence': 'high', 'candidates': [4], 'script': 'bengali', 'reason': 'bengali_markers'}
+        return {'lang': 4, 'confidence': 'uncertain', 'candidates': [4, 11, 19], 'script': 'bengali', 'reason': 'bengali_shared_uncertain'}
+
+    if script == 'devanagari':
+        scores = {
+            2: 0,   # Marathi
+            16: 0,  # Nepali
+            15: 0,  # Sanskrit
+            17: 0,  # Konkani
+            18: 0,  # Maithili
+            20: 0,  # Bodo
+            21: 0,  # Dogri
+            22: 0,  # Santali
+            1: 0,   # Hindi
+        }
+        vocab = {
+            2: {'आहे', 'आहेत', 'नाही', 'नाहीत', 'माझे', 'माझ्या', 'तुमचे', 'तुमच्या', 'बँक', 'बँकेचे', 'बँकेत', 'खाते', 'शिष्यवृत्ती', 'झाले', 'झाला', 'गोठवले', 'नाकारला', 'जुळत', 'पैसे', 'अर्ज', 'करा', 'तपासा', 'पडले', 'ठेव', 'माहिती', 'वेगळी', 'चुकीची', 'बाकी'},
+            16: {'छ', 'छैन', 'छन्', 'भएको', 'गरेको', 'गरिएको', 'तपाईंको', 'तपाईं', 'मेरो', 'नेपाली', 'खातामा', 'रकम', 'भएन', 'बैंकमा', 'छात्रवृत्ति', 'पठाइएको', 'रोकिएको', 'खुला'},
+            15: {'अस्ति', 'नास्ति', 'भवति', 'मम', 'भवतः', 'तव', 'संस्कृतम्', 'वित्तकोश', 'वित्तकोशलेखः', 'लेखः', 'पिहितः', 'छात्रवृत्तिः', 'धनम्', 'कथम्', 'निवेदनम्', 'सत्यापनम्'},
+            17: {'आसा', 'आसात', 'म्हजें', 'म्हजे', 'म्हज्या', 'कोंकणी', 'खातें', 'पयशे', 'जालें', 'ना', 'जाला', 'बँकेचें', 'तुमचें', 'शिष्यवृत्तीचें'},
+            18: {'अछि', 'हमर', 'हमरा', 'मैथिली', 'नै', 'भेल', 'पइसा', 'बैंकक', 'खातामे', 'रुपैया', 'नहि', 'करू', 'जमा'},
+            20: {'आंनि', 'आं', 'जाबाय', 'बड़ो', 'रां', 'फैयाखै', 'खालामनाय', 'गोनां', 'खाथा', 'खाथाजों', 'थाखाय', 'बेंकाव', 'जायाखै', 'दासिमबो', 'गैया', 'फरायसा', 'जुक्ति'},
+            21: {'होई', 'गेआ', 'गया', 'ऐ', 'एह्', 'डोगरी', 'सां', 'पैहे', 'नेईं', 'खाते', 'इदे', 'साडा', 'मेरा', 'च', 'कन्नै', 'अजें', 'जुडेया'},
+            22: {'इञाक्', 'आकाना', 'संताली', 'बाङ', 'बंदो', 'कौड़ी', 'टांका', 'बैंक', 'इञ'},
+            1: {'है', 'हैं', 'हूँ', 'मेरा', 'मेरी', 'मेरे', 'आपका', 'नहीं', 'गया', 'गई', 'खाता', 'बैंक', 'छात्रवृत्ति', 'पैसे', 'कैसे', 'क्या', 'बाकी', 'क्यों', 'अटक', 'लंबित', 'सत्यापन'},
+        }
+        # Weight very distinctive function/grammar words higher than shared nouns
+        distinctive = {
+            2: {'आहे', 'आहेत', 'माझे', 'माझ्या', 'झाले', 'शिष्यवृत्ती', 'बँकेचे', 'गोठवले', 'नाही', 'अर्ज', 'पडले'},
+            16: {'छ', 'छैन', 'छन्', 'भएको', 'गरिएको', 'तपाईंको', 'नेपाली', 'भएन', 'मेरो'},
+            15: {'अस्ति', 'नास्ति', 'भवतः', 'संस्कृतम्', 'लेखः', 'पिहितः', 'छात्रवृत्तिः', 'धनम्', 'मम'},
+            17: {'आसा', 'म्हजें', 'कोंकणी', 'खातें', 'पयशे', 'जालें'},
+            18: {'अछि', 'हमर', 'मैथिली', 'भेल', 'बैंकक', 'खातामे', 'नहि'},
+            20: {'आंनि', 'जाबाय', 'बड़ो', 'रां', 'फैयाखै', 'खालामनाय', 'खाथाजों', 'जायाखै', 'दासिमबो', 'गैया', 'बेंकाव'},
+            21: {'होई', 'गेआ', 'ऐ', 'एह्', 'डोगरी', 'सां', 'पैहे', 'नेईं', 'च', 'कन्नै', 'जुडेया'},
+            22: {'इञाक्', 'आकाना', 'संताली', 'बाङ', 'बंदो'},
+            1: {'है', 'हैं', 'नहीं', 'हो', 'गया', 'गई', 'मेरा', 'मेरी', 'कैसे', 'क्या'},
+        }
+        # Explicit tie-breakers for single-word or strongly distinctive Marathi/Dogri/etc. tokens
+        for lid, lex in vocab.items():
+            hits = len(word_set & lex)
+            dhits = len(word_set & distinctive.get(lid, set()))
+            scores[lid] = hits + 2 * dhits
+        # Marathi uses candrabindu/short-a बँ vs Hindi बैं; give mild boost for ॅ
+        if 'ॅ' in q:
+            scores[2] += 2
+        if 'ः' in q and any(w.endswith('ः') or w.endswith('म्') for w in words):
+            scores[15] += 2
+
+        ranked = sorted(scores.items(), key=lambda x: (-x[1], 0 if x[0] == 1 else x[0]))
+        best_lang, best_score = ranked[0]
+        second_score = ranked[1][1]
+        if best_score == 0:
+            return {'lang': 1, 'confidence': 'uncertain', 'candidates': [1, 2, 16], 'script': 'devanagari', 'reason': 'devanagari_no_markers'}
+        uncertain = (best_score == second_score) or (best_score <= 2 and second_score > 0)
+        return {
+            'lang': best_lang,
+            'confidence': 'uncertain' if uncertain else 'high',
+            'candidates': [lid for lid, sc in ranked[:3] if sc > 0] or [best_lang],
+            'script': 'devanagari',
+            'reason': 'devanagari_vocab',
+        }
+
+    # Latin script: Hinglish vs English scoring (never fail simply because 'account'/'bank' appears)
+    hinglish_strong = {
+        'mera', 'meri', 'mere', 'khata', 'khatam', 'hai', 'hain', 'ho', 'hua', 'hui',
+        'nahi', 'nhi', 'nai', 'kya', 'kyu', 'kyun', 'kaise', 'kab', 'kahan', 'paisa',
+        'paise', 'jama', 'band', 'baki', 'baaki', 'abhi', 'tak', 'aaya', 'aaye', 'aayi',
+        'karo', 'karna', 'chalu', 'ruk', 'ruka', 'atka', 'atke', 'galat', 'naam', 'tarikh',
+        'saal', 'se', 'ko', 'ka', 'ki', 'ke', 'mein', 'me', 'par', 'pe', 'aur', 'bhi',
+        'wala', 'wale', 'wali', 'apna', 'apne', 'tumhara', 'humara', 'haan', 'tha', 'thi',
+        'rha', 'raha', 'rahi', 'karde', 'kardena', 'batao', 'bataye', 'dekho', 'mil', 'mila'
+    }
+    english_strong = {
+        'the', 'is', 'are', 'was', 'were', 'am', 'be', 'been', 'being', 'has', 'have',
+        'had', 'does', 'did', 'my', 'your', 'our', 'their', 'this', 'that', 'these',
+        'how', 'what', 'why', 'when', 'where', 'which', 'who', 'can', 'could', 'would',
+        'should', 'permanently', 'closed', 'frozen', 'dormant', 'pending', 'rejected',
+        'mismatch', 'invalid', 'inactive', 'suspended', 'turning', 'unclaimed', 'branch',
+        'please', 'help', 'verify', 'verification', 'identity', 'documents', 'transfer',
+        'receiving', 'scholarship', 'stuck', 'unable', 'check', 'planets', 'orbit', 'guitar', 'recipe'
+    }
+    hi_score = len(word_set & hinglish_strong)
+    en_score = len(word_set & english_strong)
+
+    if hi_score >= 2 and hi_score >= en_score:
+        return {'lang': 23, 'confidence': 'high', 'candidates': [23, 0], 'script': 'latin', 'reason': 'hinglish_markers'}
+    if hi_score == 1 and en_score == 0:
+        return {'lang': 23, 'confidence': 'uncertain', 'candidates': [23, 0], 'script': 'latin', 'reason': 'single_hinglish_marker'}
+    if en_score > hi_score:
+        return {'lang': 0, 'confidence': 'high', 'candidates': [0], 'script': 'latin', 'reason': 'english_markers'}
+    return {'lang': 0, 'confidence': 'uncertain', 'candidates': [0, 23], 'script': 'latin', 'reason': 'latin_short_or_mixed'}
+
+
+def detect_language(q: str) -> int:
+    """Backward-compatible helper returning integer language index (0..23)."""
+    return detect_language_info(q)['lang']
+
+
 
