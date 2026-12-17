@@ -61,7 +61,7 @@ Only **BharatGen `param2-embedding`** (`POST https://api-3cf4b59f.bharatgen.com/
 1. `launch.py` triggers the notebook Namaste probe (`"Namaste from Param Embedding"`) once per live check or retry.
 2. **Baseline guide vectors**: One call per missing guide vector (28 issues), cached on disk by SHA-256 of endpoint + text (`.cache-*`).
 3. **Experimental multi-vector guide facets**: When `mode="multivector"` is used in live mode, one call per missing facet (`en`, `indic`, `cues` for 28 issues), cached on disk (`.cache-mv-*`).
-4. **Live search / phrase comparison**: One call per uncached live search query passing `guard()`/`precheck()`, or one call per phrase in `/pair`. Repeated live queries hit the in-memory `QueryVectorCache` (128-entry LRU).
+4. **Live search, diagnostics & phrase comparison**: One call per uncached live `/search` or `/diagnostics` query passing `guard()`/`precheck()`, or one call per phrase in `/pair`. Repeated live queries hit the in-memory `QueryVectorCache` (128-entry LRU).
 5. **Retry rules**: Eligible HTTP `400` retries as a single-element array, and guide rows allow a compact English retry. Transient `429`/`5xx`/network errors in `/search` and `/pair` retry up to 2 times with short backoff (`embed_cached`); `401`/`403` never retry.
 6. **Zero other AI models**: No Gemini, OpenAI, external embeddings, translation APIs, AI classifiers, AI rerankers, speech recognition, or OCR are called at runtime. Offline preview, `docs/index.html`, Pocket Pass, keyword search, diagnostics, and tests make zero model calls.
 
