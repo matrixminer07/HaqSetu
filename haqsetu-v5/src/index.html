@@ -22,48 +22,102 @@
     <span id="offlineText">Offline mode · Local keyword catalog and saved Pocket Pass remain available.</span>
   </div>
 
+  <!-- Left Slide-Over Sidebar Drawer & Backdrop -->
+  <div id="drawerBackdrop" class="drawerBackdrop noprint" hidden></div>
+  <aside id="left-menu-drawer" class="menuDrawer noprint" role="dialog" aria-modal="true" aria-label="Tools and preferences menu" hidden>
+    <div class="drawerHeader">
+      <div class="drawerBrand">
+        <span class="drawerTitle">Tools & Preferences</span>
+      </div>
+      <button id="drawerCloseBtn" type="button" class="drawerCloseBtn" aria-label="Close menu">✕</button>
+    </div>
+
+    <div class="drawerBody">
+      <div class="drawerSection">
+        <div class="drawerSectionLabel">EVALUATION & SOURCES</div>
+        <button id="dropJuryBtn" type="button" class="drawerItem drawerActionPrimary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Jury demo</span>
+        </button>
+        <button id="dropVerifyBtn" type="button" class="drawerItem">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Verify source</span>
+        </button>
+        <button id="dropGlossaryBtn" type="button" class="drawerItem">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+          <span>Glossary</span>
+        </button>
+      </div>
+
+      <div class="drawerSection">
+        <div class="drawerSectionLabel">ACCESSIBILITY</div>
+        <button id="dropContrastBtn" type="button" class="drawerItem" role="switch" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20Z" fill="currentColor"/></svg>
+          <span>High contrast</span>
+        </button>
+        <button id="dropSimpleBtn" type="button" class="drawerItem" role="switch" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8m-4-4h8"/></svg>
+          <span>Simple mode</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
   <header class="noprint">
     <div class="wrap line headerBar">
-      <a class="logo" href="#guide" aria-label="HaqSetu home">
-        <svg width="42" height="36" viewBox="0 0 46 40" aria-hidden="true">
-          <circle cx="23" cy="14" r="9" fill="#f8a945"/>
-          <path d="M2 29h42M10 35V9m26 26V9M1 24q7-3 9-14Q23 35 36 10q2 11 9 14M16 21v8m7-6v6m7-8v8" stroke="#08574c" fill="none" stroke-width="3"/>
-        </svg>
-        <span>HaqSetu</span>
-      </a>
-      <nav aria-label="Primary sections">
-        <a href="#guide" id="gTab">Student guide</a>
-        <a href="#judge" id="jTab">Judge dashboard</a>
-        <a href="#ops" id="oTab">Institution</a>
-      </nav>
+      <div class="headerLeft">
+        <button id="menuBtn" type="button" class="menuToggleBtn" aria-expanded="false" aria-controls="left-menu-drawer" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5" r="2.2"/>
+            <circle cx="12" cy="12" r="2.2"/>
+            <circle cx="12" cy="19" r="2.2"/>
+          </svg>
+        </button>
+        <a class="logo" href="#guide" aria-label="HaqSetu home">
+          <svg width="36" height="32" viewBox="0 0 46 40" aria-hidden="true">
+            <circle cx="23" cy="14" r="9" fill="#F4A641"/>
+            <path d="M2 29h42M10 35V9m26 26V9M1 24q7-3 9-14Q23 35 36 10q2 11 9 14M16 21v8m7-6v6m7-8v8" stroke="#07594D" fill="none" stroke-width="3"/>
+          </svg>
+          <span>HaqSetu</span>
+        </a>
+        <nav class="headerNav" aria-label="Primary sections">
+          <a href="#guide" id="gTab">Student guide</a>
+          <a href="#judge" id="jTab">Judge dashboard</a>
+          <a href="#ops" id="oTab">Institution</a>
+        </nav>
+      </div>
+
       <div class="headerActions">
-        <select id="lang" aria-label="Guidance language">
-          <option value="0">English</option>
-          <option value="1">हिन्दी (Hindi)</option>
-          <option value="2">मराठी (Marathi)</option>
-          <option value="3">తెలుగు (Telugu)</option>
-          <option value="4">বাংলা (Bengali)</option>
-          <option value="5">ગુજરાતી (Gujarati)</option>
-          <option value="6">தமிழ் (Tamil)</option>
-          <option value="7">ಕನ್ನಡ (Kannada)</option>
-          <option value="8">മലയാളം (Malayalam)</option>
-          <option value="9">ਪੰਜਾਬੀ (Punjabi)</option>
-          <option value="10">ଓଡ଼ିଆ (Odia)</option>
-          <option value="11">অসমীয়া (Assamese)</option>
-          <option value="12">اردو (Urdu)</option>
-          <option value="13">कॉशुर / کٲشُر (Kashmiri)</option>
-          <option value="14">سنڌي (Sindhi)</option>
-          <option value="15">संस्कृतम् (Sanskrit)</option>
-          <option value="16">नेपाली (Nepali)</option>
-          <option value="17">कोंकणी (Konkani)</option>
-          <option value="18">मैथिली (Maithili)</option>
-          <option value="19">মৈতৈলোন (Manipuri)</option>
-          <option value="20">बड़ो (Bodo)</option>
-          <option value="21">डोगरी (Dogri)</option>
-          <option value="22">संताली / ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
-          <option value="23">Hinglish</option>
-        </select>
-        <button id="pwaInstallBtn" type="button" hidden>Install app</button>
+        <div class="langSelectWrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <select id="lang" aria-label="Guidance language">
+            <option value="0">English</option>
+            <option value="1">हिन्दी (Hindi)</option>
+            <option value="2">मराठी (Marathi)</option>
+            <option value="3">తెలుగు (Telugu)</option>
+            <option value="4">বাংলা (Bengali)</option>
+            <option value="5">ગુજરાતી (Gujarati)</option>
+            <option value="6">தமிழ் (Tamil)</option>
+            <option value="7">ಕನ್ನಡ (Kannada)</option>
+            <option value="8">മലയാളം (Malayalam)</option>
+            <option value="9">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="10">ଓଡ଼ିଆ (Odia)</option>
+            <option value="11">অসমীয়া (Assamese)</option>
+            <option value="12">اردو (Urdu)</option>
+            <option value="13">कॉशुर / کٲشُر (Kashmiri)</option>
+            <option value="14">سنڌي (Sindhi)</option>
+            <option value="15">संस्कृतम् (Sanskrit)</option>
+            <option value="16">नेपाली (Nepali)</option>
+            <option value="17">कोंकणी (Konkani)</option>
+            <option value="18">मैथिली (Maithili)</option>
+            <option value="19">মৈতৈলোন (Manipuri)</option>
+            <option value="20">बड़ो (Bodo)</option>
+            <option value="21">डोगरी (Dogri)</option>
+            <option value="22">संताली / ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+            <option value="23">Hinglish</option>
+          </select>
+        </div>
+        <button id="pwaInstallBtn" type="button" class="subtleActionBtn" hidden>Install app</button>
       </div>
     </div>
   </header>
@@ -79,66 +133,153 @@
   <main id="guide" class="wrap" tabindex="-1">
     <div id="mainContent"></div>
 
-    <section class="hero noprint">
-      <svg id="art" viewBox="0 0 610 314" aria-hidden="true">
-        <defs>
-          <linearGradient id="sky" x2="0" y2="1">
-            <stop stop-color="#f7ab4e"/>
-            <stop offset="1" stop-color="#ffdf9c"/>
-          </linearGradient>
-          <g id="sp">
-            <path d="M-7 223L-4 59H4L7 223Z" fill="#09554e"/>
-            <path d="M-3 65v135" stroke="#62a08e" stroke-width="2"/>
-          </g>
-        </defs>
-        <circle cx="360" cy="145" r="99" fill="url(#sky)"/>
-        <path fill="#c1dfcf" d="M30 217Q80 171 146 183Q188 159 220 161Q265 134 330 179Q390 121 450 156Q538 74 630 104V260H30Z"/>
-        <path fill="#8ec4b1" d="M110 222L197 170L221 182L268 167L350 202Q398 161 483 156Q556 162 611 110V265H110Z"/>
-        <g id="city" fill="#51998b"></g>
-        <path fill="#a5d9c9" d="M40 216h590v98H40Z"/>
-        <path fill="#ffdc96" d="M313 216h92l-24 6 16 6-53 3 38 4-32 6 16 5-29 3 6-9-12-5 8-4-26-2 14-5Z"/>
-        <g id="wires" fill="none" stroke="#1f7266" stroke-width="1.35"></g>
-        <use href="#sp" x="213"/>
-        <use href="#sp" x="463"/>
-        <path d="M30 196H620M70 201H610M116 200V221M315 200V221M401 200V221M557 200V221" stroke="#09554e" stroke-width="5"/>
-        <path fill="#176d60" d="M0 213Q86 178 165 221T319 248L352 311H0Z"/>
-        <path fill="#0d554a" d="M610 178Q563 201 510 223T383 259L380 314H610Z"/>
-        <g stroke="#226452" stroke-width="2" fill="none">
-          <path d="M280 67q9-4 15 5 6-10 16-8M323 98q7-3 11 5 5-8 13-6M481 36q9-5 15 4 8-10 17-7"/>
-        </g>
-      </svg>
-      <div class="heroText">
-        <div class="eyebrow" id="label"></div>
-        <h1 id="headline"></h1>
-        <p id="intro"></p>
-      </div>
-    </section>
+    <div class="heroWrapper noprint">
+      <section class="heroSection" aria-label="Scholarship guidance intro">
+        <div class="heroContent">
+          <div class="heroEyebrow" id="label">MAHARASHTRA  /  MAHADBT SCHOLARSHIPS</div>
+          <h1 id="headline" class="heroTitle">
+            Scholarship stuck?<br>
+            <em class="heroTitleAccent">Find your next step.</em>
+          </h1>
+          <p id="intro" class="heroSubtitle">
+            Describe the payment status in your own words, or choose a symptom category. Leave with a clear plan and a bilingual Pocket Pass.
+          </p>
+        </div>
 
-    <section id="searchBox" class="panel noprint" aria-label="Search scholarship status">
-      <form id="ask">
-        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true">
-          <circle cx="10" cy="10" r="7"/>
-          <path d="m15 15 7 7"/>
+        <svg id="art" class="heroBridgeBg" viewBox="0 40 620 330" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="leftFade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="20%" stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+            </linearGradient>
+            <mask id="bridgeFadeMask">
+              <rect x="0" y="40" width="620" height="330" fill="url(#leftFade)"/>
+            </mask>
+            <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F4A641" stop-opacity="0.95"/>
+              <stop offset="48%" stop-color="#F9BE70" stop-opacity="0.65"/>
+              <stop offset="82%" stop-color="#FDE8C7" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#DCE8DF" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="bayWater" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#196D5E" stop-opacity="0.92"/>
+              <stop offset="50%" stop-color="#10574A" stop-opacity="0.96"/>
+              <stop offset="100%" stop-color="#074439" stop-opacity="1"/>
+            </linearGradient>
+            <linearGradient id="towerLegL" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#07594D"/>
+              <stop offset="100%" stop-color="#053D35"/>
+            </linearGradient>
+            <linearGradient id="towerLegR" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#147262"/>
+              <stop offset="100%" stop-color="#07594D"/>
+            </linearGradient>
+          </defs>
+
+          <g mask="url(#bridgeFadeMask)">
+            <!-- Saffron Sunrise over Maharashtra Coast -->
+            <circle cx="390" cy="165" r="82" fill="url(#sunGlow)"/>
+
+            <!-- Distant Headlands / Western Ghats coastal foothills -->
+            <path fill="#B2D8C9" opacity="0.6" d="M0 220 Q70 175 160 195 T350 185 Q460 155 540 180 T620 170 V260 H0 Z"/>
+            <path fill="#8BBFAE" opacity="0.7" d="M30 228 Q110 185 220 200 Q310 180 410 205 T620 185 V260 H30 Z"/>
+
+            <!-- Architectural Silhouette of Mumbai coastal skyline -->
+            <g id="city" fill="#589B8C" opacity="0.85"></g>
+
+            <!-- Cable-Stayed Bridge Deck Piers & Foundation Caissons -->
+            <g fill="#07594D">
+              <rect x="130" y="240" width="16" height="50" rx="3"/>
+              <rect x="235" y="240" width="22" height="65" rx="4"/>
+              <rect x="340" y="240" width="16" height="50" rx="3"/>
+              <rect x="445" y="240" width="22" height="65" rx="4"/>
+              <rect x="540" y="240" width="16" height="50" rx="3"/>
+            </g>
+
+            <!-- Bridge Stay Cables (Symmetrical Fan Geometry) -->
+            <g id="wires" fill="none" stroke="#2B7668" stroke-width="1.3" opacity="0.82"></g>
+
+            <!-- Bridge Highway Deck with Roadbed and Perspective Lighting -->
+            <path d="M0 236 Q150 226 310 228 T620 224" stroke="#07594D" stroke-width="7" fill="none"/>
+            <path d="M0 239 Q150 229 310 231 T620 227" stroke="#167968" stroke-width="2" fill="none"/>
+            <path d="M0 234 Q150 224 310 226 T620 222" stroke="#FDE8C7" stroke-width="1.2" fill="none" opacity="0.8"/>
+
+            <!-- Twin Cable-Stayed Pylon Towers (Majestic Coastal Landmark) -->
+            <g id="pylon1">
+              <path d="M241 62 L234 246 H245 L247 62 Z" fill="url(#towerLegL)"/>
+              <path d="M247 62 L250 246 H259 L253 62 Z" fill="url(#towerLegR)"/>
+              <polygon points="237,135 257,135 255,145 239,145" fill="#F4A641"/>
+              <polygon points="235,185 259,185 257,196 237,196" fill="#053D35"/>
+              <polygon points="244,48 249,48 248,64 245,64" fill="#F4A641"/>
+            </g>
+            <g id="pylon2">
+              <path d="M451 76 L444 246 H455 L457 76 Z" fill="url(#towerLegL)"/>
+              <path d="M457 76 L460 246 H469 L463 76 Z" fill="url(#towerLegR)"/>
+              <polygon points="447,145 467,145 465,155 449,155" fill="#F4A641"/>
+              <polygon points="445,195 469,195 467,206 447,206" fill="#053D35"/>
+              <polygon points="454,62 459,62 458,78 455,78" fill="#F4A641"/>
+            </g>
+
+            <!-- Arabian Sea Bay Water -->
+            <path fill="url(#bayWater)" d="M0 242 Q150 232 310 234 T620 230 V420 H0 Z"/>
+
+            <!-- Gentle Water Reflections of Saffron Sunrise & Cable Bridge -->
+            <g fill="#F9BE70" opacity="0.32">
+              <path d="M340 248 h90 l-20 4 14 3-45 3 32 3-24 4 12 4-20 3 5 4-10 3 6 4-22 3 12 4-40 4 25-46Z"/>
+              <ellipse cx="390" cy="275" rx="55" ry="4"/>
+              <ellipse cx="380" cy="305" rx="72" ry="5"/>
+              <ellipse cx="395" cy="345" rx="90" ry="6"/>
+            </g>
+
+            <!-- Distant Gliding Sea Birds -->
+            <g stroke="#1A6254" stroke-width="1.8" fill="none" opacity="0.85">
+              <path d="M190 85 q7-4 12 4 4-8 13-5"/>
+              <path d="M225 110 q6-3 9 3 4-6 10-4"/>
+              <path d="M340 70 q8-5 14 4 5-9 15-6"/>
+            </g>
+          </g>
         </svg>
-        <input id="q" aria-label="Scholarship status" required minlength="2" maxlength="400" autocomplete="off">
-        <button id="submit" class="primary" type="submit"></button>
-      </form>
-      <div id="examples" class="flex"></div>
-      <div class="line searchMeta">
-        <div id="privacy"></div>
-        <div class="flex">
-          <button id="browseStart" type="button"></button>
-          <button id="toDemo" type="button">Replay Param 2 examples ↗</button>
+      </section>
+
+      <div id="searchBox" class="searchBoxContainer" aria-label="Search scholarship status">
+        <form id="ask" class="searchForm" role="search">
+          <div class="searchIconWrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m16.5 16.5 4.5 4.5"/>
+            </svg>
+          </div>
+          <label for="q" class="sr-only">Describe your scholarship payment status</label>
+          <input id="q" aria-label="Describe your scholarship payment status" required minlength="2" maxlength="400" autocomplete="off" placeholder="Describe your scholarship payment status">
+          <button id="clearInputBtn" type="button" class="clearInputBtn" aria-label="Clear input" hidden>✕</button>
+          <button id="submit" class="primary searchSubmitBtn" type="submit">
+            <span>Find guidance</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <div class="examplesContainer">
+          <span class="examplesLabel" id="examplesLabel">Try asking:</span>
+          <div id="examples" class="examplesList"></div>
+        </div>
+
+        <div class="searchMeta line">
+          <div id="privacy" class="privacyNotice"></div>
+          <div class="flex searchMetaActions">
+            <button id="browseStart" type="button" class="subtleActionBtn">Browse by category ↓</button>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <nav class="journeyBar noprint" id="journeyBar" aria-label="Guided resolution steps"></nav>
+    <!-- Connected 3-Stage Progress Indicator (Initially Hidden on Homepage) -->
+    <nav class="journeyBar noprint" id="journeyBar" aria-label="Guided resolution steps" hidden></nav>
 
     <div class="flex noprint" id="tools">
       <button id="returnDemo" type="button" hidden>← Back to replay</button>
       <button id="openSavedBtn" type="button" hidden></button>
-      <button id="clear" type="button">New search</button>
+      <button id="clear" type="button" hidden>New search</button>
     </div>
 
     <div id="message" role="status" aria-live="polite"></div>
@@ -146,21 +287,22 @@
     <div id="result" aria-live="polite"></div>
     <div id="pocketPassRoot"></div>
 
-    <section id="categoryWizard" class="panel noprint" aria-label="Guided symptom categories">
-      <div class="line">
-        <div>
-          <div class="eyebrow" id="catEyebrow"></div>
-          <h2 id="catHeading"></h2>
-        </div>
-        <small id="catSub"></small>
+    <section id="categoryWizard" class="categoryDiscoverySection noprint" aria-label="Guided symptom categories">
+      <div class="sectionHeader">
+        <div class="sectionEyebrow" id="catEyebrow">GUIDED EXPLORATION</div>
+        <h2 class="sectionTitle" id="catHeading">What do you need help with?</h2>
+        <p class="sectionSubtitle" id="catSub">Choose a topic if you're unsure how to describe the problem.</p>
       </div>
       <div class="groupGrid" id="symptomGroups"></div>
     </section>
 
-    <section id="catalog" class="noprint">
-      <div class="line">
-        <h2 id="browse"></h2>
-        <div id="filters" class="flex"></div>
+    <section id="catalog" class="catalogSection noprint">
+      <div class="line catalogHeader">
+        <div>
+          <h2 id="browse">Browse all 28 payment issues</h2>
+          <small class="catalogSub">Complete official Maharashtra scholarship issue directory</small>
+        </div>
+        <div id="filters" class="flex filterBar"></div>
       </div>
       <div class="tiles" id="items"></div>
     </section>
@@ -351,9 +493,44 @@
     </section>
   </main>
 
-  <footer class="wrap line noprint">
-    <span>HaqSetu V5 · Independent civic student guide</span>
-    <a href="https://mahadbt.maharashtra.gov.in/Grievance/Faqdetails" rel="noopener" target="_blank">MahaDBT guidelines ↗</a>
+  <footer class="appFooter noprint" role="contentinfo">
+    <div class="wrap footerContainer">
+      <div class="footerCol mainBrandCol">
+        <div class="footerLogo">
+          <svg width="28" height="24" viewBox="0 0 46 40" aria-hidden="true">
+            <circle cx="23" cy="14" r="9" fill="#F4A641"/>
+            <path d="M2 29h42M10 35V9m26 26V9M1 24q7-3 9-14Q23 35 36 10q2 11 9 14M16 21v8m7-6v6m7-8v8" stroke="#07594D" fill="none" stroke-width="3"/>
+          </svg>
+          <span class="footerBrand">HaqSetu</span>
+        </div>
+        <p class="footerTagline">Independent multilingual scholarship payment resolution platform for Maharashtra students.</p>
+        <p class="footerCredit">Built for BharatGen Embeddathon 2026 at Techfest, IIT Bombay by Team ChilliChicken.</p>
+      </div>
+
+      <div class="footerCol">
+        <h4 class="footerHeading">Navigation</h4>
+        <ul class="footerLinks">
+          <li><a href="#guide">Student guide</a></li>
+          <li><a href="#judge">Evaluation &amp; benchmark</a></li>
+          <li><a href="#ops">Institution portal</a></li>
+          <li><a href="https://mahadbt.maharashtra.gov.in/Grievance/Faqdetails" target="_blank" rel="noopener">Official MahaDBT FAQ ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="footerCol">
+        <h4 class="footerHeading">Public Service &amp; Privacy</h4>
+        <ul class="footerLinks">
+          <li><span>Client-side PII protection (zero search text logged)</span></li>
+          <li><span>Offline catalog &amp; Pocket Pass via PWA</span></li>
+          <li><a href="https://github.com/matrixminer07/HaqSetu" target="_blank" rel="noopener">GitHub repository ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap footerBottom">
+      <span>© 2026 HaqSetu · Powered exclusively by BharatGen param2-embedding</span>
+      <span>Maharashtra Civic Tech Initiative</span>
+    </div>
   </footer>
 
   <script>/*SCRIPT*/</script>

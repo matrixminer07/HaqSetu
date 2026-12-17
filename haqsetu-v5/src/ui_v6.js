@@ -387,52 +387,158 @@ function initV6Features(ctx) {
     bar.append(txt, exitBtn);
   }
 
-  function injectHeaderControls() {
-    const headerActions = document.querySelector('.headerActions');
-    if (!headerActions) return;
-    if (!$('simpleModeBtn')) {
-      const smBtn = document.createElement('button');
-      smBtn.id = 'simpleModeBtn';
-      smBtn.type = 'button';
-      smBtn.onclick = toggleSimpleMode;
-      headerActions.prepend(smBtn);
+  function initV7Navigation() {
+    const menuBtn = $('menuBtn');
+    const drawer = $('left-menu-drawer');
+    const backdrop = $('drawerBackdrop');
+    const closeBtn = $('drawerCloseBtn');
+
+    function openDrawer() {
+      if (!drawer || !backdrop) return;
+      drawer.hidden = false;
+      backdrop.hidden = false;
+      void drawer.offsetWidth;
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+      const firstAction = $('dropJuryBtn');
+      if (firstAction) firstAction.focus();
     }
-    if (!$('highContrastBtn')) {
-      const hcBtn = document.createElement('button');
-      hcBtn.id = 'highContrastBtn';
-      hcBtn.type = 'button';
-      hcBtn.onclick = toggleHighContrast;
-      headerActions.prepend(hcBtn);
+
+    function closeDrawer() {
+      if (!drawer || !backdrop) return;
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      if (menuBtn) {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.focus();
+      }
+      setTimeout(() => {
+        if (!drawer.classList.contains('is-open')) {
+          drawer.hidden = true;
+          backdrop.hidden = true;
+        }
+      }, 280);
     }
-    if (!$('glossaryNavBtn')) {
-      const glBtn = document.createElement('button');
-      glBtn.id = 'glossaryNavBtn';
-      glBtn.type = 'button';
-      glBtn.onclick = renderGlossaryModal;
-      headerActions.prepend(glBtn);
+
+    if (menuBtn) {
+      menuBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (drawer && drawer.classList.contains('is-open')) {
+          closeDrawer();
+        } else {
+          openDrawer();
+        }
+      };
     }
-    if (!$('verifyNavBtn')) {
-      const vfBtn = document.createElement('button');
-      vfBtn.id = 'verifyNavBtn';
-      vfBtn.type = 'button';
-      vfBtn.onclick = renderVerificationCentre;
-      headerActions.prepend(vfBtn);
+
+    if (closeBtn) {
+      closeBtn.onclick = (e) => {
+        e.stopPropagation();
+        closeDrawer();
+      };
     }
-    if (!$('juryDemoBtn')) {
-      const jdBtn = document.createElement('button');
-      jdBtn.id = 'juryDemoBtn';
-      jdBtn.type = 'button';
-      jdBtn.className = 'primary';
-      jdBtn.onclick = startJuryDemo;
-      headerActions.prepend(jdBtn);
+
+    if (backdrop) {
+      backdrop.onclick = (e) => {
+        e.stopPropagation();
+        closeDrawer();
+      };
     }
-    syncToolbarLabels();
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) {
+        closeDrawer();
+      }
+    });
+
+    const dropSimpleBtn = $('dropSimpleBtn');
+    if (dropSimpleBtn) {
+      dropSimpleBtn.onclick = () => {
+        toggleSimpleMode();
+        syncNavStates();
+      };
+    }
+
+    const dropContrastBtn = $('dropContrastBtn');
+    if (dropContrastBtn) {
+      dropContrastBtn.onclick = () => {
+        toggleHighContrast();
+        syncNavStates();
+      };
+    }
+
+    const dropGlossaryBtn = $('dropGlossaryBtn');
+    if (dropGlossaryBtn) {
+      dropGlossaryBtn.onclick = () => {
+        closeDrawer();
+        renderGlossaryModal();
+      };
+    }
+
+    const dropVerifyBtn = $('dropVerifyBtn');
+    if (dropVerifyBtn) {
+      dropVerifyBtn.onclick = () => {
+        closeDrawer();
+        renderVerificationCentre();
+      };
+    }
+
+    const dropJuryBtn = $('dropJuryBtn');
+    if (dropJuryBtn) {
+      dropJuryBtn.onclick = () => {
+        closeDrawer();
+        startJuryDemo();
+      };
+    }
+
+    function syncNavStates() {
+      if (dropSimpleBtn) {
+        dropSimpleBtn.setAttribute('aria-pressed', String(simpleMode));
+        dropSimpleBtn.classList.toggle('is-active', simpleMode);
+        const span = dropSimpleBtn.querySelector('span');
+        if (span) span.textContent = (simpleMode ? 'Standard view' : 'Simple mode');
+        else dropSimpleBtn.textContent = (simpleMode ? 'Standard view' : 'Simple mode');
+      }
+      if (dropContrastBtn) {
+        dropContrastBtn.setAttribute('aria-pressed', String(highContrast));
+        dropContrastBtn.classList.toggle('is-active', highContrast);
+        const span = dropContrastBtn.querySelector('span');
+        if (span) span.textContent = (highContrast ? 'Normal contrast' : 'High contrast');
+        else dropContrastBtn.textContent = (highContrast ? 'Normal contrast' : 'High contrast');
+      }
+      if (dropGlossaryBtn) {
+        const span = dropGlossaryBtn.querySelector('span');
+        if (span) span.textContent = uiLabel('btnGlossary', 'Glossary');
+        else dropGlossaryBtn.textContent = uiLabel('btnGlossary', 'Glossary');
+      }
+      if (dropVerifyBtn) {
+        const span = dropVerifyBtn.querySelector('span');
+        if (span) span.textContent = uiLabel('btnVerifySource', 'Verify source');
+        else dropVerifyBtn.textContent = uiLabel('btnVerifySource', 'Verify source');
+      }
+      if (dropJuryBtn) {
+        const span = dropJuryBtn.querySelector('span');
+        if (span) span.textContent = uiLabel('btnJuryDemo', 'Jury demo');
+        else dropJuryBtn.textContent = uiLabel('btnJuryDemo', 'Jury demo');
+      }
+      const installBtn = $('pwaInstallBtn');
+      if (installBtn) installBtn.textContent = uiLabel('btnInstall', 'Install app');
+    }
+
+    ctx.syncNavStates = syncNavStates;
+    ctx.closeDrawer = closeDrawer;
+    syncNavStates();
+  }
+
+  function syncToolbarLabels() {
+    if (ctx.syncNavStates) ctx.syncNavStates();
   }
 
   if (document.readyState === 'loading') {
-    window.addEventListener('DOMContentLoaded', injectHeaderControls);
+    window.addEventListener('DOMContentLoaded', initV7Navigation);
   } else {
-    injectHeaderControls();
+    initV7Navigation();
   }
 
   return {

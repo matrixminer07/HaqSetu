@@ -53,7 +53,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-let filter = 0; // 0=All, 1=Bank, 2=College, 3=Profile, 4=Saved
+let filter = 'top'; // 'top', 0=All, 1=Bank, 2=College, 3=Profile, 4=Saved
 let groupFilter = ''; // '' or 'aadhaar'|'account'|'college'|'profile'
 let chosen = null;
 let last = null;
@@ -61,6 +61,19 @@ let pocketOpen = false;
 let currentStep = 1;
 let session = {};
 let replayMode = false;
+let searchSeq = 0;
+let userHasInteractedWithInput = false;
+let placeholderInterval = null;
+let currentPlaceholderIdx = 0;
+
+const ROTATING_PLACEHOLDERS = [
+  "Describe your scholarship payment status",
+  "My scholarship payment is stuck.",
+  "मेरा बैंक खाता फ्रीज हो गया है।",
+  "माझी शिष्यवृत्ती जमा झाली नाही.",
+  "আমার স্কলারশিপের টাকা আসেনি।",
+  "ನನ್ನ ವಿದ್ಯಾರ್ಥಿವೇತನ ಇನ್ನೂ ಬಂದಿಲ್ಲ."
+];
 
 const pickLocalized = arr => {
   if (typeof HAQSETU_I18N !== 'undefined' && HAQSETU_I18N.pick) {
@@ -148,27 +161,42 @@ function record(event) {
 
 function updateJourney(step) {
   currentStep = step;
-  const labels = [
-    uiStr('step1', 'Describe problem'),
-    uiStr('step2', 'Retrieve matches'),
-    uiStr('step3', 'Clarify ambiguity'),
-    uiStr('step4', 'Confirm status'),
-    uiStr('step5', 'Resolution plan'),
-    uiStr('step6', 'Pocket Pass'),
-    uiStr('step7', 'Save & track')
-  ];
   const bar = $('journeyBar');
+  if (!bar) return;
+
+  const hasActiveContent = Boolean(chosen || last || ($('q') && $('q').value.trim().length > 0));
+  if (step <= 1 && !hasActiveContent) {
+    bar.hidden = true;
+    if ($('clear')) $('clear').hidden = true;
+    return;
+  }
+  bar.hidden = false;
+  if ($('clear')) $('clear').hidden = false;
+
+  const prog = loadProgress();
+  const stages = [
+    { num: 1, label: uiStr('stageDescribe', 'Describe'), isDone: step >= 3, isActive: step < 3 },
+    { num: 2, label: uiStr('stageConfirm', 'Confirm'), isDone: step >= 5, isActive: step === 3 || step === 4 },
+    { num: 3, label: uiStr('stageResolve', 'Resolve'), isDone: Boolean(chosen && prog.saved && prog.saved[chosen[0]] && prog.saved[chosen[0]].status === 'done'), isActive: step >= 5 }
+  ];
+
   bar.replaceChildren();
-  labels.forEach((lbl, idx) => {
-    const n = idx + 1;
-    const item = document.createElement('div');
-    const prog = loadProgress();
-    const hasSaved = Object.keys(prog.saved || {}).length > 0;
-    const isDone = n < step || (n === 7 && hasSaved && step >= 5);
-    item.className = 'journeyStep' + (n === step ? ' is-active' : isDone ? ' is-done' : '');
-    if (n === step) item.setAttribute('aria-current', 'step');
-    item.innerHTML = '<b>' + n + '</b><span>' + lbl + '</span>';
-    bar.append(item);
+  const track = document.createElement('div');
+  track.className = 'journeyTrack';
+  bar.append(track);
+
+  stages.forEach(st => {
+    const node = document.createElement('div');
+    node.className = 'journeyStageNode' + (st.isActive ? ' is-active' : st.isDone ? ' is-done' : '');
+    if (st.isActive) node.setAttribute('aria-current', 'step');
+    const circle = document.createElement('div');
+    circle.className = 'journeyNodeCircle';
+    circle.innerHTML = st.isDone ? '✓' : st.num;
+    const lbl = document.createElement('span');
+    lbl.className = 'journeyNodeLabel';
+    lbl.textContent = st.label;
+    node.append(circle, lbl);
+    bar.append(node);
   });
 }
 
@@ -225,18 +253,33 @@ function renderSavedStrip() {
 }
 
 function renderGroups() {
-  $('catEyebrow').textContent = uiStr('catEyebrow', 'Cannot describe the portal wording?');
-  $('catHeading').textContent = uiStr('catHeading', 'Browse by symptom category');
-  $('catSub').textContent = uiStr('catSub', 'Select a topic to filter the 28 MahaDBT payment issues below.');
+  $('catEyebrow').textContent = uiStr('catEyebrow', 'GUIDED EXPLORATION');
+  $('catHeading').textContent = uiStr('catHeading', 'What do you need help with?');
+  $('catSub').textContent = uiStr('catSub', "Choose a topic if you're unsure how to describe the problem.");
 
   const wrap = $('symptomGroups');
   wrap.replaceChildren();
   const groups = (v5 && v5.groups) ? v5.groups : [];
+  const groupIcons = {
+    account: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 9 9-6 9 6M4 10h16M6 14v5M10 14v5M14 14v5M18 14v5M2 20h20"/></svg>',
+    aadhaar: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+    college: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>',
+    profile: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>'
+  };
+
   groups.forEach(g => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'groupCard' + (groupFilter === g.id ? ' active' : '');
-    b.innerHTML = '<span>' + pickLocalized(g.labels) + ' · ' + g.ids.length + '</span><small>' + pickLocalized(g.descs) + '</small>';
+    b.className = 'groupCard accent-' + (g.id === 'account' ? 'bank' : g.id) + (groupFilter === g.id ? ' active' : '');
+    const iconSvg = groupIcons[g.id] || groupIcons.account;
+    b.innerHTML = 
+      '<div class="groupCardHeader">' +
+        '<span class="groupIconWrap">' + iconSvg + '</span>' +
+        '<span class="groupCount">' + g.ids.length + ' ' + uiStr('issuesSuffix', 'issues') + '</span>' +
+      '</div>' +
+      '<h3 class="groupTitle">' + pickLocalized(g.labels) + '</h3>' +
+      '<p class="groupDesc">' + pickLocalized(g.descs) + '</p>' +
+      '<span class="groupArrow" aria-hidden="true">' + uiStr('browseIssuesAction', 'Browse issues') + ' →</span>';
     b.onclick = () => {
       groupFilter = (groupFilter === g.id) ? '' : g.id;
       filter = 0;
@@ -249,14 +292,14 @@ function renderGroups() {
   });
 }
 
-function tile(parent, r) {
+function tile(parent, r, isTop = false) {
   const b = btn(parent, '', () => {
-    if (parent.id === 'items') {
+    if (parent.id === 'items' || parent.id === 'options') {
       replayMode = false;
       last = null;
     }
     answer(r);
-  });
+  }, isTop ? 'topMatchCard' : '');
   const prog = loadProgress();
   const st = prog.saved && prog.saved[r[0]];
   const stateNote = st
@@ -264,23 +307,41 @@ function tile(parent, r) {
       ? uiStr('completedTag', 'Completed')
       : uiStr('savedTag', 'Saved') + ' ' + (st.checks || []).filter(Boolean).length + '/3')
     : '';
-  b.innerHTML = '<span class="icon ' + r[1] + '"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="' + icons[cat(r)] + '"/></svg></span><span>' + name(r) + '<small>' + dest()[cat(r)] + ' · MahaDBT #' + r[0] + stateNote + '</small></span>';
+  const topBadge = isTop ? '<span class="topMatchBadge">' + uiStr('topMatchBadge', 'Recommended match') + '</span>' : '';
+  b.innerHTML = 
+    topBadge +
+    '<span class="icon ' + r[1] + '"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="' + icons[cat(r)] + '"/></svg></span>' +
+    '<span>' + name(r) + '<small>' + dest()[cat(r)] + ' · MahaDBT #' + r[0] + stateNote + '</small></span>' +
+    '<span class="tileArrow" aria-hidden="true">→</span>';
 }
 
 function catalog() {
-  $('filters').replaceChildren();
-  $('items').replaceChildren();
+  const filtersEl = $('filters');
+  filtersEl.replaceChildren();
+  const itemsEl = $('items');
+  itemsEl.replaceChildren();
   const prog = loadProgress();
-  dest().forEach((x, i) => btn($('filters'), x, () => {
-    filter = i;
-    groupFilter = '';
-    renderGroups();
-    catalog();
-  }, (filter === i && !groupFilter) ? 'active' : ''));
+
+  const filterDefs = [
+    { id: 'top', label: uiStr('filterTop', 'Top issues') },
+    { id: 1, label: dest()[1] },
+    { id: 2, label: dest()[2] },
+    { id: 3, label: dest()[3] },
+    { id: 0, label: uiStr('filterAll', 'All (28)') }
+  ];
+
+  filterDefs.forEach(f => {
+    btn(filtersEl, f.label, () => {
+      filter = f.id;
+      groupFilter = '';
+      renderGroups();
+      catalog();
+    }, (filter === f.id && !groupFilter) ? 'active' : '');
+  });
 
   const savedCount = Object.keys(prog.saved || {}).length;
   if (savedCount) {
-    btn($('filters'), uiStr('filterSaved', 'Saved') + ' (' + savedCount + ')', () => {
+    btn(filtersEl, uiStr('filterSaved', 'Saved') + ' (' + savedCount + ')', () => {
       filter = 4;
       groupFilter = '';
       renderGroups();
@@ -292,6 +353,9 @@ function catalog() {
   if (groupFilter && v5 && v5.groups) {
     const grp = v5.groups.find(g => g.id === groupFilter);
     if (grp) listRows = rows.filter(r => grp.ids.includes(r[0]));
+  } else if (filter === 'top') {
+    const topIds = ['12', '6', '11', '43', '51', '19'];
+    listRows = topIds.map(id => row(id)).filter(Boolean);
   } else if (filter === 4) {
     listRows = rows.filter(r => Boolean(prog.saved && prog.saved[r[0]]));
   } else if (filter > 0) {
@@ -301,10 +365,29 @@ function catalog() {
   if (!listRows.length) {
     const empty = document.createElement('p');
     empty.textContent = uiStr('noMatchingIssues', 'No matching issues in this filter.');
-    $('items').append(empty);
+    itemsEl.append(empty);
     return;
   }
-  listRows.forEach(r => tile($('items'), r));
+  listRows.forEach(r => tile(itemsEl, r));
+
+  if (filter === 'top' && !groupFilter) {
+    const expandWrap = document.createElement('div');
+    expandWrap.className = 'expandWrap noprint';
+    const expandBtn = document.createElement('button');
+    expandBtn.type = 'button';
+    expandBtn.className = 'primary';
+    expandBtn.textContent = uiStr('showAll28', 'Show all 28 issues ↓');
+    expandBtn.onclick = () => {
+      filter = 0;
+      catalog();
+      $('catalog').scrollIntoView({ block: 'nearest' });
+    };
+    expandWrap.append(expandBtn);
+    itemsEl.after(expandWrap);
+  } else {
+    const existing = $('catalog').querySelector('.expandWrap');
+    if (existing) existing.remove();
+  }
 }
 
 function openPocketPassFor(r) {
@@ -496,7 +579,14 @@ function matches() {
   const box = $('result');
   chosen = null;
   const methodBadge = last.label;
-  box.innerHTML = '<section class="clarify"><h3>' + uiStr('whichMatches', 'Which message matches your portal?') + '</h3><small>' + methodBadge + ' · ' + uiStr('confirmWording', 'Confirm only if the portal wording matches.') + '</small><div class="tiles" id="options"></div></section>';
+  box.innerHTML = 
+    '<section class="matchesSection">' +
+      '<div class="matchesHeader">' +
+        '<h3>' + uiStr('whichMatches', 'Which message matches your portal?') + '</h3>' +
+        '<p class="matchesSub"><span class="methodBadge">' + methodBadge + '</span> · ' + uiStr('confirmWording', 'Confirm only if the portal wording matches.') + '</p>' +
+      '</div>' +
+      '<div class="tiles matchesTiles" id="options"></div>' +
+    '</section>';
 
   const pair = last.ids.slice(0, 2).sort().join(',');
   const prompts = {
@@ -514,10 +604,11 @@ function matches() {
   if (prompts[pair]) {
     updateJourney(3);
     const note = document.createElement('p');
+    note.className = 'clarifyHintNote';
     note.textContent = prompts[pair];
     $('options').before(note);
   }
-  last.ids.forEach(id => tile($('options'), row(id)));
+  last.ids.forEach((id, idx) => tile($('options'), row(id), idx === 0));
   btn(box.firstChild, uiStr('noneMatchBrowse', 'None match · browse categories'), () => {
     last = null;
     box.replaceChildren();
@@ -527,7 +618,7 @@ function matches() {
     renderGroups();
     catalog();
     $('categoryWizard').scrollIntoView();
-  });
+  }, 'subtleActionBtn');
   box.scrollIntoView({ block: 'nearest' });
 }
 
@@ -590,31 +681,66 @@ function translate() {
   $('jTab').textContent = uiStr('tabJudge', 'Judge dashboard');
   $('oTab').textContent = uiStr('tabOps', 'Institution');
   $('label').textContent = uiStr('heroEyebrow', 'Maharashtra  /  MahaDBT scholarships');
-  $('headline').innerHTML = uiStr('heroHeadline', 'Scholarship stuck?<br><em>Find your next step.</em>');
+  $('headline').innerHTML = uiStr('heroHeadline', 'Scholarship stuck?<br><em class="heroTitleAccent">Find your next step.</em>');
   $('intro').textContent = uiStr(
     'heroIntro',
-    'Describe the payment status in your own words, or choose a symptom category. Leave with a clear plan and a bilingual Pocket Pass.'
+    'Describe your scholarship payment problem in your own language. Find out whom to contact and what to do next.'
   );
-  $('q').placeholder = uiStr('searchPlaceholder', 'e.g. My bank account is frozen');
-  $('submit').textContent = uiStr('searchSubmit', 'Find guidance') + ' →';
+
+  if (!userHasInteractedWithInput && (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    $('q').placeholder = currentPlaceholderIdx === 0
+      ? (lang === 0 ? 'Describe your scholarship payment status' : uiStr('searchPlaceholder', 'Describe your scholarship payment status'))
+      : ROTATING_PLACEHOLDERS[currentPlaceholderIdx];
+  } else {
+    $('q').placeholder = (lang === 0 ? 'Describe your scholarship payment status' : uiStr('searchPlaceholder', 'Describe your scholarship payment status'));
+  }
+
+  const submitSpan = $('submit').querySelector('span');
+  if (submitSpan) submitSpan.textContent = uiStr('searchSubmit', 'Find guidance');
+  else $('submit').textContent = uiStr('searchSubmit', 'Find guidance') + ' →';
+
   $('browse').textContent = uiStr('browseHeading', 'Browse all 28 payment issues');
   $('browseStart').textContent = uiStr('browseByCategory', 'Browse by category ↓');
   $('clear').textContent = uiStr('newSearch', 'New search');
 
-  $('examples').textContent = uiStr('tryExample', 'Try an example');
+  if ($('examplesLabel')) $('examplesLabel').textContent = uiStr('tryAsking', 'Try asking:');
   $('pwaInstallBtn').textContent = uiStr('btnInstall', 'Install app');
-  $('toDemo').textContent = uiStr('btnJuryDemo', 'Jury demo') + ' ↗';
+  if ($('toDemo')) $('toDemo').textContent = uiStr('btnJuryDemo', 'Jury demo') + ' ↗';
   $('returnDemo').textContent = '← ' + uiStr('btnJuryDemo', 'Jury demo');
-  for (const id of ['12','54','11','3']) {
-    const s = name(row(id));
-    btn($('examples'), s, () => {
-      if ($('submit').disabled) return;
-      $('q').value = s;
-      $('submit').requestSubmit ? $('submit').requestSubmit() : $('ask').dispatchEvent(new Event('submit', { cancelable: true }));
+
+  const exContainer = $('examples');
+  if (exContainer) {
+    exContainer.replaceChildren();
+    const naturalExamples = [
+      "My payment hasn't arrived",
+      "खाता फ्रीज है",
+      "आधार लिंक नाही",
+      "KYC pending",
+      "Scholarship rejected"
+    ];
+    naturalExamples.forEach(text => {
+      btn(exContainer, text, () => {
+        if ($('submit').disabled) return;
+        $('q').value = text;
+        if ($('clearInputBtn')) $('clearInputBtn').hidden = false;
+        userHasInteractedWithInput = true;
+        $('submit').requestSubmit ? $('submit').requestSubmit() : $('ask').dispatchEvent(new Event('submit', { cancelable: true }));
+      }, 'exampleQueryBtn');
     });
   }
-  const modeNote = live ? uiStr('modeLive', 'Live search via BharatGen Param 2') : uiStr('modeOffline', 'Local keyword search (offline preview)');
-  $('privacy').textContent = uiStr('privacyNote', 'Leave out names, Aadhaar and account numbers.') + '  ·  ' + modeNote;
+
+  const modeBadge = live
+    ? '<span class="statusBadge live">' + uiStr('badgeLive', 'Live search') + '</span>'
+    : '<span class="statusBadge offline">' + uiStr('badgeOffline', 'Local keyword mode (offline)') + '</span>';
+
+  $('privacy').innerHTML =
+    '<div class="privacyShieldItem">' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>' +
+      '<span>' + uiStr('privacyNote', 'Keep names, Aadhaar numbers and bank details out of your search.') + '</span>' +
+    '</div>' +
+    '<div class="modelAttributionItem">' +
+      '<span>' + uiStr('attributionModel', 'Powered by BharatGen Param 2 Embedding') + '</span> · ' + modeBadge +
+    '</div>';
 
   updateJourney(currentStep);
   renderSavedStrip();
@@ -698,18 +824,36 @@ async function search(q, plot = false, mode = 'baseline', th = null) {
 $('ask').onsubmit = async e => {
   e.preventDefault();
   if ($('submit').disabled) return;
+  const currentSeq = ++searchSeq;
+  const searchBox = $('searchBox');
+  if (searchBox) searchBox.classList.add('is-searching');
+
   $('clear').disabled = true;
   $('q').readOnly = true;
   $('submit').disabled = true;
-  $('message').textContent = uiStr('searching', 'Searching…');
-  $('result').replaceChildren();
+  if ($('clearInputBtn')) $('clearInputBtn').hidden = true;
+  userHasInteractedWithInput = true;
+
+  $('message').textContent = '';
   $('pocketPassRoot').replaceChildren();
   pocketOpen = false;
   last = chosen = null;
   updateJourney(2);
 
+  $('result').innerHTML =
+    '<div class="searchLoading" role="status"><span class="loadingSpinner" aria-hidden="true"></span><span>' +
+    uiStr('loadingGuidance', 'Finding relevant scholarship guidance…') +
+    '</span></div>' +
+    '<div class="resultsSkeleton" aria-hidden="true">' +
+      '<div class="skeletonCard shimmer"></div>' +
+      '<div class="skeletonCard shimmer"></div>' +
+      '<div class="skeletonCard shimmer"></div>' +
+    '</div>';
+
   try {
     const d = await search($('q').value);
+    if (currentSeq !== searchSeq) return;
+
     if (d.detectedLang !== undefined && !isNaN(d.detectedLang)) {
       const detIdx = Number(d.detectedLang);
       const detInfo = d.detectedLangInfo || { lang: detIdx, confidence: 'high', candidates: [detIdx] };
@@ -732,15 +876,20 @@ $('ask').onsubmit = async e => {
       ? ('Param 2 · ' + (d.mode === 'multivector' ? 'Multi-vector' : 'Baseline'))
       : uiStr('localKeywordOverlap', 'Local keyword overlap');
     last = { kind: state === 'match' ? null : state, ids: (live ? d.param : d.keyword).map(p => p[0]), label: labelStr };
-    $('message').textContent = '';
+    $('result').replaceChildren();
     matches();
   } catch (err) {
-    $('message').textContent = err.message;
+    if (currentSeq !== searchSeq) return;
+    $('result').innerHTML = '<div class="searchError" role="alert">' + err.message + '</div>';
     updateJourney(1);
   } finally {
-    $('clear').disabled = false;
-    $('q').readOnly = false;
-    $('submit').disabled = false;
+    if (currentSeq === searchSeq) {
+      if (searchBox) searchBox.classList.remove('is-searching');
+      $('clear').disabled = false;
+      $('q').readOnly = false;
+      $('submit').disabled = false;
+      if ($('clearInputBtn') && $('q').value.trim().length > 0) $('clearInputBtn').hidden = false;
+    }
   }
 };
 
@@ -798,6 +947,8 @@ if (!live) {
 function savedGuide(x) {
   const revision = v4 ? 'V4' : 'V3';
   $('q').value = x[1];
+  userHasInteractedWithInput = true;
+  if ($('clearInputBtn')) $('clearInputBtn').hidden = !x[1] || !x[1].trim().length;
   $('message').textContent = '';
   chosen = null;
   pocketOpen = false;
@@ -831,16 +982,28 @@ function route() {
 $('q').oninput = () => {
   chosen = last = null;
   pocketOpen = false;
+  userHasInteractedWithInput = true;
+  if ($('clearInputBtn')) $('clearInputBtn').hidden = !$('q').value.trim().length;
   $('result').replaceChildren();
   $('pocketPassRoot').replaceChildren();
   $('message').textContent = '';
   updateJourney(1);
 };
-$('toDemo').onclick = () => { location.hash = 'judge'; setTimeout(() => $('tour').scrollIntoView({ block: 'center' }), 100); };
-$('returnDemo').onclick = () => $('toDemo').click();
+if ($('toDemo')) $('toDemo').onclick = () => { location.hash = 'judge'; setTimeout(() => $('tour').scrollIntoView({ block: 'center' }), 100); };
+$('returnDemo').onclick = () => {
+  if ($('dropJuryBtn')) $('dropJuryBtn').click();
+  else {
+    location.hash = 'judge';
+    setTimeout(() => $('tour').scrollIntoView({ block: 'center' }), 100);
+  }
+};
 
 function resetGuide() {
   $('q').value = '';
+  currentPlaceholderIdx = 0;
+  $('q').placeholder = (lang === 0 ? 'Describe your scholarship payment status' : uiStr('searchPlaceholder', 'Describe your scholarship payment status'));
+  if ($('clearInputBtn')) $('clearInputBtn').hidden = true;
+  userHasInteractedWithInput = false;
   $('result').replaceChildren();
   $('pocketPassRoot').replaceChildren();
   $('message').textContent = '';
@@ -857,9 +1020,19 @@ function resetGuide() {
 }
 $('clear').onclick = resetGuide;
 
-// Keyboard Escape support across all modals & Pocket Pass
+// Keyboard Escape support across all modals, Pocket Pass & slide-over drawer
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    const drawer = $('left-menu-drawer');
+    if (drawer && !drawer.hidden && drawer.classList.contains('is-open')) {
+      if (v6 && v6.closeDrawer) v6.closeDrawer();
+      else {
+        drawer.classList.remove('is-open');
+        drawer.hidden = true;
+        if ($('drawerBackdrop')) $('drawerBackdrop').hidden = true;
+      }
+      return;
+    }
     for (const id of ['iosModal', 'grievanceModal', 'glossaryModal', 'verificationModal']) {
       const m = $(id);
       if (m && !m.hidden) {
@@ -916,9 +1089,56 @@ $('pwaInstallBtn').onclick = async () => {
 };
 $('iosClose').onclick = () => { $('iosModal').hidden = true; };
 
+function initRotatingPlaceholder() {
+  const input = $('q');
+  if (!input) return;
+
+  const updatePlaceholder = () => {
+    if (userHasInteractedWithInput) return;
+    if (document.activeElement === input) return;
+    if (input.value.trim().length > 0) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    input.classList.add('placeholder-fade');
+    setTimeout(() => {
+      currentPlaceholderIdx = (currentPlaceholderIdx + 1) % ROTATING_PLACEHOLDERS.length;
+      input.placeholder = ROTATING_PLACEHOLDERS[currentPlaceholderIdx];
+      input.classList.remove('placeholder-fade');
+    }, 160);
+  };
+
+  if (!placeholderInterval) {
+    placeholderInterval = setInterval(updatePlaceholder, 3800);
+  }
+}
+
+function initClearInput() {
+  const input = $('q');
+  const clearBtn = $('clearInputBtn');
+  if (!input || !clearBtn) return;
+
+  const toggleClear = () => {
+    clearBtn.hidden = !input.value.trim().length;
+  };
+
+  input.addEventListener('input', toggleClear);
+  input.addEventListener('change', toggleClear);
+
+  clearBtn.addEventListener('click', () => {
+    input.value = '';
+    currentPlaceholderIdx = 0;
+    input.placeholder = (lang === 0 ? 'Describe your scholarship payment status' : uiStr('searchPlaceholder', 'Describe your scholarship payment status'));
+    toggleClear();
+    userHasInteractedWithInput = false;
+    input.focus();
+  });
+}
+
 window.onhashchange = route;
 $('lang').selectedIndex = lang;
 v6 = initV6Features({ $, btn, rows, row, t, lang: () => lang, v5IssueOf, refs });
+initClearInput();
+initRotatingPlaceholder();
 translate();
 route();
 
