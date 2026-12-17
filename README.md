@@ -1,64 +1,168 @@
-# HaqSetu · V5
+# 🌉 HaqSetu
 
-Multilingual civic guidance tool built for **BharatGen Embeddathon 2026 (Techfest, IIT Bombay)** to help students understand Maharashtra **MahaDBT** scholarship payment failures in their own language, identify the correct office to contact, and take a printable bilingual **HaqSetu Pocket Pass** to their bank or college.
+### A multilingual guide for students with a stalled MahaDBT scholarship payment
 
-- **Core application & standalone Python backend**: [`haqsetu-v5/`](haqsetu-v5/) (see [`haqsetu-v5/README.md`](haqsetu-v5/README.md))
-- **Static offline preview (GitHub Pages)**: [`haqsetu-v5/docs/index.html`](haqsetu-v5/docs/index.html)
-- **Measured evaluation records**: [`haqsetu-v5/evaluation/RESULTS.md`](haqsetu-v5/evaluation/RESULTS.md) · [`haqsetu-v5/evaluation/V4.md`](haqsetu-v5/evaluation/V4.md)
+![Param 2 Embedding](readme-assets/model.svg) ![Python 3.10+](readme-assets/python.svg) ![28 MahaDBT issues](readme-assets/issues.svg) ![24 language options](readme-assets/languages.svg)
 
-## Compliance with Embeddathon Rules
+**[Try HaqSetu](https://haq-setu-theta.vercel.app/) · [Judge dashboard](https://haq-setu-theta.vercel.app/#judge) · [Evaluation data](haqsetu-v5/evaluation/v6_2/) · [Run locally](#quick-start)**
 
-- **Single AI model**: **BharatGen `param2-embedding`** (`POST https://api-3cf4b59f.bharatgen.com/v1/embeddings`, 2048-dimensional L2-normalized vectors) is the **only** AI model used at runtime.
-- **No hidden models**: Zero LLMs, zero external embedding APIs, zero translation APIs, zero learned rerankers, zero speech/OCR models.
-- **Backend-only secret**: `PARAM_API_KEY` stays strictly on the backend (`PARAM_API_KEY` environment variable, `.env`, or hidden `launch.py` prompt) and is never embedded in frontend JS or `docs/index.html`.
+Team **ChilliChicken** · Spandan and Souvik · BharatGen Embeddathon 2026 · Techfest, IIT Bombay
 
-## How to Run
+---
 
-### Option 1: Standalone Python (Zero pip dependencies, Windows/macOS/Linux)
-1. Change into `haqsetu-v5/`.
-2. Windows: double-click `start.bat` or run `py launch.py`. macOS/Linux: run `python3 launch.py`.
-3. Enter `PARAM_API_KEY` in the hidden prompt (or set it in `haqsetu-v5/.env` based on `.env.example`, or press Enter for keyword + saved replay mode).
-4. Open `http://127.0.0.1:8000`.
-5. Rebuild the single-file offline preview in `haqsetu-v5/docs/index.html` with `python3 build_preview.py`.
+## 🌏 Overview
 
-### Option 2: Web Deployment / AI Studio Preview (`server.ts`)
-1. Set `PARAM_API_KEY` in the deployment environment / Secrets panel.
-2. Run `npm install`, `npm run build`, and `npm start` (`tsx server.ts`), which spawns `haqsetu-v5/src/app.py` and serves the app on `PORT` (default `3000`).
+A student sees “KYC pending” on the scholarship portal. Should they ask their college or visit their bank? **What should they ask when they get there?**
 
-## All Model Calls
+HaqSetu helps students describe the problem in their own words, check possible matches against the portal and prepare for that conversation. It covers **28 payment issues** drawn from [48 MahaDBT FAQ rows](haqsetu-v5/extra/sources.md).
 
-Only `POST https://api-3cf4b59f.bharatgen.com/v1/embeddings` with `model: "param2-embedding"` and `Authorization: Bearer $PARAM_API_KEY` (implemented in `haqsetu-v5/src/app.py` and `haqsetu-v5/src/retrieval.py`):
+- 🏦 **Bank** — distinguish a frozen account from a dormant one or a missing Aadhaar mapping.
+- 🎓 **College** — identify registration and application issues to raise with the institute.
+- 🪪 **Profile** — find the field to check when a portal entry fails validation.
+- 🗂️ **Pocket Pass** — take a printable question to the counter in the staff member’s language.
 
-1. **Startup probe** (`launch.py` / `src/app.py --probe`): 1 call (`"Namaste from Param Embedding"`).
-2. **Baseline guide index** (`index()`): 1 call per uncached issue row (28 total), cached on disk by SHA-256 (`.cache-*`).
-3. **Experimental multi-vector guide index** (`mv_index()`): when `mode="multivector"` is selected in live mode, 1 call per uncached facet (`en`, `indic`, `cues` for 28 issues), cached on disk (`.cache-mv-*`).
-4. **Live search & diagnostics** (`POST /search`, `POST /diagnostics`): 1 call for an uncached query passing `guard()`/`precheck()`, cached in-memory in a 128-entry LRU (`QueryVectorCache`). Queries caught by deterministic `precheck()` make 0 calls unless `plot` or `includeDiagnostics` is explicitly requested.
-5. **Phrase similarity lab** (`POST /pair`): 1 call per uncached phrase (up to 2 calls).
-6. **Batch evaluation** (`src/app.py --evaluate`, `evaluation/fresh.py`): 1 call per uncached query in `evaluation/queries.txt` (300) or `evaluation/fresh.txt` (30).
-7. **Retry rules**: Eligible HTTP `400` retries once as a single-element array, and guide rows allow one compact English retry. `embed_cached()` retries transient `429`/`5xx`/network failures up to 2 times with short backoff (`401`/`403` never retry).
-8. **Zero-call paths**: Offline preview (`docs/index.html`), keyword overlap fallback, HaqSetu Pocket Pass, `localStorage` progress tracking, `.usage.sqlite` counters, and unit tests make **0** model calls.
+> **Try it in Kannada** — Copy `ನನ್ನ ಬ್ಯಾಂಕ್ ಖಾತೆ ಫ್ರೀಜ್ ಆಗಿದೆ` (“My bank account is frozen”) into the [student guide](https://haq-setu-theta.vercel.app/). In our live check, Param 2 ranked **Frozen account** first. Keyword search returned no match.
 
-## Measured Evaluation Summary
+## 📸 Prototype walkthrough
 
-- **V6.2 Three-Method Live Benchmark (`haqsetu-v5/evaluation/v6_2/summary.json`, 300 queries in `queries.txt`, 0 failed requests)**:
-  - **Param 2 Single-Vector (Retained primary)**: `213/240` (88.8%) Top-1, `237/240` (98.8%) Top-3, `234/240` (97.5%) shown Top-3, MRR@3 `0.9340`, `234/240` (97.5%) destination, `30/30` (100.0%) clarify, `29/30` (96.7%) outside (`0` false positives), median `374.4 ms`, P95 `708.7 ms`.
-  - **Param 2 Multi-Vector (Experimental)**: `212/240` (88.3%) Top-1, `232/240` (96.7%) Top-3, `229/240` (95.4%) shown Top-3, MRR@3 `0.9201`, `228/240` (95.0%) destination, `30/30` clarify, `29/30` outside (`0` false positives), median `536.7 ms`, P95 `845.3 ms`.
-  - **Keyword Baseline**: `126/240` (52.5%) Top-1, `154/240` (64.2%) Top-3, `146/240` (60.8%) shown Top-3, MRR@3 `0.5778`, `184/240` (76.7%) destination, `30/30` clarify, `29/30` outside (`0` false positives), median `0.9 ms`, P95 `1.3 ms`.
-- **V6.2 Synthetic 24-Language Benchmark (`haqsetu-v5/evaluation/v6_2/crosslang_672.json`, 672 synthetic queries = 28 issues × 24 languages, 0 failed requests)**:
-  - **Retrieval**: `667/672` (99.3%) Top-1, `670/672` (99.7%) Top-3 & shown Top-3, MRR@3 `0.9948`, `670/672` (99.7%) destination, median `381.9 ms`, P95 `650.9 ms`.
-  - **Script/Vocabulary Language Detection**: `662/672` (98.5%) accuracy across all 24 languages (including RTL Urdu/Kashmiri/Sindhi, Ol Chiki Santali, Meetei Mayek Manipuri, and Hinglish).
-  - **Live 24×24 Similarity Matrix (`haqsetu-v5/evaluation/v6_2/similarity_heatmap.json`)**: Measured via `/pair` (`param2-embedding`) across canonical issues `#12, #43, #59` (`min=0.7184`, `mean=0.8748`, `max=0.9763`).
-- **Historical V3 & V4 Archives Preserved Separately**: `haqsetu-v5/evaluation/param2.json`, `keyword.json`, `keyword-v4.json`, `RESULTS.md`, and `V4.md`.
-- **Tests (no key required)**: `python3 evaluation/validate_translations.py`, `python3 evaluation/check.py`, `python3 evaluation/test_v3.py`, `python3 evaluation/test_multilingual.py`, and `python3 evaluation/test_v5.py` inside `haqsetu-v5/`.
+| # | Screen | What to look for |
+|---|---|---|
+| 01 | [Student guide](#student-guide) | Search in your own words or browse by symptom |
+| 02 | [Status confirmation](#status-confirmation) | Compare the suggested issues with the portal message |
+| 03 | [Resolution plan](#resolution-plan) | See whom to contact and what to prepare |
+| 04 | [Bilingual Pocket Pass](#bilingual-pocket-pass) | Carry a Kannada explanation and a Marathi question |
+| 05 | [Grievance letter](#grievance-letter) | Edit a printable request |
+| 06 | [Scope check](#scope-check) | See how the guide handles an unrelated question |
+| 07 | [Judge dashboard](#judge-dashboard) | Inspect rankings, mistakes and baseline comparisons |
 
-## Limitations & Credits
+### Student guide
 
-- Covers 28 grouped MahaDBT disbursement issues (48 source rows); users should always verify live status on the official portal.
-- English (`0`), Hindi (`1`), Marathi (`2`), and Telugu (`3`) are verified localizations; indices `4..23` (Bengali through Hinglish) are complete development-time static localizations stored in `haqsetu-v5/src/locales/` and displayed with a visible `draft_human_review` notice pending native speaker sign-off.
-- Adapted from the [MahaDBT disbursement FAQ](https://mahadbt.maharashtra.gov.in/Grievance/Faqdetails) (see [`haqsetu-v5/extra/sources.md`](haqsetu-v5/extra/sources.md)).
-- BharatGen API integration follows the BharatGen Techfest Embeddathon lab.
+**01 · Describe the problem.** Start with a short status message. Leave names, account numbers, Aadhaar numbers and contact details out of the search box. Students who do not know the exact wording can pick a symptom category.
 
+![HaqSetu student guide with search, examples and accessibility controls](readme-assets/guide.png)
 
-### Language patch for f8717e3
+### Status confirmation
 
-560 of 672 prompts match localized guide explanations verbatim. This checks cross-language retrieval on synthetic text. Independent student testing is pending. Archived scores precede the detector change. The patch gives Hinglish phrases priority, restores saved language on load, and localizes example buttons. Offline mode includes limited Kannada, Bengali and Hinglish cues plus exact localized title matching. No new model calls.
+**02 · Check the match.** The Kannada query brings up a shortlist. Look for the status that matches the portal. If none fits, return to the issue list. You can override the detected language.
+
+![Kannada search results with a choice of three possible payment issues](readme-assets/shortlist.png)
+
+### Resolution plan
+
+**03 · Prepare for the bank visit.** For MahaDBT issue **#12**, the guide suggests asking whether the account is blocked from receiving credits and what is needed to lift the restriction. The checklist helps the student prepare before leaving home.
+
+![Frozen account plan in Kannada with numbered steps, a checklist and a source link](readme-assets/plan.png)
+
+### Bilingual Pocket Pass
+
+**04 · Choose a second language.** Keep Kannada for the student and choose Marathi for the staff member. The pass puts both versions side by side so the student can show the question at the counter or print it in advance.
+
+![Pocket Pass with Kannada student guidance and a Marathi staff question](readme-assets/pass.png)
+
+### Grievance letter
+
+**05 · Prepare a written request.** The same issue is shown here in English. The student can edit a template, copy the text or print it. The form stays in the browser. The student decides where to submit it.
+
+![Editable grievance letter for the frozen account example with copy and print controls](readme-assets/letter.png)
+
+### Scope check
+
+**06 · Try an unrelated question.** Enter `How can I learn to play guitar?` to see the scope warning. The guide offers a way back to scholarship categories.
+
+![An unrelated request receives an outside-scope message](readme-assets/scope.png)
+
+### Judge dashboard
+
+**07 · Inspect the evidence.** Open the [dashboard](https://haq-setu-theta.vercel.app/#judge) to compare three search methods. Inspect a failed query to see which issue ranked first and whether the right destination still appeared.
+
+![V6.2 results for single-vector search, multi-vector search and keywords](readme-assets/dashboard.png)
+
+---
+
+## 📊 V6.2 evaluation
+
+The [300 synthetic examples](haqsetu-v5/evaluation/queries.txt) include 240 with an expected issue, 30 vague requests and 30 unrelated questions. On the 240 clear cases, the default single-vector search found **87 more correct first choices** than keyword search. It also had a lower median retrieval time than the three-vector experiment.
+
+| Method | First | Within three | Shown after rules | Median over 300 |
+|---|---:|---:|---:|---:|
+| [Keyword](haqsetu-v5/evaluation/v6_2/keyword.json) | 126 (52.5%) | 154 | 146 | 0.9 ms |
+| [Param 2 single](haqsetu-v5/evaluation/v6_2/param2_single.json) | **213 (88.8%)** | **237 (98.8%)** | 234 | 374.4 ms |
+| [Param 2 multi](haqsetu-v5/evaluation/v6_2/param2_multivector.json) | 212 (88.3%) | 232 | 229 | 536.7 ms |
+
+Single-vector search ranked the right destination first in 234/240 cases. All 30 vague requests triggered clarification. Of 30 unrelated questions, 29 were rejected and one prompted clarification. Production requests can take much longer than the recorded benchmark. Four checks on 17 December returned in roughly 14–19 seconds of reported server processing time.
+
+### Language coverage
+
+The separate [672-query language check](haqsetu-v5/evaluation/v6_2/crosslang_672.json) recorded 667 correct first results and 662 correct language detections. **560 prompts match localized guide explanations verbatim.** Treat this as a synthetic language coverage check. Independent testing with students remains pending. The scores predate the latest language patch. [Previous V3 results](haqsetu-v5/evaluation/RESULTS.md) use an earlier baseline.
+
+Tested options include Assamese, Bengali, Bodo, Dogri, Gujarati, Hindi, Kannada, Kashmiri, Konkani, Maithili, Malayalam, Manipuri, Marathi, Nepali, Odia, Punjabi, Sanskrit, Santali, Sindhi, Tamil, Telugu, Urdu, English and Hinglish. Twenty locales carry draft labels. Shared scripts and short mixed-language queries can confuse detection. Users can change the language. Offline detection is limited.
+
+[Read the full V6.2 benchmark](haqsetu-v5/evaluation/v6_2/summary.md)
+
+## 🔍 How matching works
+
+The server compares the student’s description with the indexed issue descriptions. Cosine similarity determines the order. Rules decide whether to ask for clarification, show a shortlist or flag a request as outside scope. Once the student confirms an issue, HaqSetu displays its stored guidance.
+
+### Every model call
+
+The only runtime model is BharatGen `param2-embedding`. [The Python client](haqsetu-v5/src/app.py) sends text with server-side Bearer authentication to `https://api-3cf4b59f.bharatgen.com/v1/embeddings`. It normalizes 2,048-dimensional vectors and ranks by cosine similarity. The [retrieval code](haqsetu-v5/src/retrieval.py) uses deterministic rules and [stored translations](haqsetu-v5/src/translations_ui.json). No generative model, translation API or learned reranker runs inside HaqSetu.
+
+- The launcher or `--probe` sends a test phrase per live check.
+- The baseline index embeds each missing guide once, up to 28. Experimental indexing embeds up to three facets per issue, 84 in total.
+- Live `/search` and `/diagnostics` embed one query on cache miss or explicit bypass. A search stopped by early rules skips inference unless plotting or diagnostics require retrieval. The projection reuses vectors.
+- `/pair` embeds up to two uncached phrases. The heatmap runner uses this route across three example issues.
+- The V6.2 benchmark and language runners use the same search endpoint. Live benchmark requests can bypass the cache. Legacy `--evaluate` and `evaluation/fresh.py` embed evaluation queries in live mode. Index construction and retries can incur extra calls.
+- An eligible HTTP 400 retries with a single-element array. Baseline guide rows can retry with shorter English text. Cached embedding requests can retry transient failures twice.
+- Keyword search, saved replay, static export, progress, letter templates and Pocket Pass need no inference.
+
+## Quick start
+
+### 1️⃣ Get the code
+
+~~~sh
+git clone https://github.com/matrixminer07/HaqSetu.git
+cd HaqSetu
+~~~
+
+### 2️⃣ Start the guide
+
+Use Python 3.10+ with the standard library. From the repository root on Windows run the following commands.
+
+```powershell
+cd haqsetu-v5
+py launch.py
+```
+
+On Linux or macOS use `cd haqsetu-v5 && python3 launch.py`. Enter the event key at the hidden prompt or configure `PARAM_API_KEY` on the server. Keep keys out of commits, screenshots and browser code. Choose N to skip evaluation. Open http://127.0.0.1:8000. 
+
+### 3️⃣ Explore without a key
+
+Without a key, use keyword search and saved examples. [Download the repository](https://github.com/matrixminer07/HaqSetu/archive/refs/heads/main.zip) and open `haqsetu-v5/docs/index.html` for the static demo. Rebuild with `python build_preview.py` from that directory.
+
+The Python handler serves the product. Vercel routes through `api/index.py`. The Node development proxy uses `npm install` and `npm start` from the repository root. A standalone Vite build contains the starter page.
+
+## 🧪 Tests and reproducibility
+
+Run the following in `haqsetu-v5` in a separate working copy to protect the original evaluation. Start the live Python server first. Use a fresh output directory by moving the existing `evaluation/v6_2` directory aside in that copy after startup. The runners resume saved checkpoints.
+
+```sh
+python evaluation/test_language_patch.py
+python evaluation/test_multilingual.py
+python evaluation/test_v5.py
+python evaluation/run_v6_2_benchmark.py --method keyword --url http://127.0.0.1:8000
+python evaluation/run_v6_2_benchmark.py --method single --url http://127.0.0.1:8000
+python evaluation/run_v6_2_benchmark.py --method multivector --url http://127.0.0.1:8000
+python evaluation/run_v6_2_benchmark.py --method summarize
+python evaluation/run_v6_2_crosslang.py --mode crosslang --url http://127.0.0.1:8000
+python evaluation/run_v6_2_crosslang.py --mode heatmap --url http://127.0.0.1:8000
+```
+
+## 🔒 Privacy and limits
+
+HaqSetu is an independent student project. It cannot access bank records, verify payments or file a grievance. Enter fictional status descriptions only. Live searches send text to BharatGen. The server can retain query text and vectors in an in-memory cache of 128 entries. Local progress uses browser storage. The server records aggregate interaction counters. Grievance fields stay in the browser.
+
+## 🏆 Credits and acknowledgments
+
+**Spandan and Souvik** built HaqSetu as Team ChilliChicken for the BharatGen Embeddathon at Techfest, IIT Bombay.
+
+The team adapted [MahaDBT disbursement guidance](https://mahadbt.maharashtra.gov.in/Grievance/Faqdetails) and followed the [BharatGen event notebook](https://claude.ai/artifact/Fcu3Rcm35387Kjh97yf9YM). Codex and Google AI Studio assisted development. The Python standard library and browser APIs power the guide. See [package.json](package.json) for the development dependencies. Verify the current wording with the official portal.
