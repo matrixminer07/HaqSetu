@@ -1,0 +1,7753 @@
+{
+  "method": "keyword",
+  "total": 300,
+  "retrieval": 240,
+  "failedCount": 0,
+  "hits": {
+    "top1": 126,
+    "top1Pct": 52.5,
+    "top3": 154,
+    "top3Pct": 64.2,
+    "shownTop3": 146,
+    "shownTop3Pct": 60.8,
+    "mrr": 0.5778,
+    "destination": 184,
+    "destinationPct": 76.7,
+    "clarify": 30,
+    "clarifyTotal": 30,
+    "clarifyRatePct": 100.0,
+    "labeledClarifyPct": 1.7,
+    "outside": 29,
+    "outsideTotal": 30,
+    "outsidePct": 96.7,
+    "falsePositivesUnrelated": 0,
+    "unrelatedClarifyAbstain": 1,
+    "labeledWrongMatch": 55,
+    "medianMs": 0.9,
+    "p95Ms": 1.3
+  },
+  "perLanguage": {
+    "English": {
+      "total": 28,
+      "top1": 24,
+      "top3": 26,
+      "shownTop3": 25,
+      "dest": 27,
+      "top1Pct": 85.7,
+      "top3Pct": 92.9,
+      "mrr": 0.8929,
+      "medianMs": 1.0
+    },
+    "Hindi": {
+      "total": 28,
+      "top1": 13,
+      "top3": 17,
+      "shownTop3": 17,
+      "dest": 25,
+      "top1Pct": 46.4,
+      "top3Pct": 60.7,
+      "mrr": 0.5298,
+      "medianMs": 1.0
+    },
+    "Marathi": {
+      "total": 28,
+      "top1": 18,
+      "top3": 24,
+      "shownTop3": 24,
+      "dest": 23,
+      "top1Pct": 64.3,
+      "top3Pct": 85.7,
+      "mrr": 0.7321,
+      "medianMs": 0.9
+    },
+    "Telugu": {
+      "total": 28,
+      "top1": 14,
+      "top3": 19,
+      "shownTop3": 16,
+      "dest": 26,
+      "top1Pct": 50.0,
+      "top3Pct": 67.9,
+      "mrr": 0.5893,
+      "medianMs": 0.9
+    },
+    "Hinglish": {
+      "total": 28,
+      "top1": 22,
+      "top3": 24,
+      "shownTop3": 24,
+      "dest": 27,
+      "top1Pct": 78.6,
+      "top3Pct": 85.7,
+      "mrr": 0.8214,
+      "medianMs": 1.0
+    },
+    "Gujarati": {
+      "total": 28,
+      "top1": 2,
+      "top3": 3,
+      "shownTop3": 3,
+      "dest": 8,
+      "top1Pct": 7.1,
+      "top3Pct": 10.7,
+      "mrr": 0.0893,
+      "medianMs": 1.0
+    },
+    "Bengali": {
+      "total": 28,
+      "top1": 2,
+      "top3": 3,
+      "shownTop3": 3,
+      "dest": 9,
+      "top1Pct": 7.1,
+      "top3Pct": 10.7,
+      "mrr": 0.0893,
+      "medianMs": 0.9
+    },
+    "Informal": {
+      "total": 28,
+      "top1": 22,
+      "top3": 24,
+      "shownTop3": 22,
+      "dest": 26,
+      "top1Pct": 78.6,
+      "top3Pct": 85.7,
+      "mrr": 0.8155,
+      "medianMs": 0.9
+    },
+    "Challenge": {
+      "total": 16,
+      "top1": 9,
+      "top3": 14,
+      "shownTop3": 12,
+      "dest": 13,
+      "top1Pct": 56.2,
+      "top3Pct": 87.5,
+      "mrr": 0.6875,
+      "medianMs": 0.9
+    }
+  },
+  "destConfusion": {
+    "Bank": {
+      "Bank": 119,
+      "College": 2,
+      "Profile": 1,
+      "None": 23
+    },
+    "College": {
+      "Bank": 4,
+      "College": 38,
+      "Profile": 1,
+      "None": 9
+    },
+    "Profile": {
+      "Bank": 4,
+      "College": 1,
+      "Profile": 27,
+      "None": 11
+    }
+  },
+  "failureBuckets": {
+    "unsupported_account_14": 1,
+    "decision_rule_abstain": 8,
+    "same_destination_confusion": 55,
+    "cross_destination_confusion": 56
+  },
+  "failedRequests": [],
+  "results": [
+    {
+      "idx": 0,
+      "language": "English",
+      "query": "I permanently shut my savings account last month",
+      "expected": "1",
+      "method": "keyword",
+      "returned": [
+        "1",
+        "2",
+        "8"
+      ],
+      "scores": [
+        [
+          "1",
+          0.27386
+        ],
+        [
+          "2",
+          0.16667
+        ],
+        [
+          "8",
+          0.16667
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 8.74,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 1,
+      "language": "English",
+      "query": "The branch still needs my identity documents for KYC",
+      "expected": "3",
+      "method": "keyword",
+      "returned": [
+        "3",
+        "43",
+        "46"
+      ],
+      "scores": [
+        [
+          "3",
+          0.51031
+        ],
+        [
+          "43",
+          0.18257
+        ],
+        [
+          "46",
+          0.09623
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.48,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 2,
+      "language": "English",
+      "query": "I just became an adult and my minor account needs new documents",
+      "expected": "4",
+      "method": "keyword",
+      "returned": [
+        "4",
+        "3",
+        "6"
+      ],
+      "scores": [
+        [
+          "4",
+          0.20045
+        ],
+        [
+          "3",
+          0.17678
+        ],
+        [
+          "6",
+          0.09449
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.96,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 3,
+      "language": "English",
+      "query": "My savings account went dormant after years of no use",
+      "expected": "6",
+      "method": "keyword",
+      "returned": [
+        "6",
+        "1",
+        "15"
+      ],
+      "scores": [
+        [
+          "6",
+          0.18898
+        ],
+        [
+          "1",
+          0.15811
+        ],
+        [
+          "15",
+          0.15076
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.32,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 4,
+      "language": "English",
+      "query": "NPCI mapper cannot find my Aadhaar link",
+      "expected": "11",
+      "method": "keyword",
+      "returned": [
+        "30",
+        "11",
+        "33"
+      ],
+      "scores": [
+        [
+          "30",
+          0.34816
+        ],
+        [
+          "11",
+          0.25
+        ],
+        [
+          "33",
+          0.20412
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.28,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 5,
+      "language": "English",
+      "query": "My bank has blocked all incoming credits",
+      "expected": "12",
+      "method": "keyword",
+      "returned": [
+        "12",
+        "7",
+        "6"
+      ],
+      "scores": [
+        [
+          "12",
+          0.43386
+        ],
+        [
+          "7",
+          0.16064
+        ],
+        [
+          "6",
+          0.11952
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.15,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 6,
+      "language": "English",
+      "query": "My college hasn't registered on the scholarship portal",
+      "expected": "43",
+      "method": "keyword",
+      "returned": [
+        "43",
+        "33",
+        "46"
+      ],
+      "scores": [
+        [
+          "43",
+          0.18257
+        ],
+        [
+          "33",
+          0.10206
+        ],
+        [
+          "46",
+          0.09623
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.98,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 7,
+      "language": "English",
+      "query": "My application was rejected because details were missing",
+      "expected": "51",
+      "method": "keyword",
+      "returned": [
+        "51",
+        "59",
+        "44"
+      ],
+      "scores": [
+        [
+          "51",
+          0.373
+        ],
+        [
+          "59",
+          0.1026
+        ],
+        [
+          "44",
+          0.09759
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.95,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 8,
+      "language": "English",
+      "query": "My old bank was absorbed by a different bank",
+      "expected": "54",
+      "method": "keyword",
+      "returned": [
+        "54",
+        "44",
+        "2"
+      ],
+      "scores": [
+        [
+          "54",
+          0.24254
+        ],
+        [
+          "44",
+          0.21822
+        ],
+        [
+          "2",
+          0.20412
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.95,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 9,
+      "language": "English",
+      "query": "The status says successful but my balance has not changed",
+      "expected": "55",
+      "method": "keyword",
+      "returned": [
+        "55",
+        "33",
+        "15"
+      ],
+      "scores": [
+        [
+          "55",
+          0.15119
+        ],
+        [
+          "33",
+          0.09449
+        ],
+        [
+          "15",
+          0.08058
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.24,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 10,
+      "language": "English",
+      "query": "I entered an incorrect Aadhaar in my profile",
+      "expected": "59",
+      "method": "keyword",
+      "returned": [
+        "59",
+        "46",
+        "60"
+      ],
+      "scores": [
+        [
+          "59",
+          0.34412
+        ],
+        [
+          "46",
+          0.2357
+        ],
+        [
+          "60",
+          0.125
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.97,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 11,
+      "language": "English",
+      "query": "My gender selection was refused",
+      "expected": "60",
+      "method": "keyword",
+      "returned": [
+        "60"
+      ],
+      "scores": [
+        [
+          "60",
+          0.14434
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.03,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 12,
+      "language": "Hindi",
+      "query": "मैंने पुराना बैंक खाता हमेशा के लिए बंद कर दिया था",
+      "expected": "1",
+      "method": "keyword",
+      "returned": [
+        "22",
+        "1",
+        "6"
+      ],
+      "scores": [
+        [
+          "22",
+          0.13834
+        ],
+        [
+          "1",
+          0.13484
+        ],
+        [
+          "6",
+          0.08058
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.98,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 13,
+      "language": "Hindi",
+      "query": "बैंक में पहचान का सत्यापन अधूरा है",
+      "expected": "3",
+      "method": "keyword",
+      "returned": [
+        "54",
+        "22",
+        "11"
+      ],
+      "scores": [
+        [
+          "54",
+          0.12127
+        ],
+        [
+          "22",
+          0.11471
+        ],
+        [
+          "11",
+          0.10206
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.96,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 14,
+      "language": "Hindi",
+      "query": "अब मैं बालिग हूँ और बैंक ने फिर कागज मांगे हैं",
+      "expected": "4",
+      "method": "keyword",
+      "returned": [
+        "57",
+        "54",
+        "22"
+      ],
+      "scores": [
+        [
+          "57",
+          0.1066
+        ],
+        [
+          "54",
+          0.07313
+        ],
+        [
+          "22",
+          0.06917
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.99,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 15,
+      "language": "Hindi",
+      "query": "कई साल इस्तेमाल नहीं किया तो खाता निष्क्रिय हो गया",
+      "expected": "6",
+      "method": "keyword",
+      "returned": [
+        "1",
+        "4",
+        "6"
+      ],
+      "scores": [
+        [
+          "1",
+          0.21213
+        ],
+        [
+          "4",
+          0.17928
+        ],
+        [
+          "6",
+          0.16903
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.28,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 16,
+      "language": "Hindi",
+      "query": "आधार एनपीसीआई में नहीं जुड़ा है",
+      "expected": "11",
+      "method": "keyword",
+      "returned": [
+        "11",
+        "33",
+        "59"
+      ],
+      "scores": [
+        [
+          "11",
+          0.20412
+        ],
+        [
+          "33",
+          0.125
+        ],
+        [
+          "59",
+          0.11471
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.16,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 17,
+      "language": "Hindi",
+      "query": "बैंक ने मेरा खाता फ्रीज कर दिया",
+      "expected": "12",
+      "method": "keyword",
+      "returned": [
+        "12",
+        "6",
+        "54"
+      ],
+      "scores": [
+        [
+          "12",
+          0.18334
+        ],
+        [
+          "6",
+          0.10102
+        ],
+        [
+          "54",
+          0.09167
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.97,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 18,
+      "language": "Hindi",
+      "query": "मेरे कॉलेज ने अभी पंजीकरण नहीं किया",
+      "expected": "43",
+      "method": "keyword",
+      "returned": [
+        "43",
+        "15",
+        "11"
+      ],
+      "scores": [
+        [
+          "43",
+          0.16903
+        ],
+        [
+          "15",
+          0.08058
+        ],
+        [
+          "11",
+          0.07715
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 19,
+      "language": "Hindi",
+      "query": "जानकारी कम होने से आवेदन रद्द हुआ",
+      "expected": "51",
+      "method": "keyword",
+      "returned": [
+        "51",
+        "11"
+      ],
+      "scores": [
+        [
+          "51",
+          0.15762
+        ],
+        [
+          "11",
+          0.07715
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.95,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 20,
+      "language": "Hindi",
+      "query": "मेरे बैंक का दूसरे बैंक में विलय हुआ",
+      "expected": "54",
+      "method": "keyword",
+      "returned": [
+        "54",
+        "22",
+        "11"
+      ],
+      "scores": [
+        [
+          "54",
+          0.21693
+        ],
+        [
+          "22",
+          0.1026
+        ],
+        [
+          "11",
+          0.09129
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.95,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 21,
+      "language": "Hindi",
+      "query": "भुगतान सफल दिख रहा है फिर भी रकम नहीं मिली",
+      "expected": "55",
+      "method": "keyword",
+      "returned": [
+        "55",
+        "15",
+        "11"
+      ],
+      "scores": [
+        [
+          "55",
+          0.13333
+        ],
+        [
+          "15",
+          0.07107
+        ],
+        [
+          "11",
+          0.06804
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.1,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 22,
+      "language": "Hindi",
+      "query": "मैंने आधार का नंबर गलत भरा",
+      "expected": "59",
+      "method": "keyword",
+      "returned": [
+        "59",
+        "26",
+        "60"
+      ],
+      "scores": [
+        [
+          "59",
+          0.30779
+        ],
+        [
+          "26",
+          0.11547
+        ],
+        [
+          "60",
+          0.1118
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.15,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 23,
+      "language": "Hindi",
+      "query": "फॉर्म में लिंग का विकल्प स्वीकार नहीं हो रहा",
+      "expected": "60",
+      "method": "keyword",
+      "returned": [
+        "60",
+        "1",
+        "15"
+      ],
+      "scores": [
+        [
+          "60",
+          0.09449
+        ],
+        [
+          "1",
+          0.08452
+        ],
+        [
+          "15",
+          0.08058
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.08,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 24,
+      "language": "Marathi",
+      "query": "माझे जुने खाते कायमचे बंद केले",
+      "expected": "1",
+      "method": "keyword",
+      "returned": [
+        "1",
+        "6",
+        "12"
+      ],
+      "scores": [
+        [
+          "1",
+          0.18257
+        ],
+        [
+          "6",
+          0.10911
+        ],
+        [
+          "12",
+          0.09901
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 25,
+      "language": "Marathi",
+      "query": "बँकेत ओळख पडताळणी राहिली आहे",
+      "expected": "3",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "clarify",
+      "reason": "no_candidates_scoped",
+      "ms": 1.2,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 26,
+      "language": "Marathi",
+      "query": "अठरा वर्षे पूर्ण झाल्यावर बँक नवीन कागदपत्रे मागते",
+      "expected": "4",
+      "method": "keyword",
+      "returned": [
+        "4",
+        "42",
+        "57"
+      ],
+      "scores": [
+        [
+          "4",
+          0.13363
+        ],
+        [
+          "42",
+          0.0625
+        ],
+        [
+          "57",
+          0.0625
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.48,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 27,
+      "language": "Marathi",
+      "query": "खूप दिवस व्यवहार नसल्याने खाते निष्क्रिय झाले",
+      "expected": "6",
+      "method": "keyword",
+      "returned": [
+        "6",
+        "1",
+        "33"
+      ],
+      "scores": [
+        [
+          "6",
+          0.20203
+        ],
+        [
+          "1",
+          0.16903
+        ],
+        [
+          "33",
+          0.09449
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.97,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 28,
+      "language": "Marathi",
+      "query": "बँक खात्याला आधार जोडलेला नाही",
+      "expected": "11",
+      "method": "keyword",
+      "returned": [
+        "11",
+        "33",
+        "59"
+      ],
+      "scores": [
+        [
+          "11",
+          0.18257
+        ],
+        [
+          "33",
+          0.1118
+        ],
+        [
+          "59",
+          0.1026
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 29,
+      "language": "Marathi",
+      "query": "माझे खाते बँकेने गोठवले",
+      "expected": "12",
+      "method": "keyword",
+      "returned": [
+        "12",
+        "6",
+        "1"
+      ],
+      "scores": [
+        [
+          "12",
+          0.24254
+        ],
+        [
+          "6",
+          0.13363
+        ],
+        [
+          "1",
+          0.1118
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 30,
+      "language": "Marathi",
+      "query": "कॉलेजने पोर्टलवर नोंदणी केलेली नाही",
+      "expected": "43",
+      "method": "keyword",
+      "returned": [
+        "43",
+        "15",
+        "19"
+      ],
+      "scores": [
+        [
+          "43",
+          0.1
+        ],
+        [
+          "15",
+          0.09535
+        ],
+        [
+          "19",
+          0.09535
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 31,
+      "language": "Marathi",
+      "query": "अपूर्ण माहितीमुळे अर्ज फेटाळला",
+      "expected": "51",
+      "method": "keyword",
+      "returned": [
+        "51"
+      ],
+      "scores": [
+        [
+          "51",
+          0.20851
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 32,
+      "language": "Marathi",
+      "query": "आमची बँक दुसऱ्या बँकेत विलीन झाली",
+      "expected": "54",
+      "method": "keyword",
+      "returned": [
+        "42",
+        "57"
+      ],
+      "scores": [
+        [
+          "42",
+          0.07217
+        ],
+        [
+          "57",
+          0.07217
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.87,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 33,
+      "language": "Marathi",
+      "query": "व्यवहार यशस्वी पण खात्यात रक्कम आली नाही",
+      "expected": "55",
+      "method": "keyword",
+      "returned": [
+        "55",
+        "15",
+        "19"
+      ],
+      "scores": [
+        [
+          "55",
+          0.15119
+        ],
+        [
+          "15",
+          0.08058
+        ],
+        [
+          "19",
+          0.08058
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 34,
+      "language": "Marathi",
+      "query": "आधार क्रमांक चुकून वेगळा टाकला",
+      "expected": "59",
+      "method": "keyword",
+      "returned": [
+        "59",
+        "33",
+        "44"
+      ],
+      "scores": [
+        [
+          "59",
+          0.2052
+        ],
+        [
+          "33",
+          0.1118
+        ],
+        [
+          "44",
+          0.09759
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 35,
+      "language": "Marathi",
+      "query": "अर्जातील लिंग चुकीचे दाखवत आहे",
+      "expected": "60",
+      "method": "keyword",
+      "returned": [
+        "60",
+        "42"
+      ],
+      "scores": [
+        [
+          "60",
+          0.25
+        ],
+        [
+          "42",
+          0.08839
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.87,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 36,
+      "language": "Telugu",
+      "query": "నా పాత బ్యాంకు ఖాతాను శాశ్వతంగా మూసేశాను",
+      "expected": "1",
+      "method": "keyword",
+      "returned": [
+        "54",
+        "22",
+        "42"
+      ],
+      "scores": [
+        [
+          "54",
+          0.09901
+        ],
+        [
+          "22",
+          0.09366
+        ],
+        [
+          "42",
+          0.07217
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 37,
+      "language": "Telugu",
+      "query": "బ్యాంకులో గుర్తింపు ధృవీకరణ ఇంకా పూర్తి కాలేదు",
+      "expected": "3",
+      "method": "keyword",
+      "returned": [
+        "11",
+        "55"
+      ],
+      "scores": [
+        [
+          "11",
+          0.08333
+        ],
+        [
+          "55",
+          0.08165
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 38,
+      "language": "Telugu",
+      "query": "నాకు పద్దెనిమిది ఏళ్లు నిండాక బ్యాంకు పత్రాలు అడిగింది",
+      "expected": "4",
+      "method": "keyword",
+      "returned": [
+        "4",
+        "54",
+        "22"
+      ],
+      "scores": [
+        [
+          "4",
+          0.14286
+        ],
+        [
+          "54",
+          0.09167
+        ],
+        [
+          "22",
+          0.08671
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 39,
+      "language": "Telugu",
+      "query": "లావాదేవీలు లేక ఖాతా నిష్క్రియంగా మారింది",
+      "expected": "6",
+      "method": "keyword",
+      "returned": [
+        "6",
+        "12",
+        "1"
+      ],
+      "scores": [
+        [
+          "6",
+          0.23905
+        ],
+        [
+          "12",
+          0.10847
+        ],
+        [
+          "1",
+          0.1
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 40,
+      "language": "Telugu",
+      "query": "బ్యాంక్ ఖాతాకు ఆధార్ అనుసంధానం కాలేదు",
+      "expected": "11",
+      "method": "keyword",
+      "returned": [
+        "11",
+        "33",
+        "59"
+      ],
+      "scores": [
+        [
+          "11",
+          0.18257
+        ],
+        [
+          "33",
+          0.1118
+        ],
+        [
+          "59",
+          0.1026
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 3.13,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 41,
+      "language": "Telugu",
+      "query": "బ్యాంకు నా ఖాతాను ఫ్రీజ్ చేసింది",
+      "expected": "12",
+      "method": "keyword",
+      "returned": [
+        "54",
+        "22",
+        "42"
+      ],
+      "scores": [
+        [
+          "54",
+          0.10847
+        ],
+        [
+          "22",
+          0.1026
+        ],
+        [
+          "42",
+          0.07906
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.25,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 42,
+      "language": "Telugu",
+      "query": "మా కళాశాల ఇంకా నమోదు చేసుకోలేదు",
+      "expected": "43",
+      "method": "keyword",
+      "returned": [
+        "43"
+      ],
+      "scores": [
+        [
+          "43",
+          0.2
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.33,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 43,
+      "language": "Telugu",
+      "query": "వివరాలు పూర్తిగా ఇవ్వక దరఖాస్తు తిరస్కరించారు",
+      "expected": "51",
+      "method": "keyword",
+      "returned": [
+        "51"
+      ],
+      "scores": [
+        [
+          "51",
+          0.09325
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 44,
+      "language": "Telugu",
+      "query": "మా బ్యాంకు మరో బ్యాంకులో కలిసిపోయింది",
+      "expected": "54",
+      "method": "keyword",
+      "returned": [
+        "54",
+        "22",
+        "42"
+      ],
+      "scores": [
+        [
+          "54",
+          0.10847
+        ],
+        [
+          "22",
+          0.1026
+        ],
+        [
+          "42",
+          0.07906
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 45,
+      "language": "Telugu",
+      "query": "చెల్లింపు విజయవంతం అని ఉంది కానీ డబ్బు రాలేదు",
+      "expected": "55",
+      "method": "keyword",
+      "returned": [
+        "6",
+        "55"
+      ],
+      "scores": [
+        [
+          "6",
+          0.10102
+        ],
+        [
+          "55",
+          0.07559
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.94,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 46,
+      "language": "Telugu",
+      "query": "ఆధార్ సంఖ్య తప్పుగా నమోదు చేశాను",
+      "expected": "59",
+      "method": "keyword",
+      "returned": [
+        "33",
+        "59",
+        "43"
+      ],
+      "scores": [
+        [
+          "33",
+          0.1118
+        ],
+        [
+          "59",
+          0.1026
+        ],
+        [
+          "43",
+          0.1
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 47,
+      "language": "Telugu",
+      "query": "లింగం వివరాలలో పొరపాటు వచ్చింది",
+      "expected": "60",
+      "method": "keyword",
+      "returned": [
+        "60"
+      ],
+      "scores": [
+        [
+          "60",
+          0.125
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.87,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 48,
+      "language": "Hinglish",
+      "query": "Purana khata permanently band kar diya",
+      "expected": "1",
+      "method": "keyword",
+      "returned": [
+        "1",
+        "2"
+      ],
+      "scores": [
+        [
+          "1",
+          0.27386
+        ],
+        [
+          "2",
+          0.08333
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 49,
+      "language": "Hinglish",
+      "query": "Bank mein KYC complete karna reh gaya",
+      "expected": "3",
+      "method": "keyword",
+      "returned": [
+        "3",
+        "8",
+        "4"
+      ],
+      "scores": [
+        [
+          "3",
+          0.28347
+        ],
+        [
+          "8",
+          0.1543
+        ],
+        [
+          "4",
+          0.14286
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.0,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 50,
+      "language": "Hinglish",
+      "query": "Minor wala account tha ab 18 ka ho gaya",
+      "expected": "4",
+      "method": "keyword",
+      "returned": [
+        "4",
+        "6",
+        "12"
+      ],
+      "scores": [
+        [
+          "4",
+          0.18898
+        ],
+        [
+          "6",
+          0.08909
+        ],
+        [
+          "12",
+          0.08085
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.09,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 51,
+      "language": "Hinglish",
+      "query": "Bahut time se use nahi kiya account dormant ho gaya",
+      "expected": "6",
+      "method": "keyword",
+      "returned": [
+        "6",
+        "55",
+        "12"
+      ],
+      "scores": [
+        [
+          "6",
+          0.25355
+        ],
+        [
+          "55",
+          0.12649
+        ],
+        [
+          "12",
+          0.0767
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.99,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 52,
+      "language": "Hinglish",
+      "query": "NPCI mein aadhaar seed nahi hua",
+      "expected": "11",
+      "method": "keyword",
+      "returned": [
+        "11",
+        "33",
+        "30"
+      ],
+      "scores": [
+        [
+          "11",
+          0.25
+        ],
+        [
+          "33",
+          0.20412
+        ],
+        [
+          "30",
+          0.17408
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.96,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 53,
+      "language": "Hinglish",
+      "query": "Bank ne credit freeze laga diya",
+      "expected": "12",
+      "method": "keyword",
+      "returned": [
+        "12",
+        "8",
+        "6"
+      ],
+      "scores": [
+        [
+          "12",
+          0.19803
+        ],
+        [
+          "8",
+          0.16667
+        ],
+        [
+          "6",
+          0.10911
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 54,
+      "language": "Hinglish",
+      "query": "College ka registration abhi tak nahi hua",
+      "expected": "43",
+      "method": "keyword",
+      "returned": [
+        "43",
+        "46",
+        "11"
+      ],
+      "scores": [
+        [
+          "43",
+          0.16903
+        ],
+        [
+          "46",
+          0.08909
+        ],
+        [
+          "11",
+          0.07715
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.94,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 55,
+      "language": "Hinglish",
+      "query": "Incomplete details ki wajah se form reject hua",
+      "expected": "51",
+      "method": "keyword",
+      "returned": [
+        "51",
+        "26",
+        "15"
+      ],
+      "scores": [
+        [
+          "51",
+          0.14744
+        ],
+        [
+          "26",
+          0.09129
+        ],
+        [
+          "15",
+          0.07538
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.07,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 56,
+      "language": "Hinglish",
+      "query": "Meri bank merge ho gayi",
+      "expected": "54",
+      "method": "keyword",
+      "returned": [
+        "6",
+        "3",
+        "33"
+      ],
+      "scores": [
+        [
+          "6",
+          0.11952
+        ],
+        [
+          "3",
+          0.1118
+        ],
+        [
+          "33",
+          0.1118
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.96,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 57,
+      "language": "Hinglish",
+      "query": "Payment success hai lekin balance same hai",
+      "expected": "55",
+      "method": "keyword",
+      "returned": [
+        "55",
+        "7"
+      ],
+      "scores": [
+        [
+          "55",
+          0.1633
+        ],
+        [
+          "7",
+          0.07332
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 58,
+      "language": "Hinglish",
+      "query": "Aadhaar number galat daal diya",
+      "expected": "59",
+      "method": "keyword",
+      "returned": [
+        "59",
+        "33",
+        "54"
+      ],
+      "scores": [
+        [
+          "59",
+          0.2052
+        ],
+        [
+          "33",
+          0.1118
+        ],
+        [
+          "54",
+          0.10847
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 59,
+      "language": "Hinglish",
+      "query": "Gender field accept nahi ho rahi",
+      "expected": "60",
+      "method": "keyword",
+      "returned": [
+        "60",
+        "11",
+        "55"
+      ],
+      "scores": [
+        [
+          "60",
+          0.20412
+        ],
+        [
+          "11",
+          0.08333
+        ],
+        [
+          "55",
+          0.08165
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 60,
+      "language": "English",
+      "query": "Bank says my deposit is unclaimed",
+      "expected": "2",
+      "method": "keyword",
+      "returned": [
+        "2",
+        "14",
+        "6"
+      ],
+      "scores": [
+        [
+          "2",
+          0.20412
+        ],
+        [
+          "14",
+          0.17678
+        ],
+        [
+          "6",
+          0.13363
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 61,
+      "language": "Hindi",
+      "query": "जमा पर किसी ने दावा नहीं किया",
+      "expected": "2",
+      "method": "keyword",
+      "returned": [
+        "55",
+        "15",
+        "11"
+      ],
+      "scores": [
+        [
+          "55",
+          0.15119
+        ],
+        [
+          "15",
+          0.08058
+        ],
+        [
+          "11",
+          0.07715
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.93,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 62,
+      "language": "Marathi",
+      "query": "माझी ठेव बेवारस दाखवते",
+      "expected": "2",
+      "method": "keyword",
+      "returned": [
+        "2",
+        "55",
+        "14"
+      ],
+      "scores": [
+        [
+          "2",
+          0.20412
+        ],
+        [
+          "55",
+          0.1
+        ],
+        [
+          "14",
+          0.08839
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 63,
+      "language": "Telugu",
+      "query": "డిపాజిట్ ఎవరూ క్లెయిమ్ చేయలేదంటున్నారు",
+      "expected": "2",
+      "method": "keyword",
+      "returned": [
+        "2"
+      ],
+      "scores": [
+        [
+          "2",
+          0.10206
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 64,
+      "language": "Hinglish",
+      "query": "mera deposit unclaimed dikha raha",
+      "expected": "2",
+      "method": "keyword",
+      "returned": [
+        "2",
+        "14"
+      ],
+      "scores": [
+        [
+          "2",
+          0.09129
+        ],
+        [
+          "14",
+          0.07906
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 65,
+      "language": "English",
+      "query": "This instalment is bigger than what I can receive in one go",
+      "expected": "7",
+      "method": "keyword",
+      "returned": [
+        "7"
+      ],
+      "scores": [
+        [
+          "7",
+          0.08032
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 66,
+      "language": "Hindi",
+      "query": "एक बार में इतनी रकम नहीं आ सकती",
+      "expected": "7",
+      "method": "keyword",
+      "returned": [
+        "15",
+        "11",
+        "55"
+      ],
+      "scores": [
+        [
+          "15",
+          0.08058
+        ],
+        [
+          "11",
+          0.07715
+        ],
+        [
+          "55",
+          0.07559
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 67,
+      "language": "Marathi",
+      "query": "एका वेळी इतके पैसे येऊ शकत नाहीत",
+      "expected": "7",
+      "method": "keyword",
+      "returned": [
+        "55",
+        "7"
+      ],
+      "scores": [
+        [
+          "55",
+          0.07559
+        ],
+        [
+          "7",
+          0.06788
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 68,
+      "language": "Telugu",
+      "query": "ఒక్కసారి ఇంత మొత్తం తీసుకోలేనన్నారు",
+      "expected": "7",
+      "method": "keyword",
+      "returned": [
+        "8"
+      ],
+      "scores": [
+        [
+          "8",
+          0.10206
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 69,
+      "language": "Hinglish",
+      "query": "ek baar mein itna credit allowed nahi",
+      "expected": "7",
+      "method": "keyword",
+      "returned": [
+        "11",
+        "8",
+        "55"
+      ],
+      "scores": [
+        [
+          "11",
+          0.07715
+        ],
+        [
+          "8",
+          0.07715
+        ],
+        [
+          "55",
+          0.07559
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 70,
+      "language": "English",
+      "query": "I have used up the cumulative credit ceiling",
+      "expected": "8",
+      "method": "keyword",
+      "returned": [
+        "8"
+      ],
+      "scores": [
+        [
+          "8",
+          0.18257
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.96,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 71,
+      "language": "Hindi",
+      "query": "पूरे खाते की जमा सीमा भर गई",
+      "expected": "8",
+      "method": "keyword",
+      "returned": [
+        "7",
+        "6",
+        "12"
+      ],
+      "scores": [
+        [
+          "7",
+          0.13577
+        ],
+        [
+          "6",
+          0.10102
+        ],
+        [
+          "12",
+          0.09167
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.22,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 72,
+      "language": "Marathi",
+      "query": "एकूण जमा रकमेची मर्यादा संपली",
+      "expected": "8",
+      "method": "keyword",
+      "returned": [
+        "8",
+        "55",
+        "7"
+      ],
+      "scores": [
+        [
+          "8",
+          0.18257
+        ],
+        [
+          "55",
+          0.08944
+        ],
+        [
+          "7",
+          0.08032
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.28,
+      "cacheHit": false,
+      "detectedLang": 18,
+      "error": null
+    },
+    {
+      "idx": 73,
+      "language": "Telugu",
+      "query": "ఖాతా మొత్తం జమ హద్దు దాటింది",
+      "expected": "8",
+      "method": "keyword",
+      "returned": [
+        "8",
+        "6",
+        "12"
+      ],
+      "scores": [
+        [
+          "8",
+          0.18257
+        ],
+        [
+          "6",
+          0.11952
+        ],
+        [
+          "12",
+          0.10847
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.29,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 74,
+      "language": "Hinglish",
+      "query": "poore saal ka account limit cross",
+      "expected": "8",
+      "method": "keyword",
+      "returned": [
+        "8",
+        "4",
+        "7"
+      ],
+      "scores": [
+        [
+          "8",
+          0.16667
+        ],
+        [
+          "4",
+          0.1543
+        ],
+        [
+          "7",
+          0.14665
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.96,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 75,
+      "language": "English",
+      "query": "I submitted my fixed deposit instead of savings",
+      "expected": "14",
+      "method": "keyword",
+      "returned": [
+        "14",
+        "1",
+        "2"
+      ],
+      "scores": [
+        [
+          "14",
+          0.23717
+        ],
+        [
+          "1",
+          0.1
+        ],
+        [
+          "2",
+          0.09129
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 76,
+      "language": "Hindi",
+      "query": "मैंने बचत की जगह कर्ज वाला खाता दिया",
+      "expected": "14",
+      "method": "keyword",
+      "returned": [
+        "6",
+        "12",
+        "22"
+      ],
+      "scores": [
+        [
+          "6",
+          0.09449
+        ],
+        [
+          "12",
+          0.08575
+        ],
+        [
+          "22",
+          0.08111
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 77,
+      "language": "Marathi",
+      "query": "बचत खात्याऐवजी मुदत ठेव दिली",
+      "expected": "14",
+      "method": "keyword",
+      "returned": [
+        "14",
+        "2"
+      ],
+      "scores": [
+        [
+          "14",
+          0.15811
+        ],
+        [
+          "2",
+          0.09129
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 78,
+      "language": "Telugu",
+      "query": "పొదుపు బదులు రుణ ఖాతా ఇచ్చాను",
+      "expected": "14",
+      "method": "keyword",
+      "returned": [
+        "14",
+        "6",
+        "12"
+      ],
+      "scores": [
+        [
+          "14",
+          0.15811
+        ],
+        [
+          "6",
+          0.11952
+        ],
+        [
+          "12",
+          0.10847
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 79,
+      "language": "Hinglish",
+      "query": "loan wale account par scholarship reject",
+      "expected": "14",
+      "method": "keyword",
+      "returned": [
+        "14",
+        "6",
+        "12"
+      ],
+      "scores": [
+        [
+          "14",
+          0.14434
+        ],
+        [
+          "6",
+          0.10911
+        ],
+        [
+          "12",
+          0.09901
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 80,
+      "language": "English",
+      "query": "There is no record of this account at the branch",
+      "expected": "15",
+      "method": "keyword",
+      "returned": [
+        "15",
+        "6",
+        "3"
+      ],
+      "scores": [
+        [
+          "15",
+          0.2132
+        ],
+        [
+          "6",
+          0.13363
+        ],
+        [
+          "3",
+          0.125
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 81,
+      "language": "Hindi",
+      "query": "बैंक के रिकॉर्ड में ऐसा खाता नहीं है",
+      "expected": "15",
+      "method": "keyword",
+      "returned": [
+        "15",
+        "11",
+        "6"
+      ],
+      "scores": [
+        [
+          "15",
+          0.17408
+        ],
+        [
+          "11",
+          0.16667
+        ],
+        [
+          "6",
+          0.10911
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 82,
+      "language": "Marathi",
+      "query": "बँकेच्या नोंदीत हे खातेच नाही",
+      "expected": "15",
+      "method": "keyword",
+      "returned": [
+        "15",
+        "19",
+        "11"
+      ],
+      "scores": [
+        [
+          "15",
+          0.09535
+        ],
+        [
+          "19",
+          0.09535
+        ],
+        [
+          "11",
+          0.09129
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 83,
+      "language": "Telugu",
+      "query": "బ్యాంకు రికార్డులో ఖాతా లేదంటున్నారు",
+      "expected": "15",
+      "method": "keyword",
+      "returned": [
+        "6",
+        "12",
+        "54"
+      ],
+      "scores": [
+        [
+          "6",
+          0.13363
+        ],
+        [
+          "12",
+          0.12127
+        ],
+        [
+          "54",
+          0.12127
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 84,
+      "language": "Hinglish",
+      "query": "bank bola aisa account hai hi nahi",
+      "expected": "15",
+      "method": "keyword",
+      "returned": [
+        "55",
+        "6",
+        "12"
+      ],
+      "scores": [
+        [
+          "55",
+          0.22678
+        ],
+        [
+          "6",
+          0.20203
+        ],
+        [
+          "12",
+          0.18334
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 85,
+      "language": "English",
+      "query": "Bank spells my surname differently",
+      "expected": "19",
+      "method": "keyword",
+      "returned": [
+        "6",
+        "3",
+        "33"
+      ],
+      "scores": [
+        [
+          "6",
+          0.13363
+        ],
+        [
+          "3",
+          0.125
+        ],
+        [
+          "33",
+          0.125
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 86,
+      "language": "Hindi",
+      "query": "बैंक में उपनाम अलग लिखा है",
+      "expected": "19",
+      "method": "keyword",
+      "returned": [
+        "57",
+        "54",
+        "22"
+      ],
+      "scores": [
+        [
+          "57",
+          0.17678
+        ],
+        [
+          "54",
+          0.12127
+        ],
+        [
+          "22",
+          0.11471
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 87,
+      "language": "Marathi",
+      "query": "बँकेत माझे आडनाव वेगळे आहे",
+      "expected": "19",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "clarify",
+      "reason": "no_candidates_scoped",
+      "ms": 0.87,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 88,
+      "language": "Telugu",
+      "query": "బ్యాంకులో ఇంటిపేరు వేరుగా ఉంది",
+      "expected": "19",
+      "method": "keyword",
+      "returned": [
+        "6"
+      ],
+      "scores": [
+        [
+          "6",
+          0.13363
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.85,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 89,
+      "language": "Hinglish",
+      "query": "passbook aur form ke naam match nahi",
+      "expected": "19",
+      "method": "keyword",
+      "returned": [
+        "26",
+        "19",
+        "11"
+      ],
+      "scores": [
+        [
+          "26",
+          0.09759
+        ],
+        [
+          "19",
+          0.08058
+        ],
+        [
+          "11",
+          0.07715
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.02,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 90,
+      "language": "English",
+      "query": "Receiving bank cannot participate in clearing",
+      "expected": "22",
+      "method": "keyword",
+      "returned": [
+        "22",
+        "15",
+        "6"
+      ],
+      "scores": [
+        [
+          "22",
+          0.30779
+        ],
+        [
+          "15",
+          0.19069
+        ],
+        [
+          "6",
+          0.11952
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.15,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 91,
+      "language": "Hindi",
+      "query": "बैंक को क्लियरिंग से रोका गया",
+      "expected": "22",
+      "method": "keyword",
+      "returned": [
+        "22",
+        "11",
+        "54"
+      ],
+      "scores": [
+        [
+          "22",
+          0.18732
+        ],
+        [
+          "11",
+          0.16667
+        ],
+        [
+          "54",
+          0.09901
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.01,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 92,
+      "language": "Marathi",
+      "query": "बँकेला क्लिअरिंग करण्याची परवानगी नाही",
+      "expected": "22",
+      "method": "keyword",
+      "returned": [
+        "22",
+        "15",
+        "19"
+      ],
+      "scores": [
+        [
+          "22",
+          0.1026
+        ],
+        [
+          "15",
+          0.09535
+        ],
+        [
+          "19",
+          0.09535
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.17,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 93,
+      "language": "Telugu",
+      "query": "బ్యాంకుకు క్లియరింగ్ అనుమతి లేదు",
+      "expected": "22",
+      "method": "keyword",
+      "returned": [
+        "22"
+      ],
+      "scores": [
+        [
+          "22",
+          0.11471
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.1,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 94,
+      "language": "Hinglish",
+      "query": "bank clearing suspend ho gaya",
+      "expected": "22",
+      "method": "keyword",
+      "returned": [
+        "22",
+        "6",
+        "3"
+      ],
+      "scores": [
+        [
+          "22",
+          0.2052
+        ],
+        [
+          "6",
+          0.11952
+        ],
+        [
+          "3",
+          0.1118
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.03,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 95,
+      "language": "English",
+      "query": "The form rejects the calendar date",
+      "expected": "26",
+      "method": "keyword",
+      "returned": [
+        "26"
+      ],
+      "scores": [
+        [
+          "26",
+          0.2582
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.04,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 96,
+      "language": "Hindi",
+      "query": "दिन और महीना डालने पर त्रुटि आई",
+      "expected": "26",
+      "method": "keyword",
+      "returned": [
+        "49",
+        "57"
+      ],
+      "scores": [
+        [
+          "49",
+          0.07412
+        ],
+        [
+          "57",
+          0.06682
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 1.08,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 97,
+      "language": "Marathi",
+      "query": "दिनांक स्वीकारला जात नाही",
+      "expected": "26",
+      "method": "keyword",
+      "returned": [
+        "15",
+        "19",
+        "11"
+      ],
+      "scores": [
+        [
+          "15",
+          0.1066
+        ],
+        [
+          "19",
+          0.1066
+        ],
+        [
+          "11",
+          0.10206
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.03,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 98,
+      "language": "Telugu",
+      "query": "నేను ఇచ్చిన తేదీ అంగీకరించలేదు",
+      "expected": "26",
+      "method": "keyword",
+      "returned": [
+        "26"
+      ],
+      "scores": [
+        [
+          "26",
+          0.1291
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.04,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 99,
+      "language": "Hinglish",
+      "query": "form meri date accept nahi karta",
+      "expected": "26",
+      "method": "keyword",
+      "returned": [
+        "26",
+        "11",
+        "55"
+      ],
+      "scores": [
+        [
+          "26",
+          0.21082
+        ],
+        [
+          "11",
+          0.08333
+        ],
+        [
+          "55",
+          0.08165
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.01,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 100,
+      "language": "English",
+      "query": "My bank unlinked Aadhaar after it worked earlier",
+      "expected": "30",
+      "method": "keyword",
+      "returned": [
+        "54",
+        "33",
+        "1"
+      ],
+      "scores": [
+        [
+          "54",
+          0.29704
+        ],
+        [
+          "33",
+          0.20412
+        ],
+        [
+          "1",
+          0.18257
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.04,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 101,
+      "language": "Hindi",
+      "query": "पहले जुड़ा आधार बैंक ने हटा दिया",
+      "expected": "30",
+      "method": "keyword",
+      "returned": [
+        "11",
+        "33",
+        "54"
+      ],
+      "scores": [
+        [
+          "11",
+          0.1543
+        ],
+        [
+          "33",
+          0.09449
+        ],
+        [
+          "54",
+          0.09167
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.06,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 102,
+      "language": "Marathi",
+      "query": "आधी जोडलेला आधार बँकेने काढला",
+      "expected": "30",
+      "method": "keyword",
+      "returned": [
+        "33",
+        "59",
+        "30"
+      ],
+      "scores": [
+        [
+          "33",
+          0.1118
+        ],
+        [
+          "59",
+          0.1026
+        ],
+        [
+          "30",
+          0.09535
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.04,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 103,
+      "language": "Telugu",
+      "query": "ముందు ఉన్న ఆధార్ లింకును బ్యాంకు తీసేసింది",
+      "expected": "30",
+      "method": "keyword",
+      "returned": [
+        "33",
+        "54",
+        "59"
+      ],
+      "scores": [
+        [
+          "33",
+          0.10206
+        ],
+        [
+          "54",
+          0.09901
+        ],
+        [
+          "59",
+          0.09366
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.11,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 104,
+      "language": "Hinglish",
+      "query": "pehle linked tha ab NPCI se hata diya",
+      "expected": "30",
+      "method": "keyword",
+      "returned": [
+        "33",
+        "1",
+        "19"
+      ],
+      "scores": [
+        [
+          "33",
+          0.08839
+        ],
+        [
+          "1",
+          0.07906
+        ],
+        [
+          "19",
+          0.07538
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.0,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 105,
+      "language": "English",
+      "query": "Portal calls my UID inactive",
+      "expected": "33",
+      "method": "keyword",
+      "returned": [
+        "33",
+        "6",
+        "54"
+      ],
+      "scores": [
+        [
+          "33",
+          0.375
+        ],
+        [
+          "6",
+          0.13363
+        ],
+        [
+          "54",
+          0.12127
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.2,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 106,
+      "language": "Hindi",
+      "query": "आधार अब सक्रिय नहीं दिखता",
+      "expected": "33",
+      "method": "keyword",
+      "returned": [
+        "11",
+        "33",
+        "59"
+      ],
+      "scores": [
+        [
+          "11",
+          0.18257
+        ],
+        [
+          "33",
+          0.1118
+        ],
+        [
+          "59",
+          0.1026
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.02,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 107,
+      "language": "Marathi",
+      "query": "माझा आधार सक्रिय नाही असे दाखवते",
+      "expected": "33",
+      "method": "keyword",
+      "returned": [
+        "11",
+        "55",
+        "33"
+      ],
+      "scores": [
+        [
+          "11",
+          0.16667
+        ],
+        [
+          "55",
+          0.1633
+        ],
+        [
+          "33",
+          0.10206
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.08,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 108,
+      "language": "Telugu",
+      "query": "ఆధార్ యాక్టివ్ కాదంటోంది",
+      "expected": "33",
+      "method": "keyword",
+      "returned": [
+        "33",
+        "59",
+        "30"
+      ],
+      "scores": [
+        [
+          "33",
+          0.14434
+        ],
+        [
+          "59",
+          0.13245
+        ],
+        [
+          "30",
+          0.12309
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.11,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 109,
+      "language": "Hinglish",
+      "query": "UID ab active nahi dikhata",
+      "expected": "33",
+      "method": "keyword",
+      "returned": [
+        "33",
+        "11",
+        "45"
+      ],
+      "scores": [
+        [
+          "33",
+          0.1118
+        ],
+        [
+          "11",
+          0.09129
+        ],
+        [
+          "45",
+          0.09129
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.01,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 110,
+      "language": "English",
+      "query": "PFMS cannot recognise the name of my post office",
+      "expected": "42",
+      "method": "keyword",
+      "returned": [
+        "42",
+        "46",
+        "43"
+      ],
+      "scores": [
+        [
+          "42",
+          0.28868
+        ],
+        [
+          "46",
+          0.19245
+        ],
+        [
+          "43",
+          0.09129
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 111,
+      "language": "Hindi",
+      "query": "डाकघर का नाम सूची से नहीं मिलता",
+      "expected": "42",
+      "method": "keyword",
+      "returned": [
+        "11",
+        "42",
+        "15"
+      ],
+      "scores": [
+        [
+          "11",
+          0.16667
+        ],
+        [
+          "42",
+          0.14434
+        ],
+        [
+          "15",
+          0.08704
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 112,
+      "language": "Marathi",
+      "query": "टपाल कार्यालयाचे नाव यादीत नाही",
+      "expected": "42",
+      "method": "keyword",
+      "returned": [
+        "42",
+        "19",
+        "15"
+      ],
+      "scores": [
+        [
+          "42",
+          0.23717
+        ],
+        [
+          "19",
+          0.19069
+        ],
+        [
+          "15",
+          0.09535
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.45,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 113,
+      "language": "Telugu",
+      "query": "పోస్టాఫీసు పేరు జాబితాలో లేదు",
+      "expected": "42",
+      "method": "keyword",
+      "returned": [
+        "42",
+        "19"
+      ],
+      "scores": [
+        [
+          "42",
+          0.17678
+        ],
+        [
+          "19",
+          0.1066
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.93,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 114,
+      "language": "Hinglish",
+      "query": "bank ka naam master list mein nahi",
+      "expected": "42",
+      "method": "keyword",
+      "returned": [
+        "42",
+        "19",
+        "11"
+      ],
+      "scores": [
+        [
+          "42",
+          0.20045
+        ],
+        [
+          "19",
+          0.16116
+        ],
+        [
+          "11",
+          0.1543
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 115,
+      "language": "English",
+      "query": "PFMS rejects my savings account digits",
+      "expected": "44",
+      "method": "keyword",
+      "returned": [
+        "1",
+        "44",
+        "2"
+      ],
+      "scores": [
+        [
+          "1",
+          0.2
+        ],
+        [
+          "44",
+          0.19518
+        ],
+        [
+          "2",
+          0.18257
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 116,
+      "language": "Hindi",
+      "query": "पीएफएमएस खाता नंबर स्वीकार नहीं करता",
+      "expected": "44",
+      "method": "keyword",
+      "returned": [
+        "15",
+        "6",
+        "12"
+      ],
+      "scores": [
+        [
+          "15",
+          0.17408
+        ],
+        [
+          "6",
+          0.10911
+        ],
+        [
+          "12",
+          0.09901
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 117,
+      "language": "Marathi",
+      "query": "पीएफएमएसने खाते क्रमांक नाकारला",
+      "expected": "44",
+      "method": "keyword",
+      "returned": [
+        "44",
+        "6",
+        "12"
+      ],
+      "scores": [
+        [
+          "44",
+          0.21822
+        ],
+        [
+          "6",
+          0.13363
+        ],
+        [
+          "12",
+          0.12127
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 118,
+      "language": "Telugu",
+      "query": "పీఎఫ్‌ఎంఎస్ ఖాతా నంబరు తిరస్కరించింది",
+      "expected": "44",
+      "method": "keyword",
+      "returned": [
+        "6",
+        "12",
+        "1"
+      ],
+      "scores": [
+        [
+          "6",
+          0.13363
+        ],
+        [
+          "12",
+          0.12127
+        ],
+        [
+          "1",
+          0.1118
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 119,
+      "language": "Hinglish",
+      "query": "PFMS account no galat bata raha",
+      "expected": "44",
+      "method": "keyword",
+      "returned": [
+        "44",
+        "15",
+        "6"
+      ],
+      "scores": [
+        [
+          "44",
+          0.17817
+        ],
+        [
+          "15",
+          0.17408
+        ],
+        [
+          "6",
+          0.10911
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 120,
+      "language": "English",
+      "query": "The branch IFSC is no longer active",
+      "expected": "45",
+      "method": "keyword",
+      "returned": [
+        "45",
+        "3",
+        "46"
+      ],
+      "scores": [
+        [
+          "45",
+          0.27386
+        ],
+        [
+          "3",
+          0.1118
+        ],
+        [
+          "46",
+          0.10541
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 121,
+      "language": "Hindi",
+      "query": "मेरी शाखा का IFSC अब चालू नहीं है",
+      "expected": "45",
+      "method": "keyword",
+      "returned": [
+        "46",
+        "15",
+        "11"
+      ],
+      "scores": [
+        [
+          "46",
+          0.09623
+        ],
+        [
+          "15",
+          0.08704
+        ],
+        [
+          "11",
+          0.08333
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 122,
+      "language": "Marathi",
+      "query": "शाखेचा IFSC बंद झाला",
+      "expected": "45",
+      "method": "keyword",
+      "returned": [
+        "22",
+        "1",
+        "45"
+      ],
+      "scores": [
+        [
+          "22",
+          0.11471
+        ],
+        [
+          "1",
+          0.1118
+        ],
+        [
+          "45",
+          0.10206
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 123,
+      "language": "Telugu",
+      "query": "శాఖ IFSC పనిచేయడం లేదు",
+      "expected": "45",
+      "method": "keyword",
+      "returned": [
+        "46",
+        "45",
+        "57"
+      ],
+      "scores": [
+        [
+          "46",
+          0.11785
+        ],
+        [
+          "45",
+          0.10206
+        ],
+        [
+          "57",
+          0.08839
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 124,
+      "language": "Hinglish",
+      "query": "IFSC inactive bol raha",
+      "expected": "45",
+      "method": "keyword",
+      "returned": [
+        "45",
+        "6",
+        "33"
+      ],
+      "scores": [
+        [
+          "45",
+          0.20412
+        ],
+        [
+          "6",
+          0.13363
+        ],
+        [
+          "33",
+          0.125
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 125,
+      "language": "English",
+      "query": "I chose the wrong post office branch",
+      "expected": "46",
+      "method": "keyword",
+      "returned": [
+        "46",
+        "42",
+        "3"
+      ],
+      "scores": [
+        [
+          "46",
+          0.31623
+        ],
+        [
+          "42",
+          0.23717
+        ],
+        [
+          "3",
+          0.1118
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 126,
+      "language": "Hindi",
+      "query": "गलत बैंक शाखा चुनी गई",
+      "expected": "46",
+      "method": "keyword",
+      "returned": [
+        "46",
+        "42",
+        "26"
+      ],
+      "scores": [
+        [
+          "46",
+          0.21082
+        ],
+        [
+          "42",
+          0.15811
+        ],
+        [
+          "26",
+          0.11547
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.94,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 127,
+      "language": "Marathi",
+      "query": "मी दुसरी शाखा निवडली",
+      "expected": "46",
+      "method": "keyword",
+      "returned": [
+        "46"
+      ],
+      "scores": [
+        [
+          "46",
+          0.11785
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 3.42,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 128,
+      "language": "Telugu",
+      "query": "వేరే శాఖను ఎంచుకున్నాను",
+      "expected": "46",
+      "method": "keyword",
+      "returned": [
+        "57"
+      ],
+      "scores": [
+        [
+          "57",
+          0.10206
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 129,
+      "language": "Hinglish",
+      "query": "branch selection wrong ho gaya",
+      "expected": "46",
+      "method": "keyword",
+      "returned": [
+        "3",
+        "46",
+        "22"
+      ],
+      "scores": [
+        [
+          "3",
+          0.1118
+        ],
+        [
+          "46",
+          0.10541
+        ],
+        [
+          "22",
+          0.1026
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.13,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 130,
+      "language": "English",
+      "query": "This scholarship rejects my beneficiary category",
+      "expected": "49",
+      "method": "keyword",
+      "returned": [
+        "49",
+        "43",
+        "19"
+      ],
+      "scores": [
+        [
+          "49",
+          0.19612
+        ],
+        [
+          "43",
+          0.1118
+        ],
+        [
+          "19",
+          0.1066
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.93,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 131,
+      "language": "Hindi",
+      "query": "योजना में मेरी लाभार्थी श्रेणी नहीं आती",
+      "expected": "49",
+      "method": "keyword",
+      "returned": [
+        "49",
+        "15",
+        "19"
+      ],
+      "scores": [
+        [
+          "49",
+          0.16013
+        ],
+        [
+          "15",
+          0.08704
+        ],
+        [
+          "19",
+          0.08704
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 132,
+      "language": "Marathi",
+      "query": "माझा लाभार्थी प्रकार या योजनेत बसत नाही",
+      "expected": "49",
+      "method": "keyword",
+      "returned": [
+        "19",
+        "49",
+        "15"
+      ],
+      "scores": [
+        [
+          "19",
+          0.16116
+        ],
+        [
+          "49",
+          0.14825
+        ],
+        [
+          "15",
+          0.08058
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.05,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 133,
+      "language": "Telugu",
+      "query": "నా లబ్ధిదారు రకం ఈ పథకానికి సరిపోదు",
+      "expected": "49",
+      "method": "keyword",
+      "returned": [
+        "19",
+        "49",
+        "14"
+      ],
+      "scores": [
+        [
+          "19",
+          0.08704
+        ],
+        [
+          "49",
+          0.08006
+        ],
+        [
+          "14",
+          0.07217
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.94,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 134,
+      "language": "Hinglish",
+      "query": "scheme beneficiary type match nahi ho raha",
+      "expected": "49",
+      "method": "keyword",
+      "returned": [
+        "49",
+        "19",
+        "11"
+      ],
+      "scores": [
+        [
+          "49",
+          0.2965
+        ],
+        [
+          "19",
+          0.08058
+        ],
+        [
+          "11",
+          0.07715
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.44,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 135,
+      "language": "English",
+      "query": "My IFSC points to a different bank name",
+      "expected": "57",
+      "method": "keyword",
+      "returned": [
+        "57",
+        "44",
+        "19"
+      ],
+      "scores": [
+        [
+          "57",
+          0.39528
+        ],
+        [
+          "44",
+          0.19518
+        ],
+        [
+          "19",
+          0.19069
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.11,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 136,
+      "language": "Hindi",
+      "query": "IFSC दूसरे बैंक का दिख रहा है",
+      "expected": "57",
+      "method": "keyword",
+      "returned": [
+        "57",
+        "54",
+        "22"
+      ],
+      "scores": [
+        [
+          "57",
+          0.15811
+        ],
+        [
+          "54",
+          0.10847
+        ],
+        [
+          "22",
+          0.1026
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 137,
+      "language": "Marathi",
+      "query": "IFSC दुसऱ्या बँकेचा दिसतो",
+      "expected": "57",
+      "method": "keyword",
+      "returned": [
+        "45",
+        "57"
+      ],
+      "scores": [
+        [
+          "45",
+          0.10206
+        ],
+        [
+          "57",
+          0.08839
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.14,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 138,
+      "language": "Telugu",
+      "query": "IFSC మరో బ్యాంకును చూపిస్తోంది",
+      "expected": "57",
+      "method": "keyword",
+      "returned": [
+        "45",
+        "57"
+      ],
+      "scores": [
+        [
+          "45",
+          0.10206
+        ],
+        [
+          "57",
+          0.08839
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.15,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 139,
+      "language": "Hinglish",
+      "query": "IFSC aur bank name alag hain",
+      "expected": "57",
+      "method": "keyword",
+      "returned": [
+        "57",
+        "19",
+        "45"
+      ],
+      "scores": [
+        [
+          "57",
+          0.21651
+        ],
+        [
+          "19",
+          0.17408
+        ],
+        [
+          "45",
+          0.16667
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.99,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 140,
+      "language": "Gujarati",
+      "query": "મારું ખાતું બંધ કર્યું છે",
+      "expected": "1",
+      "method": "keyword",
+      "returned": [
+        "14"
+      ],
+      "scores": [
+        [
+          "14",
+          0.07906
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.93,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 141,
+      "language": "Bengali",
+      "query": "আমার অ্যাকাউন্ট বন্ধ করা হয়েছে",
+      "expected": "1",
+      "method": "keyword",
+      "returned": [
+        "14"
+      ],
+      "scores": [
+        [
+          "14",
+          0.07906
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 142,
+      "language": "Informal",
+      "query": "my acnt permanently closd",
+      "expected": "1",
+      "method": "keyword",
+      "returned": [
+        "1"
+      ],
+      "scores": [
+        [
+          "1",
+          0.1291
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.96,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 143,
+      "language": "Gujarati",
+      "query": "કે વાય સી અધૂરું છે",
+      "expected": "3",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 1.05,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 144,
+      "language": "Bengali",
+      "query": "কেওয়াইসি এখনও বাকি",
+      "expected": "3",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.96,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 145,
+      "language": "Informal",
+      "query": "kyc documnts pendng",
+      "expected": "3",
+      "method": "keyword",
+      "returned": [
+        "3",
+        "8",
+        "4"
+      ],
+      "scores": [
+        [
+          "3",
+          0.14434
+        ],
+        [
+          "8",
+          0.11785
+        ],
+        [
+          "4",
+          0.10911
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.18,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 146,
+      "language": "Gujarati",
+      "query": "હું અઢાર વર્ષનો થયો અને બેંકે કાગળો માંગ્યા",
+      "expected": "4",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.99,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 147,
+      "language": "Bengali",
+      "query": "আঠারো হতেই ব্যাংক আবার নথি চেয়েছে",
+      "expected": "4",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.94,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 148,
+      "language": "Informal",
+      "query": "turned eighteen minor ac needs updating",
+      "expected": "4",
+      "method": "keyword",
+      "returned": [
+        "4",
+        "3",
+        "43"
+      ],
+      "scores": [
+        [
+          "4",
+          0.1543
+        ],
+        [
+          "3",
+          0.10206
+        ],
+        [
+          "43",
+          0.09129
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.06,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 149,
+      "language": "Gujarati",
+      "query": "ખાતું લાંબા સમયથી નિષ્ક્રિય છે",
+      "expected": "6",
+      "method": "keyword",
+      "returned": [
+        "14"
+      ],
+      "scores": [
+        [
+          "14",
+          0.07906
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 1.41,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 150,
+      "language": "Bengali",
+      "query": "অনেক দিন লেনদেন না করায় অ্যাকাউন্ট নিষ্ক্রিয়",
+      "expected": "6",
+      "method": "keyword",
+      "returned": [
+        "14"
+      ],
+      "scores": [
+        [
+          "14",
+          0.06682
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.95,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 151,
+      "language": "Informal",
+      "query": "dormnt savings ac",
+      "expected": "6",
+      "method": "keyword",
+      "returned": [
+        "1",
+        "2",
+        "8"
+      ],
+      "scores": [
+        [
+          "1",
+          0.1291
+        ],
+        [
+          "2",
+          0.11785
+        ],
+        [
+          "8",
+          0.11785
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.09,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 152,
+      "language": "Gujarati",
+      "query": "આધાર ખાતા સાથે જોડાયેલું નથી",
+      "expected": "11",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 1.06,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 153,
+      "language": "Bengali",
+      "query": "আধার ব্যাংকের সঙ্গে যুক্ত হয়নি",
+      "expected": "11",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 1.0,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 154,
+      "language": "Informal",
+      "query": "npc i mapper not seeded",
+      "expected": "11",
+      "method": "keyword",
+      "returned": [
+        "11",
+        "15",
+        "30"
+      ],
+      "scores": [
+        [
+          "11",
+          0.20412
+        ],
+        [
+          "15",
+          0.1066
+        ],
+        [
+          "30",
+          0.1066
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.68,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 155,
+      "language": "Gujarati",
+      "query": "બેંકે ખાતું ફ્રીઝ કર્યું",
+      "expected": "12",
+      "method": "keyword",
+      "returned": [
+        "14"
+      ],
+      "scores": [
+        [
+          "14",
+          0.08839
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.96,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 156,
+      "language": "Bengali",
+      "query": "ব্যাংক আমার অ্যাকাউন্ট ফ্রিজ করেছে",
+      "expected": "12",
+      "method": "keyword",
+      "returned": [
+        "14"
+      ],
+      "scores": [
+        [
+          "14",
+          0.07906
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 157,
+      "language": "Informal",
+      "query": "ac frozn credits blockd",
+      "expected": "12",
+      "method": "keyword",
+      "returned": [
+        "12"
+      ],
+      "scores": [
+        [
+          "12",
+          0.12127
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 158,
+      "language": "Gujarati",
+      "query": "કોલેજની નોંધણી બાકી છે",
+      "expected": "43",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.87,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 159,
+      "language": "Bengali",
+      "query": "কলেজের নিবন্ধন বাকি",
+      "expected": "43",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.86,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 160,
+      "language": "Informal",
+      "query": "institut reg pending",
+      "expected": "43",
+      "method": "keyword",
+      "returned": [
+        "3",
+        "43"
+      ],
+      "scores": [
+        [
+          "3",
+          0.14434
+        ],
+        [
+          "43",
+          0.1291
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.87,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 161,
+      "language": "Gujarati",
+      "query": "અધૂરી માહિતીથી અરજી નકારી",
+      "expected": "51",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 162,
+      "language": "Bengali",
+      "query": "তথ্য অসম্পূর্ণ বলে আবেদন বাতিল",
+      "expected": "51",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.87,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 163,
+      "language": "Informal",
+      "query": "aplication rejected incomplete info",
+      "expected": "51",
+      "method": "keyword",
+      "returned": [
+        "51",
+        "59",
+        "44"
+      ],
+      "scores": [
+        [
+          "51",
+          0.20851
+        ],
+        [
+          "59",
+          0.11471
+        ],
+        [
+          "44",
+          0.10911
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 164,
+      "language": "Gujarati",
+      "query": "મારી બેંક બીજી બેંકમાં ભળી ગઈ",
+      "expected": "54",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 165,
+      "language": "Bengali",
+      "query": "আমার ব্যাংক অন্য ব্যাংকের সঙ্গে মিশেছে",
+      "expected": "54",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.87,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 166,
+      "language": "Informal",
+      "query": "bnk mergr issue",
+      "expected": "54",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "clarify",
+      "reason": "no_candidates_scoped",
+      "ms": 0.84,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 167,
+      "language": "Gujarati",
+      "query": "સફળ બતાવે છે પણ પૈસા નથી આવ્યા",
+      "expected": "55",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.87,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 168,
+      "language": "Bengali",
+      "query": "সফল দেখাচ্ছে অথচ টাকা জমা পড়েনি",
+      "expected": "55",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 169,
+      "language": "Informal",
+      "query": "sucess shown no credit",
+      "expected": "55",
+      "method": "keyword",
+      "returned": [
+        "15",
+        "8"
+      ],
+      "scores": [
+        [
+          "15",
+          0.1066
+        ],
+        [
+          "8",
+          0.10206
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 170,
+      "language": "Gujarati",
+      "query": "આધાર નંબર ખોટો ભર્યો",
+      "expected": "59",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 171,
+      "language": "Bengali",
+      "query": "ভুল আধার নম্বর দিয়েছি",
+      "expected": "59",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.87,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 172,
+      "language": "Informal",
+      "query": "adhar numbr invalid",
+      "expected": "59",
+      "method": "keyword",
+      "returned": [
+        "26",
+        "60",
+        "59"
+      ],
+      "scores": [
+        [
+          "26",
+          0.14907
+        ],
+        [
+          "60",
+          0.14434
+        ],
+        [
+          "59",
+          0.13245
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.87,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 173,
+      "language": "Gujarati",
+      "query": "લિંગની પસંદગી ખોટી છે",
+      "expected": "60",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 1.03,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 174,
+      "language": "Bengali",
+      "query": "লিঙ্গের ঘরে ভুল আছে",
+      "expected": "60",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.95,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 175,
+      "language": "Informal",
+      "query": "gendr field err",
+      "expected": "60",
+      "method": "keyword",
+      "returned": [
+        "60"
+      ],
+      "scores": [
+        [
+          "60",
+          0.14434
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.96,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 176,
+      "language": "Gujarati",
+      "query": "ખાતું દાવા વગરનું બતાવે છે",
+      "expected": "2",
+      "method": "keyword",
+      "returned": [
+        "14"
+      ],
+      "scores": [
+        [
+          "14",
+          0.07906
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 177,
+      "language": "Bengali",
+      "query": "অ্যাকাউন্ট দাবিহীন দেখাচ্ছে",
+      "expected": "2",
+      "method": "keyword",
+      "returned": [
+        "14"
+      ],
+      "scores": [
+        [
+          "14",
+          0.10206
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 178,
+      "language": "Informal",
+      "query": "deaf ac unclaimd",
+      "expected": "2",
+      "method": "keyword",
+      "returned": [
+        "2"
+      ],
+      "scores": [
+        [
+          "2",
+          0.11785
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 179,
+      "language": "Gujarati",
+      "query": "એક વ્યવહાર માટે રકમ વધારે છે",
+      "expected": "7",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 180,
+      "language": "Bengali",
+      "query": "একবারে এত টাকা নেওয়া যায় না",
+      "expected": "7",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 181,
+      "language": "Informal",
+      "query": "single txn over cap",
+      "expected": "7",
+      "method": "keyword",
+      "returned": [
+        "7"
+      ],
+      "scores": [
+        [
+          "7",
+          0.17961
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 182,
+      "language": "Gujarati",
+      "query": "કુલ જમાની મર્યાદા પૂરી થઈ",
+      "expected": "8",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.94,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 183,
+      "language": "Bengali",
+      "query": "মোট জমার সীমা পেরিয়েছে",
+      "expected": "8",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 184,
+      "language": "Informal",
+      "query": "total crdit cap met",
+      "expected": "8",
+      "method": "keyword",
+      "returned": [
+        "8",
+        "7"
+      ],
+      "scores": [
+        [
+          "8",
+          0.10206
+        ],
+        [
+          "7",
+          0.0898
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 185,
+      "language": "Gujarati",
+      "query": "લોન ખાતું ચાલતું નથી",
+      "expected": "14",
+      "method": "keyword",
+      "returned": [
+        "14"
+      ],
+      "scores": [
+        [
+          "14",
+          0.17678
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.26,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 186,
+      "language": "Bengali",
+      "query": "ঋণের অ্যাকাউন্ট গ্রহণ করছে না",
+      "expected": "14",
+      "method": "keyword",
+      "returned": [
+        "14"
+      ],
+      "scores": [
+        [
+          "14",
+          0.15811
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 187,
+      "language": "Informal",
+      "query": "ppf type rejectd",
+      "expected": "14",
+      "method": "keyword",
+      "returned": [
+        "14",
+        "49"
+      ],
+      "scores": [
+        [
+          "14",
+          0.20412
+        ],
+        [
+          "49",
+          0.11323
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 188,
+      "language": "Gujarati",
+      "query": "બેંકને ખાતું મળતું નથી",
+      "expected": "15",
+      "method": "keyword",
+      "returned": [
+        "14"
+      ],
+      "scores": [
+        [
+          "14",
+          0.08839
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 189,
+      "language": "Bengali",
+      "query": "ব্যাংক অ্যাকাউন্ট খুঁজে পাচ্ছে না",
+      "expected": "15",
+      "method": "keyword",
+      "returned": [
+        "14"
+      ],
+      "scores": [
+        [
+          "14",
+          0.07906
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 190,
+      "language": "Informal",
+      "query": "no such ac exists",
+      "expected": "15",
+      "method": "keyword",
+      "returned": [
+        "15"
+      ],
+      "scores": [
+        [
+          "15",
+          0.2132
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.94,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 191,
+      "language": "Gujarati",
+      "query": "બેંકમાં નામ અલગ છે",
+      "expected": "19",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.98,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 192,
+      "language": "Bengali",
+      "query": "ব্যাংকে নামের বানান আলাদা",
+      "expected": "19",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.97,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 193,
+      "language": "Informal",
+      "query": "beneficary name diffrent",
+      "expected": "19",
+      "method": "keyword",
+      "returned": [
+        "19",
+        "42",
+        "57"
+      ],
+      "scores": [
+        [
+          "19",
+          0.12309
+        ],
+        [
+          "42",
+          0.10206
+        ],
+        [
+          "57",
+          0.10206
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.93,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 194,
+      "language": "Gujarati",
+      "query": "બેંકનું ક્લિયરિંગ અટક્યું",
+      "expected": "22",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.96,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 195,
+      "language": "Bengali",
+      "query": "ব্যাংকের ক্লিয়ারিং বন্ধ",
+      "expected": "22",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.93,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 196,
+      "language": "Informal",
+      "query": "clearing suspened",
+      "expected": "22",
+      "method": "keyword",
+      "returned": [
+        "22"
+      ],
+      "scores": [
+        [
+          "22",
+          0.16222
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 197,
+      "language": "Gujarati",
+      "query": "તારીખ ખોટી છે",
+      "expected": "26",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 1.62,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 198,
+      "language": "Bengali",
+      "query": "তারিখ নিচ্ছে না",
+      "expected": "26",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 1.07,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 199,
+      "language": "Informal",
+      "query": "invlaid date",
+      "expected": "26",
+      "method": "keyword",
+      "returned": [
+        "26"
+      ],
+      "scores": [
+        [
+          "26",
+          0.18257
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 200,
+      "language": "Gujarati",
+      "query": "બેંકે આધાર લિંક દૂર કરી",
+      "expected": "30",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.93,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 201,
+      "language": "Bengali",
+      "query": "ব্যাংক আগের আধার সংযোগ সরিয়েছে",
+      "expected": "30",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.93,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 202,
+      "language": "Informal",
+      "query": "aadhaar de seeded by bnk",
+      "expected": "30",
+      "method": "keyword",
+      "returned": [
+        "33",
+        "54",
+        "59"
+      ],
+      "scores": [
+        [
+          "33",
+          0.125
+        ],
+        [
+          "54",
+          0.12127
+        ],
+        [
+          "59",
+          0.11471
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.95,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 203,
+      "language": "Gujarati",
+      "query": "આધાર નિષ્ક્રિય છે",
+      "expected": "33",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 204,
+      "language": "Bengali",
+      "query": "আধার নিষ্ক্রিয় দেখাচ্ছে",
+      "expected": "33",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 205,
+      "language": "Informal",
+      "query": "uid inactiv",
+      "expected": "33",
+      "method": "keyword",
+      "returned": [
+        "33"
+      ],
+      "scores": [
+        [
+          "33",
+          0.17678
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 206,
+      "language": "Gujarati",
+      "query": "ટપાલ કચેરીનું નામ ખોટું છે",
+      "expected": "42",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 1.05,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 207,
+      "language": "Bengali",
+      "query": "ডাকঘরের নাম ভুল",
+      "expected": "42",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 208,
+      "language": "Informal",
+      "query": "post offce name err",
+      "expected": "42",
+      "method": "keyword",
+      "returned": [
+        "42",
+        "46",
+        "19"
+      ],
+      "scores": [
+        [
+          "42",
+          0.17678
+        ],
+        [
+          "46",
+          0.11785
+        ],
+        [
+          "19",
+          0.1066
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.02,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 209,
+      "language": "Gujarati",
+      "query": "ખાતા નંબરને નકાર્યો",
+      "expected": "44",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.98,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 210,
+      "language": "Bengali",
+      "query": "অ্যাকাউন্ট নম্বর মানছে না",
+      "expected": "44",
+      "method": "keyword",
+      "returned": [
+        "14"
+      ],
+      "scores": [
+        [
+          "14",
+          0.08839
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.93,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 211,
+      "language": "Informal",
+      "query": "pfms ac no invalid",
+      "expected": "44",
+      "method": "keyword",
+      "returned": [
+        "44",
+        "26",
+        "60"
+      ],
+      "scores": [
+        [
+          "44",
+          0.21822
+        ],
+        [
+          "26",
+          0.1291
+        ],
+        [
+          "60",
+          0.125
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.01,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 212,
+      "language": "Gujarati",
+      "query": "IFSC સક્રિય નથી",
+      "expected": "45",
+      "method": "keyword",
+      "returned": [
+        "45",
+        "57"
+      ],
+      "scores": [
+        [
+          "45",
+          0.11785
+        ],
+        [
+          "57",
+          0.10206
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.17,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 213,
+      "language": "Bengali",
+      "query": "IFSC সক্রিয় নয়",
+      "expected": "45",
+      "method": "keyword",
+      "returned": [
+        "45",
+        "57"
+      ],
+      "scores": [
+        [
+          "45",
+          0.11785
+        ],
+        [
+          "57",
+          0.10206
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.32,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 214,
+      "language": "Informal",
+      "query": "ifsc inactiv",
+      "expected": "45",
+      "method": "keyword",
+      "returned": [
+        "45",
+        "57"
+      ],
+      "scores": [
+        [
+          "45",
+          0.14434
+        ],
+        [
+          "57",
+          0.125
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.68,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 215,
+      "language": "Gujarati",
+      "query": "ખોટી શાખા પસંદ કરી",
+      "expected": "46",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 1.18,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 216,
+      "language": "Bengali",
+      "query": "ভুল শাখা বেছেছি",
+      "expected": "46",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 1.28,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 217,
+      "language": "Informal",
+      "query": "brnch incorrect",
+      "expected": "46",
+      "method": "keyword",
+      "returned": [
+        "46"
+      ],
+      "scores": [
+        [
+          "46",
+          0.16667
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.06,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 218,
+      "language": "Gujarati",
+      "query": "લાભાર્થી વર્ગ યોજના સાથે મેળ ખાતો નથી",
+      "expected": "49",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 1.03,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 219,
+      "language": "Bengali",
+      "query": "প্রকল্পে সুবিধাভোগীর ধরন মিলছে না",
+      "expected": "49",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.96,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 220,
+      "language": "Informal",
+      "query": "beneficary typ wrong scheme",
+      "expected": "49",
+      "method": "keyword",
+      "returned": [
+        "49",
+        "42"
+      ],
+      "scores": [
+        [
+          "49",
+          0.09806
+        ],
+        [
+          "42",
+          0.08839
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.97,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 221,
+      "language": "Gujarati",
+      "query": "IFSC બીજી બેંકનો છે",
+      "expected": "57",
+      "method": "keyword",
+      "returned": [
+        "45",
+        "57"
+      ],
+      "scores": [
+        [
+          "45",
+          0.10206
+        ],
+        [
+          "57",
+          0.08839
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.08,
+      "cacheHit": false,
+      "detectedLang": 5,
+      "error": null
+    },
+    {
+      "idx": 222,
+      "language": "Bengali",
+      "query": "IFSC অন্য ব্যাংকের",
+      "expected": "57",
+      "method": "keyword",
+      "returned": [
+        "45",
+        "57"
+      ],
+      "scores": [
+        [
+          "45",
+          0.11785
+        ],
+        [
+          "57",
+          0.10206
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.96,
+      "cacheHit": false,
+      "detectedLang": 4,
+      "error": null
+    },
+    {
+      "idx": 223,
+      "language": "Informal",
+      "query": "ifsc bank nm mismatch",
+      "expected": "57",
+      "method": "keyword",
+      "returned": [
+        "57",
+        "19",
+        "45"
+      ],
+      "scores": [
+        [
+          "57",
+          0.26517
+        ],
+        [
+          "19",
+          0.2132
+        ],
+        [
+          "45",
+          0.20412
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.01,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 224,
+      "language": "Challenge",
+      "query": "They let me log in but have put a freeze on deposits",
+      "expected": "12",
+      "method": "keyword",
+      "returned": [
+        "12",
+        "55"
+      ],
+      "scores": [
+        [
+          "12",
+          0.08575
+        ],
+        [
+          "55",
+          0.07071
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 225,
+      "language": "Challenge",
+      "query": "I shut down this account last summer",
+      "expected": "1",
+      "method": "keyword",
+      "returned": [
+        "6",
+        "12",
+        "1"
+      ],
+      "scores": [
+        [
+          "6",
+          0.11952
+        ],
+        [
+          "12",
+          0.10847
+        ],
+        [
+          "1",
+          0.1
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.97,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 226,
+      "language": "Challenge",
+      "query": "They want fresh paperwork since I am no longer a minor",
+      "expected": "4",
+      "method": "keyword",
+      "returned": [
+        "15",
+        "4"
+      ],
+      "scores": [
+        [
+          "15",
+          0.07538
+        ],
+        [
+          "4",
+          0.06682
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.02,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 227,
+      "language": "Challenge",
+      "query": "My identity check at the branch remains unfinished",
+      "expected": "3",
+      "method": "keyword",
+      "returned": [
+        "3",
+        "46",
+        "45"
+      ],
+      "scores": [
+        [
+          "3",
+          0.22361
+        ],
+        [
+          "46",
+          0.21082
+        ],
+        [
+          "45",
+          0.18257
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.22,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 228,
+      "language": "Challenge",
+      "query": "I stopped using my account for years and now it sleeps",
+      "expected": "6",
+      "method": "keyword",
+      "returned": [
+        "2",
+        "6",
+        "12"
+      ],
+      "scores": [
+        [
+          "2",
+          0.16667
+        ],
+        [
+          "6",
+          0.10911
+        ],
+        [
+          "12",
+          0.09901
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.22,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 229,
+      "language": "Challenge",
+      "query": "There is no entry for my Aadhaar in the payment mapper",
+      "expected": "11",
+      "method": "keyword",
+      "returned": [
+        "59",
+        "30",
+        "11"
+      ],
+      "scores": [
+        [
+          "59",
+          0.2052
+        ],
+        [
+          "30",
+          0.19069
+        ],
+        [
+          "11",
+          0.18257
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 1.14,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 230,
+      "language": "Challenge",
+      "query": "My school has yet to sign up for disbursement",
+      "expected": "43",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "clarify",
+      "reason": "no_candidates_scoped",
+      "ms": 0.95,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 231,
+      "language": "Challenge",
+      "query": "They rejected the form for leaving fields empty",
+      "expected": "51",
+      "method": "keyword",
+      "returned": [
+        "26",
+        "59",
+        "44"
+      ],
+      "scores": [
+        [
+          "26",
+          0.10541
+        ],
+        [
+          "59",
+          0.09366
+        ],
+        [
+          "44",
+          0.08909
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 232,
+      "language": "Challenge",
+      "query": "Two lenders became one and the old one disappeared",
+      "expected": "54",
+      "method": "keyword",
+      "returned": [
+        "54",
+        "7"
+      ],
+      "scores": [
+        [
+          "54",
+          0.09901
+        ],
+        [
+          "7",
+          0.07332
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.97,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 233,
+      "language": "Challenge",
+      "query": "The portal says paid but the statement shows nothing",
+      "expected": "55",
+      "method": "keyword",
+      "returned": [
+        "33",
+        "59",
+        "55"
+      ],
+      "scores": [
+        [
+          "33",
+          0.09449
+        ],
+        [
+          "59",
+          0.08671
+        ],
+        [
+          "55",
+          0.07559
+        ]
+      ],
+      "decision": "outside",
+      "reason": "below_keyword_floor",
+      "ms": 0.95,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 234,
+      "language": "Challenge",
+      "query": "One digit of my Aadhaar was entered incorrectly",
+      "expected": "59",
+      "method": "keyword",
+      "returned": [
+        "59",
+        "33",
+        "54"
+      ],
+      "scores": [
+        [
+          "59",
+          0.2052
+        ],
+        [
+          "33",
+          0.1118
+        ],
+        [
+          "54",
+          0.10847
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 235,
+      "language": "Challenge",
+      "query": "The portal complains about the gender option",
+      "expected": "60",
+      "method": "keyword",
+      "returned": [
+        "60",
+        "33",
+        "59"
+      ],
+      "scores": [
+        [
+          "60",
+          0.125
+        ],
+        [
+          "33",
+          0.125
+        ],
+        [
+          "59",
+          0.11471
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.95,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 236,
+      "language": "Challenge",
+      "query": "Recipient and passbook spellings disagree",
+      "expected": "19",
+      "method": "keyword",
+      "returned": [
+        "19"
+      ],
+      "scores": [
+        [
+          "19",
+          0.1066
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 237,
+      "language": "Challenge",
+      "query": "The branch deleted the existing Aadhaar mapping",
+      "expected": "30",
+      "method": "keyword",
+      "returned": [
+        "30",
+        "11",
+        "3"
+      ],
+      "scores": [
+        [
+          "30",
+          0.19069
+        ],
+        [
+          "11",
+          0.18257
+        ],
+        [
+          "3",
+          0.1118
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.93,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 238,
+      "language": "Challenge",
+      "query": "My forms branch routing code has expired",
+      "expected": "45",
+      "method": "keyword",
+      "returned": [
+        "45",
+        "57",
+        "3"
+      ],
+      "scores": [
+        [
+          "45",
+          0.18257
+        ],
+        [
+          "57",
+          0.15811
+        ],
+        [
+          "3",
+          0.1118
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 239,
+      "language": "Challenge",
+      "query": "The routing code references the wrong lender",
+      "expected": "57",
+      "method": "keyword",
+      "returned": [
+        "57",
+        "45",
+        "42"
+      ],
+      "scores": [
+        [
+          "57",
+          0.23717
+        ],
+        [
+          "45",
+          0.09129
+        ],
+        [
+          "42",
+          0.07906
+        ]
+      ],
+      "decision": "match",
+      "reason": "keyword_overlap_match",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 240,
+      "language": "Ambiguous",
+      "query": "Scholarship help",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "43"
+      ],
+      "scores": [
+        [
+          "43",
+          0.15811
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.96,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 241,
+      "language": "Ambiguous",
+      "query": "Where is my scholarship",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "43"
+      ],
+      "scores": [
+        [
+          "43",
+          0.22361
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 242,
+      "language": "Ambiguous",
+      "query": "My application is stuck",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "51"
+      ],
+      "scores": [
+        [
+          "51",
+          0.14744
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.95,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 243,
+      "language": "Ambiguous",
+      "query": "I need help with a payment",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "51",
+        "55",
+        "4"
+      ],
+      "scores": [
+        [
+          "51",
+          0.12039
+        ],
+        [
+          "55",
+          0.11547
+        ],
+        [
+          "4",
+          0.10911
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.95,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 244,
+      "language": "Ambiguous",
+      "query": "Nothing has arrived yet",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 1.16,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 245,
+      "language": "Ambiguous",
+      "query": "My status changed",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "33"
+      ],
+      "scores": [
+        [
+          "33",
+          0.17678
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 246,
+      "language": "Ambiguous",
+      "query": "My transfer failed",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "26",
+        "55",
+        "7"
+      ],
+      "scores": [
+        [
+          "26",
+          0.18257
+        ],
+        [
+          "55",
+          0.14142
+        ],
+        [
+          "7",
+          0.127
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 247,
+      "language": "Ambiguous",
+      "query": "Bank problem",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "6",
+        "3",
+        "33"
+      ],
+      "scores": [
+        [
+          "6",
+          0.18898
+        ],
+        [
+          "3",
+          0.17678
+        ],
+        [
+          "33",
+          0.17678
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.91,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 248,
+      "language": "Ambiguous",
+      "query": "I need help with my account",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "4",
+        "6",
+        "12"
+      ],
+      "scores": [
+        [
+          "4",
+          0.21822
+        ],
+        [
+          "6",
+          0.1543
+        ],
+        [
+          "12",
+          0.14003
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 249,
+      "language": "Ambiguous",
+      "query": "Scholarship approved but unpaid",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "43",
+        "55"
+      ],
+      "scores": [
+        [
+          "43",
+          0.1118
+        ],
+        [
+          "55",
+          0.1
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 250,
+      "language": "Ambiguous",
+      "query": "I have an error",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "60"
+      ],
+      "scores": [
+        [
+          "60",
+          0.25
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 1.41,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 251,
+      "language": "Ambiguous",
+      "query": "Payment delayed",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "55",
+        "7"
+      ],
+      "scores": [
+        [
+          "55",
+          0.14142
+        ],
+        [
+          "7",
+          0.127
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 1.17,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 252,
+      "language": "Ambiguous",
+      "query": "पैसे नहीं आए",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "55",
+        "15",
+        "11"
+      ],
+      "scores": [
+        [
+          "55",
+          0.23094
+        ],
+        [
+          "15",
+          0.12309
+        ],
+        [
+          "11",
+          0.11785
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.95,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 253,
+      "language": "Ambiguous",
+      "query": "मेरी छात्रवृत्ति कहाँ है",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.93,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 254,
+      "language": "Ambiguous",
+      "query": "भुगतान नहीं हुआ",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "15",
+        "11",
+        "55"
+      ],
+      "scores": [
+        [
+          "15",
+          0.12309
+        ],
+        [
+          "11",
+          0.11785
+        ],
+        [
+          "55",
+          0.11547
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.97,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 255,
+      "language": "Ambiguous",
+      "query": "मेरा आवेदन अटका है",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "51"
+      ],
+      "scores": [
+        [
+          "51",
+          0.12039
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 1.04,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 256,
+      "language": "Ambiguous",
+      "query": "मदद चाहिए",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.99,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 257,
+      "language": "Ambiguous",
+      "query": "शिष्यवृत्ती आली नाही",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "15",
+        "19",
+        "11"
+      ],
+      "scores": [
+        [
+          "15",
+          0.12309
+        ],
+        [
+          "19",
+          0.12309
+        ],
+        [
+          "11",
+          0.11785
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 258,
+      "language": "Ambiguous",
+      "query": "अर्जाची स्थिती काय",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 259,
+      "language": "Ambiguous",
+      "query": "पैसे आले नाहीत",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "55"
+      ],
+      "scores": [
+        [
+          "55",
+          0.11547
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 1.03,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 260,
+      "language": "Ambiguous",
+      "query": "बँकेचा प्रश्न आहे",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 2,
+      "error": null
+    },
+    {
+      "idx": 261,
+      "language": "Ambiguous",
+      "query": "मदत हवी",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 262,
+      "language": "Ambiguous",
+      "query": "డబ్బు రాలేదు",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.86,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 263,
+      "language": "Ambiguous",
+      "query": "స్కాలర్‌షిప్ ఎక్కడ ఉంది",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "6"
+      ],
+      "scores": [
+        [
+          "6",
+          0.1543
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 264,
+      "language": "Ambiguous",
+      "query": "దరఖాస్తు ఆగింది",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "51"
+      ],
+      "scores": [
+        [
+          "51",
+          0.14744
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 265,
+      "language": "Ambiguous",
+      "query": "సహాయం కావాలి",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.85,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 266,
+      "language": "Ambiguous",
+      "query": "Paise nahi aaye",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "11",
+        "55"
+      ],
+      "scores": [
+        [
+          "11",
+          0.11785
+        ],
+        [
+          "55",
+          0.11547
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 267,
+      "language": "Ambiguous",
+      "query": "Scholarship kab milegi",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "43"
+      ],
+      "scores": [
+        [
+          "43",
+          0.1291
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 268,
+      "language": "Ambiguous",
+      "query": "Form stuck hai",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "26"
+      ],
+      "scores": [
+        [
+          "26",
+          0.14907
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 269,
+      "language": "Ambiguous",
+      "query": "Payment ka issue hai",
+      "expected": "clarify",
+      "method": "keyword",
+      "returned": [
+        "55",
+        "7"
+      ],
+      "scores": [
+        [
+          "55",
+          0.1
+        ],
+        [
+          "7",
+          0.0898
+        ]
+      ],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 270,
+      "language": "Unrelated",
+      "query": "How do I cook biryani",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 1.01,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 271,
+      "language": "Unrelated",
+      "query": "Book a railway ticket",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.9,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 272,
+      "language": "Unrelated",
+      "query": "Who won the cricket match",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [
+        "49"
+      ],
+      "scores": [
+        [
+          "49",
+          0.11323
+        ]
+      ],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 273,
+      "language": "Unrelated",
+      "query": "What is the capital of Brazil",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 274,
+      "language": "Unrelated",
+      "query": "Tell me a joke",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.87,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 275,
+      "language": "Unrelated",
+      "query": "Write Python code",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [
+        "45",
+        "57"
+      ],
+      "scores": [
+        [
+          "45",
+          0.11785
+        ],
+        [
+          "57",
+          0.10206
+        ]
+      ],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.94,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 276,
+      "language": "Unrelated",
+      "query": "What is the weather",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.87,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 277,
+      "language": "Unrelated",
+      "query": "Movie timings",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 278,
+      "language": "Unrelated",
+      "query": "Recommend a song",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 279,
+      "language": "Unrelated",
+      "query": "Find hotels",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [
+        "15"
+      ],
+      "scores": [
+        [
+          "15",
+          0.15076
+        ]
+      ],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 280,
+      "language": "Unrelated",
+      "query": "Flight prices",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 281,
+      "language": "Unrelated",
+      "query": "Show football scores",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 282,
+      "language": "Unrelated",
+      "query": "Tell a bedtime story",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 283,
+      "language": "Unrelated",
+      "query": "How to bake bread",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.86,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 284,
+      "language": "Unrelated",
+      "query": "Translate this poem",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.85,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 285,
+      "language": "Unrelated",
+      "query": "What is photosynthesis",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.86,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 286,
+      "language": "Unrelated",
+      "query": "Teach me chess",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 287,
+      "language": "Unrelated",
+      "query": "Where is the moon",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "clarify",
+      "reason": "precheck_short_vague",
+      "ms": 0.98,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 288,
+      "language": "Unrelated",
+      "query": "Buy a laptop",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 289,
+      "language": "Unrelated",
+      "query": "Explain gravity",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 1.02,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    },
+    {
+      "idx": 290,
+      "language": "Unrelated",
+      "query": "आज का मौसम",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 1.08,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 291,
+      "language": "Unrelated",
+      "query": "ट्रेन का टिकट",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 2.38,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 292,
+      "language": "Unrelated",
+      "query": "क्रिकेट किसने जीता",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.93,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 293,
+      "language": "Unrelated",
+      "query": "गाना सुनाओ",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 294,
+      "language": "Unrelated",
+      "query": "चहा कसा बनवायचा",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "no_candidates_unscoped",
+      "ms": 0.92,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 295,
+      "language": "Unrelated",
+      "query": "आज पाऊस पडेल का",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 1,
+      "error": null
+    },
+    {
+      "idx": 296,
+      "language": "Unrelated",
+      "query": "సినిమా టికెట్లు",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.89,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 297,
+      "language": "Unrelated",
+      "query": "రైలు సమయం",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.86,
+      "cacheHit": false,
+      "detectedLang": 3,
+      "error": null
+    },
+    {
+      "idx": 298,
+      "language": "Unrelated",
+      "query": "Aaj ka weather",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.86,
+      "cacheHit": false,
+      "detectedLang": 23,
+      "error": null
+    },
+    {
+      "idx": 299,
+      "language": "Unrelated",
+      "query": "Pizza recipe",
+      "expected": "outside",
+      "method": "keyword",
+      "returned": [],
+      "scores": [],
+      "decision": "outside",
+      "reason": "precheck_other_topic",
+      "ms": 0.88,
+      "cacheHit": false,
+      "detectedLang": 0,
+      "error": null
+    }
+  ]
+}

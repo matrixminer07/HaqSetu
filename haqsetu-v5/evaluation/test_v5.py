@@ -15,20 +15,30 @@ sys.path.insert(0, str(ROOT / 'src'))
 import app
 import retrieval
 
-# 1. Data & reference integrity (24-slot registry with zero Hindi clones or '(Bengali)' placeholders)
+# 1. Data & reference integrity (24-slot registry, all 24 locales 100% populated & validated)
 assert len(app.ROWS) == 28
 assert len(app.ACTIONS) == 28
 assert sum(len(x) for x in app.REFS.values()) == 48
 assert len(set(i for x in app.REFS.values() for i in x)) == 48
 
 v5 = json.loads((ROOT / 'src' / 'data_v5.json').read_text(encoding='utf8'))
+ui_tr = json.loads((ROOT / 'src' / 'translations_ui.json').read_text(encoding='utf8'))
+assert len(ui_tr['languages']) == 24
+for i, meta in enumerate(ui_tr['languages']):
+    expected_status = 'verified' if i < 4 else 'draft_human_review'
+    assert meta['reviewStatus'] == expected_status, f'Bad status for {i}'
+    assert meta['complete'] is True
+    loc = ui_tr['locales'][str(i)]
+    assert loc['reviewStatus'] == expected_status
+    for sec in ('ui', 'pocket', 'grievance', 'glossary', 'verify'):
+        assert sec in loc and len(loc[sec]) > 0
+
 assert len(v5['groups']) == 4
 assert len(v5['issues']) == 28
 for g in v5['groups']:
     for field in ('labels', 'descs'):
         assert len(g[field]) == 24
-        assert all(isinstance(g[field][i], str) and g[field][i].strip() for i in range(4))
-        assert all(g[field][i] == '' for i in range(4, 24))
+        assert all(isinstance(g[field][i], str) and g[field][i].strip() for i in range(24))
 
 for r in app.ROWS:
     iid = r[0]
@@ -37,16 +47,13 @@ for r in app.ROWS:
     for field in ('titles', 'explanations', 'actions', 'contact', 'questions'):
         arr = item[field]
         assert len(arr) == 24
-        assert all(isinstance(arr[i], str) and arr[i].strip() for i in range(4))
+        assert all(isinstance(arr[i], str) and arr[i].strip() for i in range(24)), f'Empty slot in {iid}.{field}'
         assert '(Bengali)' not in arr[4]
-        assert arr[4] != arr[1]
-        assert all(arr[i] == '' for i in range(5, 24)), f'Unexpected clone in {iid}.{field}[5..23]'
+        assert all(arr[i] != arr[1] for i in range(4, 24)), f'Hindi clone in {iid}.{field}'
     assert len(item['steps']) == 3 and all(len(s) == 24 for s in item['steps'])
-    assert all(s[i].strip() for s in item['steps'] for i in range(4))
-    assert all(s[i] == '' for s in item['steps'] for i in range(4, 24))
+    assert all(s[i].strip() for s in item['steps'] for i in range(24))
     assert len(item['checklist']) == 3 and all(len(c) == 24 for c in item['checklist'])
-    assert all(c[i].strip() for c in item['checklist'] for i in range(4))
-    assert all(c[i] == '' for c in item['checklist'] for i in range(4, 24))
+    assert all(c[i].strip() for c in item['checklist'] for i in range(24))
     assert len(item['related']) >= 2
 
 # 2. Multi-vector facet construction, Issue #4 trusted bypass, and strict user guard preservation
@@ -108,7 +115,7 @@ assert retrieval.detect_language('ঐগী বেঙ্ক একাউন্�
 assert retrieval.detect_language('mera bank account freeze ho gaya hai') == 23
 assert retrieval.detect_language('My scholarship bank account is frozen') == 0
 
-# 5. Real V3 evaluation analytics & cross-language consistency
+# 5. Real V3 & V6.2 evaluation analytics & cross-language consistency
 p_v3 = json.loads((ROOT / 'evaluation' / 'param2.json').read_text(encoding='utf8'))
 k_v3 = json.loads((ROOT / 'evaluation' / 'keyword.json').read_text(encoding='utf8'))
 ana_p = retrieval.compute_eval_analytics(p_v3, app.ROWS)
@@ -118,10 +125,18 @@ assert sum(sum(row_dict.values()) for row_dict in ana_p['destConfusion'].values(
 cl_p = retrieval.cross_language_consistency(p_v3['results'], app.ROWS)
 assert cl_p['issuesEvaluated'] == 28 and cl_p['unanimousTop1'] > 0
 
+v62_sum = json.loads((ROOT / 'evaluation' / 'v6_2' / 'summary.json').read_text(encoding='utf8'))
+assert v62_sum['methods']['param2_single']['hits']['top1'] == 213
+v62_cl = json.loads((ROOT / 'evaluation' / 'v6_2' / 'crosslang_672.json').read_text(encoding='utf8'))
+assert v62_cl['total'] == 672 and v62_cl['failedCount'] == 0
+
 # 6. Page generation, offline preview, PWA assets, and HTTP handler regression tests
 offline_html = app.page(True)
 assert b'HaqSetu Pocket Pass' in offline_html
 assert b'HAQSETU_I18N' in offline_html
+assert b'uiTranslations' in offline_html
+assert b'v62' in offline_html
+assert b'param2_single' in offline_html
 assert b'manifest.webmanifest' in offline_html
 for pwa_file in ('index.html', 'manifest.webmanifest', 'sw.js', 'icon.svg', 'pwa-192.png', 'pwa-512.png', 'apple-touch-icon.png'):
     assert (ROOT / 'docs' / pwa_file).exists(), f'Missing docs/{pwa_file}'
@@ -182,4 +197,4 @@ with tempfile.TemporaryDirectory() as t, patch.object(app, 'ROOT', Path(t)), pat
         srv.shutdown()
         srv.server_close()
 
-print('V6.1 unit, 24-lang registry, trusted multi-vector, detection, offline scope, counters, and HTTP handler tests passed')
+print('V6.2 unit, 24-lang compiled localization, V6.2 benchmark bundle, trusted multi-vector, detection, offline scope, counters, and HTTP handler tests passed')

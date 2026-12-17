@@ -1,11 +1,12 @@
 /* HaqSetu V5 · Judge Dashboard & Institution Analytics Modules */
 
 function initJudgeAndOps(ctx) {
-  const { $, btn, rows, cases, versions, analytics, summaries, v4, latest, live, offline, thresholds, record, search, savedGuide, row, cat, list } = ctx;
+  const { $, btn, rows, cases, versions, v62, analytics, summaries, v4, latest, live, offline, thresholds, record, search, savedGuide, row, cat, list } = ctx;
   const revision = v4 ? 'V4' : 'V3';
   const activeAnalytics = (v4 && versions.v4 && versions.v4.param2)
     ? versions.v4
     : (versions.v3 || { param2: { hits: summaries.param2, analytics: analytics.param2 }, keyword: { hits: summaries.keyword, analytics: analytics.keyword } });
+  const escDash = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   const languages = [...new Set(cases.map(x => x[0]))];
   const pct = (a, n) => +(a * 100 / Math.max(1, n)).toFixed(1);
@@ -251,6 +252,176 @@ function initJudgeAndOps(ctx) {
     };
   }
 
+  function renderV62Benchmarks() {
+    const sec = $('v62Section');
+    if (!sec) return;
+    if (!v62 || !v62.summary || !v62.summary.methods) {
+      sec.hidden = true;
+      return;
+    }
+    sec.hidden = false;
+    const sum = v62.summary;
+    const mk = sum.methods.keyword;
+    const ms1 = sum.methods.param2_single;
+    const mmv = sum.methods.param2_multivector;
+    const cl = v62.crosslang || null;
+    const hm = v62.heatmap || null;
+
+    if ($('v62Meta')) {
+      $('v62Meta').textContent = 'Measured ' + String(sum.generatedAt || '').slice(0, 10) + ' · 0 failed requests';
+    }
+
+    const metricRows = [
+      ['Top-1 accuracy', h => `${h.top1}/240 (${h.top1Pct}%)`],
+      ['Top-3 recall', h => `${h.top3}/240 (${h.top3Pct}%)`],
+      ['Shown Top-3 (post-rule)', h => `${h.shownTop3}/240 (${h.shownTop3Pct}%)`],
+      ['Mean Reciprocal Rank (MRR @ 3)', h => Number(h.mrr || 0).toFixed(4)],
+      ['Office destination accuracy', h => `${h.destination}/240 (${h.destinationPct}%)`],
+      ['Vague queries clarified', h => `${h.clarify}/${h.clarifyTotal || 30} (${h.clarifyRatePct}%)`],
+      ['Unrelated rejected (0 FP)', h => `${h.outside}/${h.outsideTotal || 30} (${h.outsidePct}%, FP: ${h.falsePositivesUnrelated})`],
+      ['Unanimous across 8 dev languages', (h, m) => m.crossLang ? `${m.crossLang.unanimousTop1}/${m.crossLang.issuesEvaluated} (${m.crossLang.unanimousTop1Pct}%)` : '—'],
+      ['Median latency', h => `${h.medianMs} ms`],
+      ['P95 latency', h => h.p95Ms != null ? `${h.p95Ms} ms` : '—']
+    ];
+
+    $('v62MethodsPanel').innerHTML =
+      '<div class="kpiStrip">' +
+        `<div class="kpiCard"><span>Param 2 Single-Vector Top-1</span><b>${ms1.hits.top1Pct}%</b><small>${ms1.hits.top1}/240 · MRR ${ms1.hits.mrr.toFixed(4)} (Retained primary)</small></div>` +
+        `<div class="kpiCard"><span>Param 2 Multi-Vector Top-1</span><b>${mmv.hits.top1Pct}%</b><small>${mmv.hits.top1}/240 · MRR ${mmv.hits.mrr.toFixed(4)} (Experimental)</small></div>` +
+        `<div class="kpiCard"><span>Keyword Baseline Top-1</span><b>${mk.hits.top1Pct}%</b><small>${mk.hits.top1}/240 · MRR ${mk.hits.mrr.toFixed(4)}</small></div>` +
+        `<div class="kpiCard"><span>24-Lang Cross-Language Top-1</span><b>${cl && cl.hits ? cl.hits.top1Pct + '%' : '—'}</b><small>${cl && cl.hits ? (cl.hits.top1 + '/672 · Detect ' + cl.hits.detectPct + '%') : 'Unseen 672-query benchmark'}</small></div>` +
+      '</div>' +
+      '<p>Three-method live evaluation on identical 300 queries (<code>evaluation/queries.txt</code>): <b>Param 2 Single-Vector</b> achieved higher Top-1 (+0.5 pp), Top-3 (+2.1 pp), MRR (+0.0139), and lower median latency (374.4 ms vs 536.7 ms) than <b>Multi-Vector</b>, so single-vector remains the primary production baseline.</p>' +
+      '<div class="tableScroll"><table class="dataTable"><thead><tr><th>Metric (300 queries)</th><th>Param 2 Single-Vector</th><th>Param 2 Multi-Vector</th><th>Keyword Baseline</th></tr></thead><tbody>' +
+      metricRows.map(([label, fn]) =>
+        `<tr><td>${escDash(label)}</td><td><b>${escDash(fn(ms1.hits, ms1))}</b></td><td>${escDash(fn(mmv.hits, mmv))}</td><td>${escDash(fn(mk.hits, mk))}</td></tr>`
+      ).join('') +
+      '</tbody></table></div>';
+
+    // V6.2 Destination Confusion & Failure List
+    const dests = ['Bank', 'College', 'Profile'];
+    const dc = ms1.destConfusion || {};
+    const fb1 = ms1.failureBuckets || {};
+    $('v62ConfusionPanel').innerHTML =
+      '<h3>V6.2 Destination confusion (Param 2 Single · 240 queries)</h3>' +
+      '<p>Actual office vs Top-1 predicted destination on V6.2 live run.</p>' +
+      '<table class="dataTable"><thead><tr><th>Expected \\ Predicted</th><th>Bank</th><th>College</th><th>Profile</th></tr></thead><tbody>' +
+      dests.map(expD => `<tr><td><b>${expD}</b></td>` + dests.map(pD => `<td>${(dc[expD] && dc[expD][pD]) || 0}</td>`).join('') + '</tr>').join('') +
+      '</tbody></table>' +
+      '<p style="margin-top:10px;font-size:12.5px">Single-vector buckets · Same-office miss: <b>' + (fb1.same_destination_confusion || 0) + '</b> · Cross-office miss: <b>' + (fb1.cross_destination_confusion || 0) + '</b> · Unsupported type #14: <b>' + (fb1.unsupported_account_14 || 0) + '</b> · Rule abstain: <b>' + (fb1.decision_rule_abstain || 0) + '</b></p>';
+
+    const failList = Array.isArray(v62.failures) ? v62.failures : [];
+    $('v62FailurePanel').innerHTML =
+      `<h3>V6.2 Measured failure explorer (${failList.length} queries)</h3>` +
+      '<p>Every query where Param 2 Single-Vector or Multi-Vector missed Top-1 or rule target.</p>' +
+      '<div class="v62FailScroll">' +
+      (failList.length
+        ? failList.map(f => {
+            const expR = row(f.expected);
+            const expLabel = expR ? `#${f.expected} ${expR[2]}` : f.expected;
+            const s1Top = (f.single.returned || [])[0] || '—';
+            const mvTop = (f.multi.returned || [])[0] || '—';
+            return `<div class="v62FailRow"><strong>${escDash(f.language)} · Expected: ${escDash(expLabel)}</strong><div>${escDash(f.query)}</div><small>Single: #${escDash(s1Top)} (${escDash(f.single.decision)}, ${f.single.ms} ms) · Multi: #${escDash(mvTop)} (${escDash(f.multi.decision)}, ${f.multi.ms} ms)</small></div>`;
+          }).join('')
+        : '<p>Zero misses recorded.</p>') +
+      '</div>';
+
+    // 24-Language Cross-Language Leaderboard (672 unseen queries)
+    if (cl && Array.isArray(cl.perLanguage)) {
+      const regLang = (typeof HAQSETU_I18N !== 'undefined' && HAQSETU_I18N.langMeta) ? HAQSETU_I18N : null;
+      const clMisses = Array.isArray(cl.misses) ? cl.misses : [];
+      $('v62CrossLangPanel').innerHTML =
+        `<h3 style="margin-top:16px">24-Language unseen benchmark (672 queries = 28 issues × 24 languages)</h3>` +
+        `<p>Every query was written separately from indexed guide rows and <code>queries.txt</code>. Overall: <b>${cl.hits.top1}/672 (${cl.hits.top1Pct}%) Top-1</b>, <b>${cl.hits.top3}/672 (${cl.hits.top3Pct}%) Top-3</b>, <b>MRR ${cl.hits.mrr.toFixed(4)}</b>, <b>Destination ${cl.hits.destination}/672 (${cl.hits.destinationPct}%)</b>, <b>Script/Vocab detection ${cl.hits.detectCorrect}/672 (${cl.hits.detectPct}%)</b>, median <b>${cl.hits.medianMs} ms</b> (P95 <b>${cl.hits.p95Ms} ms</b>).</p>` +
+        '<div class="tableScroll"><table class="dataTable"><thead><tr><th>Language</th><th>Top-1</th><th>Top-3</th><th>Dest</th><th>MRR @ 3</th><th>Detected</th><th>Median ms</th></tr></thead><tbody>' +
+        cl.perLanguage.map(p => {
+          const meta = regLang ? regLang.langMeta(p.langIdx) : null;
+          const statusNote = meta && meta.reviewStatus === 'verified' ? '' : ' (draft)';
+          return `<tr><td>${escDash(p.language)}<small>${statusNote}</small></td><td>${p.top1}/${p.total} (${p.top1Pct}%)</td><td>${p.top3}/${p.total} (${p.top3Pct}%)</td><td>${p.dest}/${p.total} (${p.destPct}%)</td><td>${Number(p.mrr || 0).toFixed(4)}</td><td>${p.detectCorrect}/${p.total} (${p.detectPct}%)</td><td>${p.medianMs} ms</td></tr>`;
+        }).join('') +
+        '</tbody></table></div>' +
+        (clMisses.length
+          ? `<details><summary><b>Inspect ${clMisses.length} retrieval / language-detection misses from 672-query run</b><span>Click to expand</span></summary><div class="v62FailScroll">` +
+            clMisses.map(m => {
+              const detName = regLang ? regLang.langName(m.detectedLang) : ('#' + m.detectedLang);
+              const topId = (m.returned || [])[0] || '—';
+              return `<div class="v62FailRow"><strong>${escDash(m.language)} · Expected #${escDash(m.expected)} · Top-1 #${escDash(topId)} · Detected: ${escDash(detName)}</strong><div>${escDash(m.query)}</div></div>`;
+            }).join('') +
+            '</div></details>'
+          : '');
+    }
+
+    // Live 24x24 Param 2 Similarity Heatmap
+    if (hm && Array.isArray(hm.languages) && Array.isArray(hm.matrix)) {
+      const langsHm = hm.languages;
+      const offDiag = [];
+      for (let i = 0; i < hm.matrix.length; i++) {
+        for (let j = i + 1; j < hm.matrix[i].length; j++) {
+          offDiag.push(hm.matrix[i][j]);
+        }
+      }
+      const meanOff = offDiag.length ? (offDiag.reduce((a, b) => a + b, 0) / offDiag.length).toFixed(4) : '—';
+      const minOff = offDiag.length ? Math.min(...offDiag).toFixed(4) : '—';
+      const maxOff = offDiag.length ? Math.max(...offDiag).toFixed(4) : '—';
+
+      function heatStyle(val, isDiag) {
+        if (isDiag) return 'background:#075747;color:#ffffff;font-weight:700';
+        const clamped = Math.max(0.7, Math.min(0.98, Number(val || 0)));
+        const tNorm = (clamped - 0.7) / 0.28;
+        const alpha = (0.08 + tNorm * 0.62).toFixed(2);
+        const textCol = tNorm > 0.62 ? '#ffffff' : '#113d37';
+        return `background:rgba(0,132,107,${alpha});color:${textCol}`;
+      }
+
+      $('v62HeatmapPanel').innerHTML =
+        `<h3 style="margin-top:16px">Cross-language Param 2 cosine similarity matrix (24 × 24)</h3>` +
+        `<p>Measured live via <code>param2-embedding</code> averaged across canonical issues #${escDash((hm.sampleIssues || []).join(', #'))}. Off-diagonal range: min <b>${minOff}</b> · mean <b>${meanOff}</b> · max <b>${maxOff}</b>.</p>` +
+        '<div class="tableScroll"><table class="heatmapTable"><thead><tr><th>Language</th>' +
+        langsHm.map(l => `<th title="${escDash(l.name)}">${escDash(l.name.slice(0, 4))}</th>`).join('') +
+        '</tr></thead><tbody>' +
+        hm.matrix.map((rowVals, i) => {
+          const rName = (langsHm[i] && langsHm[i].name) || ('L' + i);
+          return `<tr><td>${escDash(rName)}</td>` +
+            rowVals.map((val, j) => {
+              const cName = (langsHm[j] && langsHm[j].name) || ('L' + j);
+              return `<td style="${heatStyle(val, i === j)}" title="${escDash(rName)} ↔ ${escDash(cName)}: ${Number(val).toFixed(4)}">${Number(val).toFixed(2)}</td>`;
+            }).join('') +
+            '</tr>';
+        }).join('') +
+        '</tbody></table></div>';
+    }
+
+    // V6.2 JSON & CSV report downloads
+    if ($('v62ExportJson')) {
+      $('v62ExportJson').onclick = () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(v62, null, 2)], { type: 'application/json' }));
+        a.download = 'HaqSetu-v6_2-benchmark.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      };
+    }
+    if ($('v62ExportCsv')) {
+      $('v62ExportCsv').onclick = () => {
+        const csv = ['suite,segment,total,top1,top1_pct,top3,top3_pct,shown_top3,dest,dest_pct,mrr,detect_correct,detect_pct,median_ms,p95_ms'];
+        for (const [mName, mObj] of [['keyword', mk], ['param2_single', ms1], ['param2_multivector', mmv]]) {
+          const h = mObj.hits;
+          csv.push(`300_query_benchmark,${mName},240,${h.top1},${h.top1Pct},${h.top3},${h.top3Pct},${h.shownTop3},${h.destination},${h.destinationPct},${h.mrr},,,${h.medianMs},${h.p95Ms || ''}`);
+        }
+        if (cl && Array.isArray(cl.perLanguage)) {
+          cl.perLanguage.forEach(p => {
+            csv.push(`672_crosslang_benchmark,"${String(p.language).replace(/"/g, '""')}",${p.total},${p.top1},${p.top1Pct},${p.top3},${p.top3Pct},${p.shownTop3},${p.dest},${p.destPct},${p.mrr},${p.detectCorrect},${p.detectPct},${p.medianMs},`);
+          });
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv.join('\n')], { type: 'text/csv' }));
+        a.download = 'HaqSetu-v6_2-benchmark.csv';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      };
+    }
+  }
+
   $('subset').onchange = logs;
   $('inspect').onclick = () => { $('subset').selectedIndex = 6; logs(); $('audit').scrollIntoView(); };
   $('export').onclick = () => {
@@ -261,6 +432,7 @@ function initJudgeAndOps(ctx) {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
 
+  renderV62Benchmarks();
   renderVersionAndChecks();
   dashboard();
 

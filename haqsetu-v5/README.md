@@ -42,16 +42,23 @@ Use Python 3.10+ with a modern browser. **No pip install required** (Python stan
 
 ## Which results are measured?
 
-- **V3 (`evaluation/param2.json`, `evaluation/keyword.json`, `evaluation/RESULTS.md`)**:
-  - Param 2: `213/240` (88.8%) Top-1, `235/240` (97.9%) Top-3, `233/240` (97.1%) shown after decision rules, `234/240` (97.5%) destination, `20/30` vague clarified, `12/30` unrelated rejected, median `754.5 ms`.
-  - Keyword: `113/240` (47.1%) Top-1, `146/240` (60.8%) Top-3, `165/240` (68.8%) destination, `16/30` clarify, `27/30` outside, median `1.7 ms`.
-- **V4 (`evaluation/keyword-v4.json`, `evaluation/V4.md`)**:
-  - Keyword V4: `120/240` (50.0%) Top-1, `151/240` (62.9%) Top-3, `179/240` (74.6%) destination, `30/30` clarify, `29/30` outside, median `1.1 ms`.
-  - Live `param2-v4.json` is not fabricated and is written only when running `--evaluate` locally with `PARAM_API_KEY`.
+- **V6.2 Three-Method Live Benchmark (`evaluation/v6_2/summary.json`, `evaluation/queries.txt`, 0 failed requests)**:
+  - **Param 2 Single-Vector (Retained primary)**: `213/240` (88.8%) Top-1, `237/240` (98.8%) Top-3, `234/240` (97.5%) shown Top-3, MRR@3 `0.9340`, `234/240` (97.5%) destination, `30/30` clarify, `29/30` outside (`0` FP), median `374.4 ms`, P95 `708.7 ms`.
+  - **Param 2 Multi-Vector (Experimental)**: `212/240` (88.3%) Top-1, `232/240` (96.7%) Top-3, `229/240` (95.4%) shown Top-3, MRR@3 `0.9201`, `228/240` (95.0%) destination, `30/30` clarify, `29/30` outside (`0` FP), median `536.7 ms`, P95 `845.3 ms`.
+  - **Keyword Baseline**: `126/240` (52.5%) Top-1, `154/240` (64.2%) Top-3, `146/240` (60.8%) shown Top-3, MRR@3 `0.5778`, `184/240` (76.7%) destination, `30/30` clarify, `29/30` outside (`0` FP), median `0.9 ms`, P95 `1.3 ms`.
+- **V6.2 Unseen 24-Language Cross-Language Benchmark (`evaluation/v6_2/crosslang_672.json`, 672 queries = 28 issues × 24 languages, 0 failed requests)**:
+  - **Retrieval**: `667/672` (99.3%) Top-1, `670/672` (99.7%) Top-3 & shown Top-3, MRR@3 `0.9948`, `670/672` (99.7%) destination, median `381.9 ms`, P95 `650.9 ms`.
+  - **Script/Vocab Language Detection**: `662/672` (98.5%) accuracy across all 24 languages.
+  - **Live 24×24 Cosine Similarity Matrix (`evaluation/v6_2/similarity_heatmap.json`)**: Measured via `/pair` across issues `#12, #43, #59` (`min=0.7184`, `mean=0.8748`, `max=0.9763`).
+- **Historical V3 & V4 Archives Preserved Separately**:
+  - **V3 (`evaluation/param2.json`, `evaluation/keyword.json`, `evaluation/RESULTS.md`)**: Param 2 `213/240` (88.8%) Top-1, `235/240` (97.9%) Top-3, median `754.5 ms`; Keyword `113/240` (47.1%) Top-1.
+  - **V4 Keyword (`evaluation/keyword-v4.json`, `evaluation/V4.md`)**: `120/240` (50.0%) Top-1, `151/240` (62.9%) Top-3, `179/240` (74.6%) destination, `30/30` clarify, `29/30` outside, median `1.1 ms`.
 - **Fresh check (`evaluation/fresh-keyword.json`, `evaluation/fresh.py`)**: `10/10` retrieval within 3, `8/10` clarify, `8/10` outside on the 30-query synthetic offline check.
 - **Automated unit & wiring tests** (require no API key):
+  - `python3 evaluation/validate_translations.py`
   - `python3 evaluation/check.py`
   - `python3 evaluation/test_v3.py`
+  - `python3 evaluation/test_multilingual.py`
   - `python3 evaluation/test_v5.py`
 
 ## All model calls
@@ -68,8 +75,9 @@ Only **BharatGen `param2-embedding`** (`POST https://api-3cf4b59f.bharatgen.com/
 ## Limitations
 
 - Guidance covers 28 grouped MahaDBT disbursement error categories (48 source rows); scheme-specific, legal, or portal-account-specific cases outside those rows require checking the official MahaDBT portal directly.
-- Keyword overlap mode cannot match cross-script phrasing (e.g., Gujarati or Bengali queries) reliably compared to live Param 2 semantic retrieval.
-- Multi-vector retrieval is an experimental deterministic scoring path whose live accuracy requires evaluation with a registered `PARAM_API_KEY`.
+- English (`0`), Hindi (`1`), Marathi (`2`), and Telugu (`3`) are verified localizations; indices `4..23` (Bengali through Hinglish) are complete development-time static localizations compiled from `src/locales/` and labeled `draft_human_review` in the UI until native speaker review.
+- Keyword overlap mode cannot match cross-script phrasing reliably compared to live Param 2 semantic retrieval.
+- Multi-vector retrieval (`88.3%` Top-1, `0.9201` MRR, `536.7 ms` median) scored slightly lower and slower than single-vector baseline (`88.8%` Top-1, `0.9340` MRR, `374.4 ms` median) on the 300-query V6.2 benchmark, so single-vector remains the default.
 - Local `.usage.sqlite` counters and browser `localStorage` progress are unverified installation/browser records and do not verify actual scholarship disbursement.
 
 ## Data and credits

@@ -124,12 +124,13 @@ def embed(s,stage='Search query',trusted=False):
                     raise ServiceError(f'{stage} - {first} Array and compact retries failed. Last error: {compact}',compact.status) from None
             raise ServiceError(f'{stage} - {first} Array retry: {second}',second.status) from None
 
-def embed_cached(s, stage='Search query', retries=2):
+def embed_cached(s, stage='Search query', retries=2, bypass_cache=False):
     guard(s)
     cache_key = URL + '|' + unicodedata.normalize('NFC', s.strip())
-    cached = QUERY_CACHE.get(cache_key)
-    if cached is not None:
-        return cached, True
+    if not bypass_cache:
+        cached = QUERY_CACHE.get(cache_key)
+        if cached is not None:
+            return cached, True
     last_err = None
     for attempt in range(retries + 1):
         try:
@@ -328,6 +329,69 @@ def _load_eval_bundle():
         cases.append([a['language'],a['query'],a['expected'],a['returned'],b['returned'],a.get('decision','match'),b.get('decision','match')])
     return v4, latest, summaries, analytics, versions, cases
 
+def _load_v62_bundle():
+    v62_dir=folder/'v6_2'
+    if not v62_dir.exists():
+        return {}
+    bundle={}
+    summary_p=v62_dir/'summary.json'
+    if summary_p.exists():
+        bundle['summary']=json.loads(summary_p.read_text(encoding='utf8'))
+    heatmap_p=v62_dir/'similarity_heatmap.json'
+    if heatmap_p.exists():
+        bundle['heatmap']=json.loads(heatmap_p.read_text(encoding='utf8'))
+    cross_p=v62_dir/'crosslang_672.json'
+    if cross_p.exists():
+        cross=json.loads(cross_p.read_text(encoding='utf8'))
+        results=cross.get('results') or []
+        misses=[
+            {
+                'language':r.get('language'),
+                'langIdx':r.get('langIdx'),
+                'expected':r.get('expected'),
+                'returned':r.get('returned'),
+                'decision':r.get('decision'),
+                'detectedLang':r.get('detectedLang'),
+                'detectCorrect':r.get('detectCorrect'),
+                'query':r.get('query'),
+                'ms':r.get('ms'),
+            }
+            for r in results
+            if (r.get('returned') or [''])[0]!=r.get('expected') or not r.get('detectCorrect',True)
+        ]
+        bundle['crosslang']={
+            'dataset':cross.get('dataset'),
+            'generatedAt':cross.get('generatedAt'),
+            'total':cross.get('total'),
+            'failedCount':cross.get('failedCount',0),
+            'hits':cross.get('hits'),
+            'perLanguage':cross.get('perLanguage'),
+            'misses':misses,
+        }
+    single_p=v62_dir/'param2_single.json'
+    multi_p=v62_dir/'param2_multivector.json'
+    kw_p=v62_dir/'keyword.json'
+    if single_p.exists() and multi_p.exists() and kw_p.exists():
+        s_rows=json.loads(single_p.read_text(encoding='utf8')).get('results') or []
+        m_rows=json.loads(multi_p.read_text(encoding='utf8')).get('results') or []
+        k_rows=json.loads(kw_p.read_text(encoding='utf8')).get('results') or []
+        failures=[]
+        for sr,mr,kr in zip(s_rows,m_rows,k_rows):
+            exp=sr.get('expected','')
+            s_miss=(exp.isdigit() and ((sr.get('returned') or [''])[0]!=exp or sr.get('decision')!='match')) or (not exp.isdigit() and sr.get('decision')!=exp)
+            m_miss=(exp.isdigit() and ((mr.get('returned') or [''])[0]!=exp or mr.get('decision')!='match')) or (not exp.isdigit() and mr.get('decision')!=exp)
+            if s_miss or m_miss:
+                failures.append({
+                    'language':sr.get('language'),
+                    'query':sr.get('query'),
+                    'expected':exp,
+                    'single':{'returned':sr.get('returned'),'decision':sr.get('decision'),'ms':sr.get('ms')},
+                    'multi':{'returned':mr.get('returned'),'decision':mr.get('decision'),'ms':mr.get('ms')},
+                    'keyword':{'returned':kr.get('returned'),'decision':kr.get('decision'),'ms':kr.get('ms')},
+                })
+        bundle['failures']=failures
+    return bundle
+
 def _read_scripts():
     parts=[]
     for fname in ('ui_i18n.js','ui_pocket.js','ui_dashboards.js','ui_v6.js','ui.js'):
@@ -339,6 +403,8 @@ def _read_scripts():
 def page(offline=False):
     v4, latest, summaries, analytics, versions, cases = _load_eval_bundle()
     v5_data = json.loads((HERE/'data_v5.json').read_text(encoding='utf8')) if (HERE/'data_v5.json').exists() else {'groups':[],'issues':{}}
+    ui_translations = json.loads((HERE/'translations_ui.json').read_text(encoding='utf8')) if (HERE/'translations_ui.json').exists() else {'languages':[],'locales':{}}
+    v62_bundle = _load_v62_bundle()
     data=dict(
         v4=v4,
         patterns=PATTERNS,
@@ -346,10 +412,12 @@ def page(offline=False):
         summaries=summaries,
         analytics=analytics,
         versions=versions,
+        v62=v62_bundle,
         refs=REFS,
         rows=ROWS,
         actions=ACTIONS,
         v5=v5_data,
+        uiTranslations=ui_translations,
         thresholds=retrieval.DEFAULT_THRESHOLDS,
         cases=cases,
         live=LIVE and not offline,
@@ -429,7 +497,7 @@ class Handler(BaseHTTPRequestHandler):
                 pa=[]
                 mv_details=None
                 if LIVE:
-                    v,cache_hit=embed_cached(q)
+                    v,cache_hit=embed_cached(q,bypass_cache=bool(obj.get('bypassCache',False)))
                     if mode=='multivector':
                         mv_entries=mv_index()
                         pa,mv_details=retrieval.score_multivector(v,mv_entries)
@@ -446,7 +514,7 @@ class Handler(BaseHTTPRequestHandler):
                     mode=mode if LIVE else 'keyword',
                     diagnostics=diag,
                     cache=QUERY_CACHE.stats(),
-                    ms=round(1000*(time.perf_counter()-started)),
+                    ms=round(1000*(time.perf_counter()-started),1),
                     points=project(v) if LIVE and obj.get('plot') else []
                 )
         except ServiceError as err:

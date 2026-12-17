@@ -1,5 +1,8 @@
 if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function () { this.textContent = ''; };
-const { v4, patterns, rows, cases, actions, v5, thresholds, analytics, versions, live, offline, latest, summaries, refs } = /*DATA*/null;
+const { v4, patterns, rows, cases, actions, v5, v62, uiTranslations, thresholds, analytics, versions, live, offline, latest, summaries, refs } = /*DATA*/null;
+if (typeof HAQSETU_I18N !== 'undefined' && HAQSETU_I18N.setTranslations && uiTranslations) {
+  HAQSETU_I18N.setTranslations(uiTranslations);
+}
 const $ = id => document.getElementById(id);
 const row = id => rows.find(r => r[0] === id);
 const v5IssueOf = id => (v5 && v5.issues && v5.issues[id]) ? v5.issues[id] : null;
@@ -75,6 +78,15 @@ const t = (...args) => {
   return pickLocalized(arr);
 };
 
+const uiStr = (key, fallback = '') => {
+  if (typeof HAQSETU_I18N !== 'undefined' && HAQSETU_I18N.uiStr) {
+    const val = HAQSETU_I18N.uiStr(key, lang, () => { langFallbackUsed = true; });
+    if (val) return val;
+  }
+  if (lang !== 0 && fallback) langFallbackUsed = true;
+  return fallback;
+};
+
 const name = r => {
   if (!r) return '';
   const v5i = v5IssueOf(r[0]);
@@ -86,10 +98,10 @@ const name = r => {
 };
 
 const dest = () => [
-  t(['All', 'सभी', 'सर्व', 'అన్నీ', 'সমস্ত']),
-  t(['Bank', 'बैंक', 'बँक', 'బ్యాంకు', 'ব্যাংক']),
-  t(['College', 'कॉलेज', 'महाविद्यालय', 'కళాశాల', 'কলেজ']),
-  t(['Profile', 'प्रोफ़ाइल', 'प्रोफाइल', 'ప్రొఫైల్', 'প্রোফাইল'])
+  uiStr('destAll', 'All'),
+  uiStr('destBank', 'Bank'),
+  uiStr('destCollege', 'College'),
+  uiStr('destProfile', 'Profile')
 ];
 const cat = r => ['', 'Bank', 'College', 'Profile'].indexOf(r[1]);
 const icons = [
@@ -101,8 +113,10 @@ const icons = [
 
 function renderFallbackNotice() {
   let banner = $('fallbackNoticeBanner');
-  const shouldShow = lang >= 4 || (langFallbackUsed && lang > 0);
-  if (!shouldShow) {
+  const reg = (typeof HAQSETU_I18N !== 'undefined') ? HAQSETU_I18N : null;
+  const isDraft = reg && reg.reviewStatus && reg.reviewStatus(lang) === 'draft_human_review';
+  const showFallback = langFallbackUsed && lang > 0;
+  if (!isDraft && !showFallback) {
     if (banner) banner.hidden = true;
     return;
   }
@@ -116,10 +130,10 @@ function renderFallbackNotice() {
     if (searchBox && searchBox.parentNode) searchBox.after(banner);
     else if (guide) guide.prepend(banner);
   }
-  const msg = (typeof HAQSETU_I18N !== 'undefined' && HAQSETU_I18N.fallbackNotice)
-    ? HAQSETU_I18N.fallbackNotice(lang)
-    : 'Showing English fallback where translations are not yet complete.';
-  banner.textContent = msg;
+  banner.className = (showFallback ? 'fallbackBanner' : 'draftNoticeBanner') + ' wrap noprint';
+  banner.textContent = reg && reg.fallbackNotice
+    ? reg.fallbackNotice(lang, showFallback)
+    : 'Draft localization — prepared for human linguistic review.';
   banner.hidden = false;
 }
 
@@ -135,13 +149,13 @@ function record(event) {
 function updateJourney(step) {
   currentStep = step;
   const labels = [
-    t(['Describe problem', 'समस्या लिखें', 'समस्या लिहा', 'సమస్య రాయండి', 'সমস্যা লিখুন']),
-    t(['Retrieve matches', 'विकल्प खोजें', 'पर्याय शोधा', 'ఫలితాలు చూడండి']),
-    t(['Clarify ambiguity', 'संदिग्धता स्पष्ट करें', 'शंका स्पष्ट करा', 'సందేహం నివృత్తి']),
-    t(['Confirm status', 'स्थिति चुनें', 'स्थिती निवडा', 'స్థితి నిర్ధారణ']),
-    t(['Resolution plan', 'समाधान योजना', 'उपाय योजना', 'పరిష్కార ప్రణాళిక']),
-    t(['Pocket Pass', 'Pocket Pass', 'Pocket Pass', 'Pocket Pass']),
-    t(['Save & track', 'प्रगति सहेजें', 'प्रगती जतन करा', 'ప్రగతి సేవ్'])
+    uiStr('step1', 'Describe problem'),
+    uiStr('step2', 'Retrieve matches'),
+    uiStr('step3', 'Clarify ambiguity'),
+    uiStr('step4', 'Confirm status'),
+    uiStr('step5', 'Resolution plan'),
+    uiStr('step6', 'Pocket Pass'),
+    uiStr('step7', 'Save & track')
   ];
   const bar = $('journeyBar');
   bar.replaceChildren();
@@ -169,7 +183,7 @@ function renderSavedStrip() {
     return;
   }
   openBtn.hidden = false;
-  openBtn.textContent = t('Saved', 'सहेजे गए', 'जतन केलेले', 'సేవ్ చేసినవి') + ' (' + entries.length + ')';
+  openBtn.textContent = uiStr('filterSaved', 'Saved') + ' (' + entries.length + ')';
   openBtn.onclick = () => {
     strip.hidden = !strip.hidden;
     if (!strip.hidden) strip.scrollIntoView({ block: 'nearest' });
@@ -180,10 +194,10 @@ function renderSavedStrip() {
   const top = document.createElement('div');
   top.className = 'line';
   const title = document.createElement('div');
-  title.innerHTML = '<b>' + t('Your locally saved issues', 'स्थानीय रूप से सहेजी गई समस्याएँ', 'स्थानिक पातळीवर जतन केलेल्या समस्या', 'స్థానికంగా సేవ్ చేసిన సమస్యలు') + '</b> · <small>' + t('Stored on this device by issue ID only (no search text saved).', 'केवल समस्या ID इस डिवाइस पर सहेजे गए हैं (खोज पाठ नहीं)।', 'केवळ समस्या ID या डिव्हाइसवर जतन केले आहेत (शोध मजकूर नाही).', 'కేవలం సమస్య ID మాత్రమే ఈ పరికరంలో సేవ్ చేయబడింది (శోధన వచనం కాదు).') + '</small>';
+  title.innerHTML = '<b>' + uiStr('savedTitle', 'Your locally saved issues') + '</b> · <small>' + uiStr('savedDesc', 'Stored on this device by issue ID only (no search text saved).') + '</small>';
   const clearBtn = document.createElement('button');
   clearBtn.type = 'button';
-  clearBtn.textContent = t('Clear saved', 'सहेजे हटाएँ', 'जतन काढून टाका', 'సేవ్ చేసినవి తొలగించు');
+  clearBtn.textContent = uiStr('clearSaved', 'Clear saved');
   clearBtn.onclick = () => {
     clearAllProgress();
     renderSavedStrip();
@@ -199,7 +213,7 @@ function renderSavedStrip() {
     if (!r) return;
     const doneSteps = (st.checks || []).filter(Boolean).length;
     const label = name(r) + ' · ' + (st.status === 'done'
-      ? t('Done', 'पूर्ण', 'पूर्ण', 'పూర్తయింది')
+      ? uiStr('doneLabel', 'Done')
       : doneSteps + '/3');
     btn(listRow, label, () => {
       replayMode = false;
@@ -211,9 +225,9 @@ function renderSavedStrip() {
 }
 
 function renderGroups() {
-  $('catEyebrow').textContent = t('Cannot describe the portal wording?', 'पोर्टल संदेश लिखना कठिन है?', 'पोर्टल संदेश लिहिता येत नाही का?', 'పోర్టల్ సందేశం రాయడం కష్టమా?');
-  $('catHeading').textContent = t('Browse by symptom category', 'समस्या श्रेणी के अनुसार चुनें', 'समस्येच्या गटानुसार निवडा', 'సమస్య వర్గం ద్వారా ఎంచుకోండి');
-  $('catSub').textContent = t('Select a topic to filter the 28 MahaDBT payment issues below.', 'नीचे दी गई 28 MahaDBT समस्याओं को फ़िल्टर करने के लिए श्रेणी चुनें।', 'खालील २८ MahaDBT समस्या फिल्टर करण्यासाठी एक विषय निवडा.', 'కింద ఉన్న 28 MahaDBT సమస్యలను ఫిల్టర్ చేయడానికి అంశాన్ని ఎంచుకోండి.');
+  $('catEyebrow').textContent = uiStr('catEyebrow', 'Cannot describe the portal wording?');
+  $('catHeading').textContent = uiStr('catHeading', 'Browse by symptom category');
+  $('catSub').textContent = uiStr('catSub', 'Select a topic to filter the 28 MahaDBT payment issues below.');
 
   const wrap = $('symptomGroups');
   wrap.replaceChildren();
@@ -247,8 +261,8 @@ function tile(parent, r) {
   const st = prog.saved && prog.saved[r[0]];
   const stateNote = st
     ? ' · ' + (st.status === 'done'
-      ? t('Completed', 'पूर्ण', 'पूर्ण', 'పూర్తయింది')
-      : t('Saved', 'सहेजा गया', 'जतन केले', 'సేవ్ చేయబడింది') + ' ' + (st.checks || []).filter(Boolean).length + '/3')
+      ? uiStr('completedTag', 'Completed')
+      : uiStr('savedTag', 'Saved') + ' ' + (st.checks || []).filter(Boolean).length + '/3')
     : '';
   b.innerHTML = '<span class="icon ' + r[1] + '"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="' + icons[cat(r)] + '"/></svg></span><span>' + name(r) + '<small>' + dest()[cat(r)] + ' · MahaDBT #' + r[0] + stateNote + '</small></span>';
 }
@@ -266,7 +280,7 @@ function catalog() {
 
   const savedCount = Object.keys(prog.saved || {}).length;
   if (savedCount) {
-    btn($('filters'), t('Saved', 'सहेजे गए', 'जतन केलेले', 'సేవ్ చేసినవి') + ' (' + savedCount + ')', () => {
+    btn($('filters'), uiStr('filterSaved', 'Saved') + ' (' + savedCount + ')', () => {
       filter = 4;
       groupFilter = '';
       renderGroups();
@@ -286,7 +300,7 @@ function catalog() {
 
   if (!listRows.length) {
     const empty = document.createElement('p');
-    empty.textContent = t('No matching issues in this filter.', 'इस फ़िल्टर में कोई समस्या नहीं है।', 'या फिल्टरमध्ये कोणतीही समस्या नाही.', 'ఈ ఫిల్టర్‌లో సమస్యలు లేవు.');
+    empty.textContent = uiStr('noMatchingIssues', 'No matching issues in this filter.');
     $('items').append(empty);
     return;
   }
@@ -339,26 +353,26 @@ function answer(r, scroll = true) {
   box.innerHTML =
     '<article class="panel answer">' +
     '<div class="line">' +
-    '<div class="eyebrow">' + dest()[cat(r)] + ' · MahaDBT #' + refs[r[0]].join(', #') + (isDone ? ' · ' + t('Completed', 'पूर्ण', 'पूर्ण', 'పూర్తయింది') : '') + '</div>' +
+    '<div class="eyebrow">' + dest()[cat(r)] + ' · MahaDBT #' + refs[r[0]].join(', #') + (isDone ? ' · ' + uiStr('completedTag', 'Completed') : '') + '</div>' +
     '<button class="noprint" type="button" id="back"></button>' +
     '</div>' +
     '<h2>' + name(r) + '</h2>' +
     '<p class="answerLead">' + explanationText + '</p>' +
     '<div class="resGrid">' +
-    '<section class="resBlock"><h3>' + t('Numbered action plan', 'कदम-दर-कदम योजना', 'पायरी-पायरीने कृती योजना', 'దశలవారీ కార్యాచరణ ప్రణాళిక') + '</h3>' +
+    '<section class="resBlock"><h3>' + uiStr('actionPlan', 'Numbered action plan') + '</h3>' +
     '<ol class="stepList">' + stepsList.map(s => '<li>' + pickLocalized(s) + '</li>').join('') + '</ol>' +
-    '<p style="margin-top:12px;font-size:13.5px"><b>' + t('Recommended contact', 'संपर्क कार्यालय', 'संपर्क कार्यालय', 'సంప్రదించాల్సిన కార్యాలయం') + ':</b> ' + contactText + '</p>' +
+    '<p style="margin-top:12px;font-size:13.5px"><b>' + uiStr('recommendedContact', 'Recommended contact') + ':</b> ' + contactText + '</p>' +
     '</section>' +
-    '<section class="resBlock"><h3>' + t('Preparation checklist', 'तैयारी जाँच सूची', 'तयारी तपासणी यादी', 'సిద్ధత చెక్‌లిస్ట్') + '</h3>' +
+    '<section class="resBlock"><h3>' + uiStr('prepChecklist', 'Preparation checklist') + '</h3>' +
     '<div class="checkList" id="resChecklist"></div>' +
-    '<small>' + t('Checklist progress is saved on this device by issue ID only.', 'जाँच सूची केवल समस्या ID के रूप में इस डिवाइस पर सहेजी जाती है।', 'तपासणी प्रगती फक्त समस्या ID द्वारे या डिव्हाइसवर जतन केली जाते.', 'చెక్‌లిస్ట్ పురోగతి కేవలం సమస్య ID ద్వారా ఈ పరికరంలో సేవ్ అవుతుంది.') + '</small>' +
+    '<small>' + uiStr('checklistNote', 'Checklist progress is saved on this device by issue ID only.') + '</small>' +
     '</section>' +
     '</div>' +
     '<aside class="askNext"><div class="eyebrow">' + (r[1] === 'Profile'
-      ? t('Check privately', 'खुद जाँचें', 'स्वतः तपासा', 'స్వయంగా తనిఖీ చేయండి')
+      ? uiStr('checkPrivately', 'Check privately')
       : r[1] === 'Bank'
-        ? t('Questions to ask your bank', 'बैंक से पूछने योग्य प्रश्न', 'बँकेत विचारण्याचे प्रश्न', 'బ్యాంకులో అడగాల్సిన ప్రశ్నలు')
-        : t('Questions to ask your college', 'कॉलेज से पूछने योग्य प्रश्न', 'महाविद्यालयात विचारण्याचे प्रश्न', 'కళాశాలలో అడగాల్సిన ప్రశ్నలు')) + '</div><div>' + questionText + '</div></aside>' +
+        ? uiStr('askBank', 'Questions to ask your bank')
+        : uiStr('askCollege', 'Questions to ask your college')) + '</div><div>' + questionText + '</div></aside>' +
     '<div class="line">' +
     '<a href="' + source + '" target="_blank" rel="noopener">MahaDBT official FAQ · ' + r[2] + ' ↗</a>' +
     '<div class="flex noprint">' +
@@ -367,7 +381,7 @@ function answer(r, scroll = true) {
     '<button id="saveProgressBtn" type="button"></button>' +
     '<button id="print" type="button"></button>' +
     '</div></div>' +
-    '<small>' + t('Independent civic guide. No fabricated timelines or policies. Always confirm your status on the official MahaDBT portal.', 'स्वतंत्र नागरिक मार्गदर्शक। हमेशा आधिकारिक MahaDBT पोर्टल पर स्थिति की पुष्टि करें।', 'स्वतंत्र नागरी मार्गदर्शक. नेहमी अधिकृत MahaDBT पोर्टलवर स्थिती तपासा.', 'స్వతంత్ర పౌర మార్గదర్శి. ఎల్లప్పుడూ అధికారిక MahaDBT పోర్టల్‌లో స్థితిని నిర్ధారించుకోండి.') + '</small>' +
+    '<small>' + uiStr('disclaimer', 'Independent civic guide. No fabricated timelines or policies. Always confirm your status on the official MahaDBT portal.') + '</small>' +
     '</article>';
 
   const clBox = $('resChecklist');
@@ -393,7 +407,7 @@ function answer(r, scroll = true) {
   if (relatedIds.length) {
     const rel = document.createElement('div');
     rel.className = 'relatedRow noprint';
-    rel.innerHTML = '<h4>' + t('Not quite this? Check related statuses:', 'यदि यह सटीक नहीं है, संबंधित स्थितियाँ देखें:', 'हे नेमके नसल्यास संबंधित स्थिती पहा:', 'ఇది సరిపోకపోతే సంబంధిత స్థితులు చూడండి:') + '</h4><div class="flex" id="relBtns"></div>';
+    rel.innerHTML = '<h4>' + uiStr('relatedHeading', 'Not quite this? Check related statuses:') + '</h4><div class="flex" id="relBtns"></div>';
     box.firstChild.append(rel);
     const rb = rel.querySelector('#relBtns');
     relatedIds.forEach(rid => {
@@ -402,17 +416,17 @@ function answer(r, scroll = true) {
     });
   }
 
-  $('openPassBtn').textContent = t('Prepare HaqSetu Pocket Pass', 'HaqSetu Pocket Pass बनाएँ', 'HaqSetu Pocket Pass तयार करा', 'HaqSetu Pocket Pass తయారు చేయండి');
+  $('openPassBtn').textContent = uiStr('preparePocketPass', 'Prepare HaqSetu Pocket Pass');
   $('openPassBtn').onclick = () => openPocketPassFor(r);
 
-  $('grievanceBtn').textContent = t('Draft grievance letter', 'शिकायत पत्र बनाएँ', 'तक्रार अर्ज लिहा', 'ఫిర్యాదు లేఖ రాయండి');
+  $('grievanceBtn').textContent = uiStr('draftGrievance', 'Draft grievance letter');
   $('grievanceBtn').onclick = () => {
     if (v6 && v6.renderGrievanceModal) v6.renderGrievanceModal(r[0]);
   };
 
   $('saveProgressBtn').textContent = savedEntry
-    ? (isDone ? t('Marked resolved ✓', 'पूर्ण चिह्नित ✓', 'पूर्ण केले ✓', 'పూర్తయినట్లు గుర్తించబడింది ✓') : t('Mark resolved', 'पूर्ण चिह्नित करें', 'पूर्ण झाले म्हणून नोंदवा', 'పూర్తయిందని గుర్తించండి'))
-    : t('Save issue locally', 'समस्या सहेजें', 'समस्या जतन करा', 'సమస్యను సేవ్ చేయండి');
+    ? (isDone ? uiStr('markedResolved', 'Marked resolved ✓') : uiStr('markResolved', 'Mark resolved'))
+    : uiStr('saveIssue', 'Save issue locally');
   $('saveProgressBtn').onclick = () => {
     if (!savedEntry) {
       toggleIssueSaved(r[0], true);
@@ -425,9 +439,9 @@ function answer(r, scroll = true) {
     answer(r, false);
   };
 
-  $('print').textContent = t('Print / Save PDF', 'प्रिंट / PDF', 'प्रिंट / PDF', 'ప్రింట్ / PDF');
+  $('print').textContent = uiStr('printPdf', 'Print / Save PDF');
   $('print').onclick = () => window.print();
-  $('back').textContent = t('Back', 'वापस', 'मागे', 'వెనక్కి');
+  $('back').textContent = uiStr('back', 'Back');
   $('back').onclick = () => {
     chosen = null;
     pocketOpen = false;
@@ -443,24 +457,24 @@ function answer(r, scroll = true) {
   if (scroll) record('issue-' + r[0]);
   const buttons = document.createElement('div');
   buttons.className = 'flex noprint vote';
-  btn(buttons, t('Copy guidance', 'कॉपी करें', 'प्रत बनवा', 'కాపీ'), async () => {
+  btn(buttons, uiStr('copyGuidance', 'Copy guidance'), async () => {
     const text = name(r) + '\n' + explanationText + '\n' + stepsList.map((s, i) => (i + 1) + '. ' + pickLocalized(s)).join('\n') + '\n' + questionText + '\n' + source;
     try {
       await navigator.clipboard.writeText(text);
-      buttons.firstChild.textContent = t('Copied ✓', 'कॉपी हुआ ✓', 'कॉपी झाले ✓', 'కాపీ అయింది ✓');
-      setTimeout(() => { buttons.firstChild.textContent = t('Copy guidance', 'कॉपी करें', 'प्रत बनवा', 'కాపీ'); }, 2200);
+      buttons.firstChild.textContent = uiStr('copied', 'Copied ✓');
+      setTimeout(() => { buttons.firstChild.textContent = uiStr('copyGuidance', 'Copy guidance'); }, 2200);
     } catch {
       window.prompt('Copy guidance', text);
     }
   });
   if (!replayMode) {
     for (const v of ['helpful', 'unhelpful']) {
-      btn(buttons, v === 'helpful' ? t('Helpful', 'उपयोगी', 'उपयुक्त', 'ఉపయోగకరం') : t('Not helpful', 'उपयोगी नहीं', 'उपयुक्त नाही', 'ఉపయోగం లేదు'), () => {
+      btn(buttons, v === 'helpful' ? uiStr('helpful', 'Helpful') : uiStr('notHelpful', 'Not helpful'), () => {
         record(v);
         buttons.children[1].disabled = buttons.children[2].disabled = true;
         const toast = document.createElement('span');
         toast.className = 'toast';
-        toast.textContent = t('Feedback recorded', 'प्रतिक्रिया सहेजी गई', 'अभिप्राय नोंदवला', 'అభిప్రాయం నమోదైంది');
+        toast.textContent = uiStr('feedbackRecorded', 'Feedback recorded');
         buttons.append(toast);
       });
     }
@@ -482,18 +496,18 @@ function matches() {
   const box = $('result');
   chosen = null;
   const methodBadge = last.label;
-  box.innerHTML = '<section class="clarify"><h3>' + t('Which message matches your portal?', 'पोर्टल पर कौन सा संदेश है?', 'पोर्टलवर कोणता संदेश आहे?', 'పోర్టల్‌లో ఏ సందేశం ఉంది?') + '</h3><small>' + methodBadge + ' · ' + t('Confirm only if the portal wording matches.', 'सही स्थिति ही चुनें।', 'योग्य स्थितीच निवडा.', 'సరైన స్థితినే ఎంచుకోండి.') + '</small><div class="tiles" id="options"></div></section>';
+  box.innerHTML = '<section class="clarify"><h3>' + uiStr('whichMatches', 'Which message matches your portal?') + '</h3><small>' + methodBadge + ' · ' + uiStr('confirmWording', 'Confirm only if the portal wording matches.') + '</small><div class="tiles" id="options"></div></section>';
 
   const pair = last.ids.slice(0, 2).sort().join(',');
   const prompts = {
-    '3,4': t('Did the bank ask for documents because you turned 18? If so, choose Turning 18. Otherwise, check for a pending KYC notice.', 'क्या बैंक ने 18 वर्ष पूरे होने पर कागज़ माँगे हैं? अगर हाँ, तो बालिग होने का विकल्प चुनें।', '१८ वर्षे पूर्ण झाल्यामुळे बँकेने कागदपत्रे मागितली का? असल्यास सज्ञान होण्याचा पर्याय निवडा.', '18 ఏళ్లు నిండినందువల్ల బ్యాంకు పత్రాలు అడిగిందా? అయితే వయస్సుకు సంబంధించిన ఎంపికను ఎంచుకోండి.'),
-    '1,12': t('Is the account permanently closed, or has the bank temporarily restricted transactions? Confirm the wording with your bank if unsure.', 'खाता हमेशा के लिए बंद है या लेनदेन पर रोक है? बैंक से पुष्टि करें।', 'खाते कायमचे बंद आहे की व्यवहारांवर निर्बंध आहेत? बँकेत खात्री करा.', 'ఖాతా శాశ్వతంగా మూసివేశారా లేక లావాదేవీలపై ఆంక్షలు ఉన్నాయా? బ్యాంకులో నిర్ధారించండి.')
+    '3,4': uiStr('prompt34', 'Did the bank ask for documents because you turned 18? If so, choose Turning 18. Otherwise, check for a pending KYC notice.'),
+    '1,12': uiStr('prompt112', 'Is the account permanently closed, or has the bank temporarily restricted transactions? Confirm the wording with your bank if unsure.')
   };
   if (!replayMode && flagsFor($('q').value).type) {
     updateJourney(3);
     const typeBox = document.createElement('div');
     typeBox.className = 'typeBox';
-    typeBox.textContent = t('Does the portal reject the type of account (such as FD, loan, PPF, or NRI)?', 'क्या खाते का प्रकार अमान्य है (जैसे FD, लोन, PPF)?', 'खाते प्रकार अयोग्य आहे का (FD, कर्ज, PPF)?', 'ఖాతా రకం చెల్లదా (FD, రుణం, PPF)?');
+    typeBox.textContent = uiStr('promptType14', 'Does the portal reject the type of account (such as FD, loan, PPF, or NRI)?');
     btn(typeBox, name(row('14')), () => answer(row('14')));
     $('options').before(typeBox);
   }
@@ -504,7 +518,7 @@ function matches() {
     $('options').before(note);
   }
   last.ids.forEach(id => tile($('options'), row(id)));
-  btn(box.firstChild, t('None match · browse categories', 'कोई नहीं · श्रेणियाँ देखें', 'काहीही नाही · गट पहा', 'సరిపోలలేదు · వర్గాలు చూడండి'), () => {
+  btn(box.firstChild, uiStr('noneMatchBrowse', 'None match · browse categories'), () => {
     last = null;
     box.replaceChildren();
     filter = 0;
@@ -522,11 +536,11 @@ function uncertain(kind) {
   updateJourney(3);
   $('result').innerHTML = '<section class="clarify"><h3></h3><p></p><div class="flex" id="choices"></div></section>';
   $('result').querySelector('h3').textContent = outside
-    ? t('Outside MahaDBT payment scope', 'यह MahaDBT भुगतान समस्या से बाहर दिखता है', 'हे MahaDBT देयक विषयाबाहेर दिसते', 'ఇది MahaDBT చెల్లింపు పరిధిలో లేదు')
-    : t('Clarify what the portal status mentions', 'स्थिति में क्या लिखा है, स्पष्ट करें', 'स्थितीत काय लिहिले आहे ते स्पष्ट करा', 'స్థితిలో ఏముందో స్పష్టం చేయండి');
+    ? uiStr('outsideHeading', 'Outside MahaDBT payment scope')
+    : uiStr('clarifyHeading', 'Clarify what the portal status mentions');
   $('result').querySelector('p').textContent = outside
-    ? t('HaqSetu only covers MahaDBT scholarship payment errors. If this is about a scholarship transfer, choose an office category below.', 'HaqSetu केवल MahaDBT छात्रवृत्ति भुगतान त्रुटियों के लिए है। यदि यह छात्रवृत्ति से जुड़ा है, तो नीचे श्रेणी चुनें।', 'HaqSetu फक्त MahaDBT शिष्यवृत्ती देयक त्रुटींसाठी आहे. शिष्यवृत्ती संदर्भात असल्यास खालील गट निवडा.', 'HaqSetu కేవలం MahaDBT స్కాలర్‌షిప్ చెల్లింపు లోపాల కోసమే. స్కాలర్‌షిప్ సమస్య అయితే కింది వర్గాన్ని ఎంచుకోండి.')
-    : t('Choose the closest topic so we can narrow down the exact MahaDBT status.', 'सटीक MahaDBT स्थिति चुनने के लिए निकटतम विषय चुनें।', 'योग्य MahaDBT स्थिती शोधण्यासाठी जवळचा विषय निवडा.', 'ఖచ్చితమైన MahaDBT స్థితిని కనుగొనడానికి దగ్గరి అంశాన్ని ఎంచుకోండి.');
+    ? uiStr('outsideDesc', 'HaqSetu only covers MahaDBT scholarship payment errors. If this is about a scholarship transfer, choose an office category below.')
+    : uiStr('clarifyDesc', 'Choose the closest topic so we can narrow down the exact MahaDBT status.');
 
   const choices = $('choices');
   if (outside) {
@@ -539,16 +553,16 @@ function uncertain(kind) {
     }));
   } else {
     const questionsList = [
-      [t('Bank status (closed, frozen, dormant, limits)', 'बैंक स्थिति (बंद, फ्रीज, निष्क्रिय, सीमा)', 'बँक स्थिती (बंद, गोठवलेले, निष्क्रिय)', 'బ్యాంకు స్థితి (మూసివేత, స్తంభన, పరిమితి)'), ['12', '1', '6', '14', '2']],
-      [t('KYC or Aadhaar / NPCI linking', 'केवाईसी या आधार / एनपीसीआई', 'केवायसी किंवा आधार / एनपीसीआय', 'కేవైసీ లేదా ఆధార్ / ఎన్‌పీసీఐ'), ['3', '4', '11', '30', '33', '59']],
-      [t('Transfer status (deemed success, limits, clearing)', 'भुगतान स्थिति (सफल, सीमा, क्लियरिंग)', 'व्यवहार स्थिती (यशस्वी, मर्यादा, क्लिअरिंग)', 'చెల్లింపు స్థితి (విజయవంతం, పరిమితి)'), ['55', '7', '8', '22']],
-      [t('College or student form / profile', 'कॉलेज या छात्र फॉर्म / प्रोफ़ाइल', 'कॉलेज किंवा अर्ज / प्रोफाइल', 'కళాశాల లేదా ఫారం / ప్రొఫైల్'), ['43', '51', '49', '19', '60', '26']]
+      [uiStr('clarifyBank', 'Bank status (closed, frozen, dormant, limits)'), ['12', '1', '6', '14', '2']],
+      [uiStr('clarifyKyc', 'KYC or Aadhaar / NPCI linking'), ['3', '4', '11', '30', '33', '59']],
+      [uiStr('clarifyTransfer', 'Transfer status (deemed success, limits, clearing)'), ['55', '7', '8', '22']],
+      [uiStr('clarifyCollege', 'College or student form / profile'), ['43', '51', '49', '19', '60', '26']]
     ];
     questionsList.forEach(([label, ids]) => btn(choices, label, () => {
-      last = { ids, label: t('Clarified category', 'स्पष्ट की गई श्रेणी', 'स्पष्ट केलेला गट', 'స్పష్టం చేసిన వర్గం') + ' · ' + label };
+      last = { ids, label: uiStr('clarifiedCategory', 'Clarified category') + ' · ' + label };
       matches();
     }));
-    btn(choices, t('Unsure · browse all 28 issues', 'अनिश्चित · सभी 28 देखें', 'खात्री नाही · सर्व २८ पहा', 'తెలియదు · అన్ని 28 చూడండి'), () => {
+    btn(choices, uiStr('unsureBrowseAll', 'Unsure · browse all 28 issues'), () => {
       filter = 0;
       groupFilter = '';
       renderGroups();
@@ -567,29 +581,27 @@ function uncertain(kind) {
 function translate() {
   lang = $('lang').selectedIndex;
   if (isNaN(lang) || lang < 0 || lang >= LANGUAGES.length) lang = 0;
-  langFallbackUsed = lang >= 4;
+  langFallbackUsed = false;
   localStorage.setItem('haqsetu_lang', lang);
   document.documentElement.dir = LANGUAGES[lang].rtl ? 'rtl' : 'ltr';
   document.documentElement.lang = LANGUAGES[lang].code;
   $('guide').lang = LANGUAGES[lang].code;
-  $('gTab').textContent = t('Student guide', 'छात्र मार्गदर्शक', 'विद्यार्थी मार्गदर्शक', 'విద్యార్థి మార్గదర్శి');
-  $('jTab').textContent = t('Judge dashboard', 'निर्णायक डैशबोर्ड', 'निर्णायक डॅशबोर्ड', 'న్యాయమూర్తి డాష్‌బోర్డ్');
-  $('oTab').textContent = t('Institution', 'संस्थान', 'संस्था', 'సంస్థ');
-  $('label').textContent = t('Maharashtra  /  MahaDBT scholarships', 'महाराष्ट्र  /  MahaDBT छात्रवृत्ति', 'महाराष्ट्र  /  MahaDBT शिष्यवृत्ती', 'మహారాష్ట్ర  /  MahaDBT స్కాలర్‌షిప్');
-  $('headline').innerHTML = t('Scholarship stuck?<br><em>Find your next step.</em>', 'छात्रवृत्ति अटक गई?<br><em>अगला कदम जानें।</em>', 'शिष्यवृत्ती अडकली?<br><em>पुढील पाऊल जाणून घ्या.</em>', 'స్కాలర్‌షిప్ ఆగిందా?<br><em>తర్వాతి దశ తెలుసుకోండి.</em>');
-  $('intro').textContent = t(
-    'Describe the payment status in your own words, or choose a symptom category. Leave with a clear plan and a bilingual Pocket Pass.',
-    'भुगतान की स्थिति अपने शब्दों में लिखें या श्रेणी चुनें। स्पष्ट योजना और द्विभाषी Pocket Pass प्राप्त करें।',
-    'देयकाची स्थिती तुमच्या शब्दांत लिहा किंवा गट निवडा. स्पष्ट कृती योजना आणि द्विभाषिक Pocket Pass मिळवा.',
-    'చెల్లింపు స్థితిని మీ మాటల్లో రాయండి లేదా వర్గాన్ని ఎంచుకోండి. స్పష్టమైన ప్రణాళిక మరియు ద్విభాషా Pocket Pass పొందండి.'
+  $('gTab').textContent = uiStr('tabGuide', 'Student guide');
+  $('jTab').textContent = uiStr('tabJudge', 'Judge dashboard');
+  $('oTab').textContent = uiStr('tabOps', 'Institution');
+  $('label').textContent = uiStr('heroEyebrow', 'Maharashtra  /  MahaDBT scholarships');
+  $('headline').innerHTML = uiStr('heroHeadline', 'Scholarship stuck?<br><em>Find your next step.</em>');
+  $('intro').textContent = uiStr(
+    'heroIntro',
+    'Describe the payment status in your own words, or choose a symptom category. Leave with a clear plan and a bilingual Pocket Pass.'
   );
-  $('q').placeholder = t('e.g. My bank account is frozen', 'जैसे मेरा खाता फ्रीज है', 'उदा. माझे खाते गोठवले आहे', 'ఉదా. నా ఖాతా స్తంభించింది');
-  $('submit').textContent = t('Find guidance', 'खोजें', 'शोधा', 'వెతకండి') + ' →';
-  $('browse').textContent = t('Browse all 28 payment issues', 'सभी 28 भुगतान समस्याएँ देखें', 'सर्व २८ देयक समस्या पहा', 'అన్ని 28 చెల్లింపు సమస్యలు చూడండి');
-  $('browseStart').textContent = t('Browse by category ↓', 'श्रेणी से देखें ↓', 'गटानुसार पहा ↓', 'వర్గం ద్వారా చూడండి ↓');
-  $('clear').textContent = t('New search', 'नई खोज', 'नवीन शोध', 'కొత్త శోధన');
+  $('q').placeholder = uiStr('searchPlaceholder', 'e.g. My bank account is frozen');
+  $('submit').textContent = uiStr('searchSubmit', 'Find guidance') + ' →';
+  $('browse').textContent = uiStr('browseHeading', 'Browse all 28 payment issues');
+  $('browseStart').textContent = uiStr('browseByCategory', 'Browse by category ↓');
+  $('clear').textContent = uiStr('newSearch', 'New search');
 
-  $('examples').textContent = t('Try an example', 'उदाहरण', 'उदाहरण', 'ఉదాహరణ');
+  $('examples').textContent = uiStr('tryExample', 'Try an example');
   for (const s of ['खाता फ्रीज है', 'बँकेचे विलीनीकरण', 'ఆధార్ లింక్ కాలేదు', 'KYC pending']) {
     btn($('examples'), s, () => {
       if ($('submit').disabled) return;
@@ -597,8 +609,8 @@ function translate() {
       $('submit').requestSubmit ? $('submit').requestSubmit() : $('ask').dispatchEvent(new Event('submit', { cancelable: true }));
     });
   }
-  const modeNote = live ? t('Live search via BharatGen Param 2', 'BharatGen Param 2 लाइव खोज', 'BharatGen Param 2 थेट शोध', 'BharatGen Param 2 లైవ్ శోధన') : t('Local keyword search (offline preview)', 'स्थानीय कीवर्ड खोज (ऑफ़लाइन पूर्वावलोकन)', 'स्थानिक कीवर्ड शोध (ऑफलाइन आवृत्ती)', 'స్థానిక కీవర్డ్ శోధన (ఆఫ్‌లైన్)');
-  $('privacy').textContent = t('Leave out names, Aadhaar and account numbers.', 'नाम, आधार या खाता संख्या न लिखें।', 'नाव, आधार किंवा खाते क्रमांक लिहू नका.', 'పేరు, ఆధార్ లేదా ఖాతా సంఖ్య రాయవద్దు.') + '  ·  ' + modeNote;
+  const modeNote = live ? uiStr('modeLive', 'Live search via BharatGen Param 2') : uiStr('modeOffline', 'Local keyword search (offline preview)');
+  $('privacy').textContent = uiStr('privacyNote', 'Leave out names, Aadhaar and account numbers.') + '  ·  ' + modeNote;
 
   updateJourney(currentStep);
   renderSavedStrip();
@@ -657,7 +669,7 @@ function offlineDecision(q, pairs) {
 
 async function search(q, plot = false, mode = 'baseline', th = null) {
   if (q.trim().length < 2 || q.length > 400 || (q.match(/\p{Nd}/gu) || []).length > 2 || /@|https?:\/\//i.test(q)) {
-    throw Error(t('Use short status wording only. Remove numbers, emails, and links.', 'केवल छोटा स्थिति पाठ लिखें। संख्या, ईमेल या लिंक हटाएँ।', 'फक्त लहान स्थिती मजकूर लिहा. क्रमांक व लिंक काढून टाका.', 'చిన్న స్థితి పదాలు మాత్రమే రాయండి. సంఖ్యలు, లింకులు తొలగించండి.'));
+    throw Error(uiStr('validationError', 'Use short status wording only. Remove numbers, emails, and links.'));
   }
   if (offline) {
     const keyword = keywords(q);
@@ -679,7 +691,7 @@ $('ask').onsubmit = async e => {
   $('clear').disabled = true;
   $('q').readOnly = true;
   $('submit').disabled = true;
-  $('message').textContent = t('Searching…', 'खोज रहे हैं…', 'शोधत आहे…', 'వెతుకుతున్నాము…');
+  $('message').textContent = uiStr('searching', 'Searching…');
   $('result').replaceChildren();
   $('pocketPassRoot').replaceChildren();
   pocketOpen = false;
@@ -708,7 +720,7 @@ $('ask').onsubmit = async e => {
     record('lang-' + lang);
     const labelStr = live
       ? ('Param 2 · ' + (d.mode === 'multivector' ? 'Multi-vector' : 'Baseline'))
-      : t('Local keyword overlap', 'स्थानीय कीवर्ड मिलान', 'स्थानिक कीवर्ड जुळणी', 'స్థానిక కీవర్డ్ సరిపోలిక');
+      : uiStr('localKeywordOverlap', 'Local keyword overlap');
     last = { kind: state === 'match' ? null : state, ids: (live ? d.param : d.keyword).map(p => p[0]), label: labelStr };
     $('message').textContent = '';
     matches();
@@ -786,7 +798,7 @@ function savedGuide(x) {
 }
 
 const dash = initJudgeAndOps({
-  $, btn, rows, cases, versions: versions || {}, analytics: analytics || {}, summaries,
+  $, btn, rows, cases, versions: versions || {}, v62: v62 || {}, analytics: analytics || {}, summaries,
   v4, latest, live, offline, thresholds: thresholds || {},
   record, search, savedGuide, row, cat, list, focusMap,
   getSession: () => session
@@ -912,12 +924,12 @@ function renderDetectedLangBanner(detectedIdx, detInfo = null, isManual = false)
   banner.replaceChildren();
   const left = document.createElement('span');
   const display = langObj.native === langObj.name ? langObj.name : (langObj.native + ' (' + langObj.name + ')');
-  let msg = 'Detected query language: ' + display;
+  let msg = uiStr('detectedLangPrefix', 'Detected query language:') + ' ' + display;
   if (isManual && detectedIdx !== lang) {
     const activeObj = LANGUAGES[lang] || LANGUAGES[0];
     msg += ' · Manual override active (' + activeObj.name + ')';
   } else if (detInfo && detInfo.confidence === 'uncertain') {
-    msg += ' · Uncertain match — please confirm if another language was intended';
+    msg += ' · ' + uiStr('uncertainMatch', 'Uncertain match — please confirm if another language was intended');
   }
   left.textContent = msg;
 
@@ -956,7 +968,7 @@ function renderDetectedLangBanner(detectedIdx, detInfo = null, isManual = false)
   const changeBtn = document.createElement('button');
   changeBtn.type = 'button';
   changeBtn.className = 'linkBtn';
-  changeBtn.textContent = isManual ? 'Resume auto-detect' : 'Change language';
+  changeBtn.textContent = isManual ? uiStr('resumeAuto', 'Resume auto-detect') : uiStr('changeLang', 'Change language');
   changeBtn.onclick = () => {
     if (isManual) {
       manualLangOverride = false;

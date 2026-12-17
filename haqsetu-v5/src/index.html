@@ -175,6 +175,8 @@
       <div class="flex">
         <button class="primary" id="inspect" type="button"></button>
         <button id="export" type="button">Download results ↓</button>
+        <button id="v62ExportJson" type="button">V6.2 JSON ↓</button>
+        <button id="v62ExportCsv" type="button">V6.2 CSV ↓</button>
       </div>
     </div>
 
@@ -194,6 +196,23 @@
         </div>
         <small>Recorded V3/V4 rankings · No live API call</small>
       </div>
+    </section>
+
+    <section class="panel" id="v62Section">
+      <div class="line">
+        <div>
+          <div class="eyebrow">V6.2 Measured Live Benchmark · BharatGen param2-embedding</div>
+          <h2>Three-method comparison &amp; 24-language live evaluation</h2>
+        </div>
+        <small id="v62Meta"></small>
+      </div>
+      <div id="v62MethodsPanel"></div>
+      <div class="pair" id="v62DeepPair">
+        <div class="subPanel" id="v62ConfusionPanel"></div>
+        <div class="subPanel" id="v62FailurePanel"></div>
+      </div>
+      <div id="v62CrossLangPanel"></div>
+      <div id="v62HeatmapPanel"></div>
     </section>
 
     <div id="version" class="clarify"></div>

@@ -1,0 +1,371 @@
+{
+  "idx": 0,
+  "code": "en",
+  "name": "English",
+  "native": "English",
+  "rtl": false,
+  "reviewStatus": "verified",
+  "ui": {
+    "tabGuide": "Student guide",
+    "tabJudge": "Judge dashboard",
+    "tabOps": "Institution",
+    "btnSimpleMode": "Simple mode",
+    "btnStandardView": "Standard view",
+    "btnHighContrast": "High contrast",
+    "btnNormalContrast": "Normal contrast",
+    "btnGlossary": "Glossary",
+    "btnVerifySource": "Verify source",
+    "btnJuryDemo": "Jury demo",
+    "btnInstall": "Install app",
+    "heroEyebrow": "Maharashtra  /  MahaDBT scholarships",
+    "heroHeadline": "Scholarship stuck?<br><em>Find your next step.</em>",
+    "heroIntro": "Describe the payment status in your own words, or choose a symptom category. Leave with a clear plan and a bilingual Pocket Pass.",
+    "searchPlaceholder": "e.g. My bank account is frozen",
+    "searchSubmit": "Find guidance",
+    "tryExample": "Try an example",
+    "privacyNote": "Leave out names, Aadhaar and account numbers.",
+    "modeLive": "Live search via BharatGen Param 2",
+    "modeOffline": "Local keyword search (offline preview)",
+    "browseByCategory": "Browse by category ↓",
+    "newSearch": "New search",
+    "searching": "Searching…",
+    "validationError": "Use short status wording only. Remove numbers, emails, and links.",
+    "step1": "Describe problem",
+    "step2": "Retrieve matches",
+    "step3": "Clarify ambiguity",
+    "step4": "Confirm status",
+    "step5": "Resolution plan",
+    "step6": "Pocket Pass",
+    "step7": "Save & track",
+    "catEyebrow": "Cannot describe the portal wording?",
+    "catHeading": "Browse by symptom category",
+    "catSub": "Select a topic to filter the 28 MahaDBT payment issues below.",
+    "browseHeading": "Browse all 28 payment issues",
+    "destAll": "All",
+    "destBank": "Bank",
+    "destCollege": "College",
+    "destProfile": "Profile",
+    "filterSaved": "Saved",
+    "noMatchingIssues": "No matching issues in this filter.",
+    "completedTag": "Completed",
+    "savedTag": "Saved",
+    "savedTitle": "Your locally saved issues",
+    "savedDesc": "Stored on this device by issue ID only (no search text saved).",
+    "clearSaved": "Clear saved",
+    "doneLabel": "Done",
+    "back": "Back",
+    "actionPlan": "Numbered action plan",
+    "recommendedContact": "Recommended contact",
+    "prepChecklist": "Preparation checklist",
+    "checklistNote": "Checklist progress is saved on this device by issue ID only.",
+    "checkPrivately": "Check privately",
+    "askBank": "Questions to ask your bank",
+    "askCollege": "Questions to ask your college",
+    "preparePocketPass": "Prepare HaqSetu Pocket Pass",
+    "draftGrievance": "Draft grievance letter",
+    "saveIssue": "Save issue locally",
+    "markResolved": "Mark resolved",
+    "markedResolved": "Marked resolved ✓",
+    "printPdf": "Print / Save PDF",
+    "disclaimer": "Independent civic guide. No fabricated timelines or policies. Always confirm your status on the official MahaDBT portal.",
+    "relatedHeading": "Not quite this? Check related statuses:",
+    "copyGuidance": "Copy guidance",
+    "copied": "Copied ✓",
+    "helpful": "Helpful",
+    "notHelpful": "Not helpful",
+    "feedbackRecorded": "Feedback recorded",
+    "whichMatches": "Which message matches your portal?",
+    "confirmWording": "Confirm only if the portal wording matches.",
+    "prompt34": "Did the bank ask for documents because you turned 18? If so, choose Turning 18. Otherwise, check for a pending KYC notice.",
+    "prompt112": "Is the account permanently closed, or has the bank temporarily restricted transactions? Confirm the wording with your bank if unsure.",
+    "promptType14": "Does the portal reject the type of account (such as FD, loan, PPF, or NRI)?",
+    "noneMatchBrowse": "None match · browse categories",
+    "outsideHeading": "Outside MahaDBT payment scope",
+    "outsideDesc": "HaqSetu only covers MahaDBT scholarship payment errors. If this is about a scholarship transfer, choose an office category below.",
+    "clarifyHeading": "Clarify what the portal status mentions",
+    "clarifyDesc": "Choose the closest topic so we can narrow down the exact MahaDBT status.",
+    "clarifyBank": "Bank status (closed, frozen, dormant, limits)",
+    "clarifyKyc": "KYC or Aadhaar / NPCI linking",
+    "clarifyTransfer": "Transfer status (deemed success, limits, clearing)",
+    "clarifyCollege": "College or student form / profile",
+    "clarifiedCategory": "Clarified category",
+    "unsureBrowseAll": "Unsure · browse all 28 issues",
+    "localKeywordOverlap": "Local keyword overlap",
+    "detectedLangPrefix": "Detected query language:",
+    "uncertainMatch": "Uncertain match — please confirm if another language was intended",
+    "changeLang": "Change language",
+    "resumeAuto": "Resume auto-detect",
+    "reviewDraftBanner": ""
+  },
+  "pocket": {
+    "title": "Bilingual assistance card",
+    "hideCard": "Hide card",
+    "yourLanguage": "Your language",
+    "officerLanguage": "Bank / college officer language",
+    "forYou": "For you",
+    "showToOfficer": "Show to officer",
+    "greetOfficer": "Hello, my MahaDBT scholarship payment showed this status. Could you please help check this?",
+    "destBank": "Bank branch",
+    "destCollege": "College scholarship desk",
+    "destProfile": "MahaDBT portal profile",
+    "privacyReminder": "Privacy reminder: Do not write Aadhaar, bank account numbers, passwords, or OTPs on this card.",
+    "copyPass": "Copy Pocket Pass",
+    "copied": "Copied ✓",
+    "printPdf": "Print / Save PDF",
+    "share": "Share",
+    "copiedToShare": "Copied to share ✓",
+    "savedLocally": "Saved locally ✓",
+    "saveProgress": "Save progress locally"
+  },
+  "grievance": {
+    "title": "Grievance Representation Letter",
+    "subtitle": "Prewritten formal letter using your portal status. Personal fields stay strictly inside this browser tab.",
+    "langLabel": "Letter language:",
+    "nameLabel": "Student Full Name:",
+    "appLabel": "MahaDBT Application ID (optional / client-only):",
+    "issueLabel": "Reported Issue Status:",
+    "copyBtn": "Copy letter",
+    "printBtn": "Print / Save PDF",
+    "closeBtn": "Close",
+    "copiedStatus": "Grievance letter copied to clipboard.",
+    "copyFallbackStatus": "Clipboard access unavailable. Select and copy the letter text above.",
+    "template": "To,\nThe Branch Manager / Institute Nodal Officer ({dest}),\n\nSubject: Request for verification and resolution of MahaDBT scholarship payment ({ref})\n\nRespected Sir/Madam,\n\nI am a MahaDBT scholarship applicant. My name is {name} and my application reference is {appId}.\n\nMy portal status currently shows: \"{issue}\" ({ref}). Kindly assist in verifying my Aadhaar NPCI mapping, KYC, or institute bank record so the scholarship disbursement can proceed smoothly.\n\nThanking you,\n{name}"
+  },
+  "glossary": {
+    "title": "Banking & scholarship glossary",
+    "subtitle": "Plain-language meanings of portal terms you encounter in MahaDBT statuses.",
+    "closeBtn": "Close",
+    "terms": [
+      [
+        "NPCI Mapping",
+        "National Payments Corporation of India mapper that routes Direct Benefit Transfer (DBT) scholarship funds to your active Aadhaar-seeded bank account."
+      ],
+      [
+        "Full KYC / Re-KYC",
+        "Know Your Customer identity and address verification completed at your bank branch to remove minor or basic transaction limits."
+      ],
+      [
+        "DEAF / Dormant Account",
+        "Accounts with no customer activity for 2 years turn dormant; accounts unclaimed for 10 years move to RBI DEAF and need branch reactivation."
+      ],
+      [
+        "PFMS Transfer",
+        "Public Financial Management System used by MahaDBT and government treasuries to validate bank accounts and disburse scholarship funds electronically."
+      ],
+      [
+        "Deemed Success (UID-0)",
+        "Treasury or PFMS marks funds as released to the destination bank, but credit confirmation to your local account is still pending reconciliation."
+      ]
+    ]
+  },
+  "verify": {
+    "title": "Official source verification centre",
+    "subtitle": "All 28 issue guides trace directly to published MahaDBT FAQ rows with no fabricated policies or timelines.",
+    "closeBtn": "Close"
+  },
+  "v5": {
+    "groups": {
+      "aadhaar": {
+        "label": "Aadhaar & NPCI linking",
+        "desc": "Mapping missing, removed, inactive, or invalid Aadhaar entry"
+      },
+      "account": {
+        "label": "Bank account status & limits",
+        "desc": "Closed, frozen, dormant, pending KYC, turning 18, merger, or account limits"
+      },
+      "college": {
+        "label": "College & institute profile",
+        "desc": "Institute registration, rejected form, IFSC, branch, or bank name errors"
+      },
+      "profile": {
+        "label": "Student profile & form details",
+        "desc": "Name mismatch, gender option, invalid date, or scheme/beneficiary mismatch"
+      }
+    },
+    "contacts": {
+      "Bank": "Bank branch help desk / Aadhaar seeding counter",
+      "College": "College scholarship / MahaDBT nodal office",
+      "Profile": "Your official MahaDBT portal profile (contact college desk only if locked)"
+    },
+    "stepsGlobal": {
+      "step0": "Confirm the exact MahaDBT portal message and reference number shown on your screen.",
+      "step2": "Ask the question below at the right desk, then re-check your status on the official MahaDBT portal. Never share OTPs or PINs."
+    },
+    "checklists": {
+      "Bank": [
+        "Read the exact status message shown on the MahaDBT portal",
+        "Carry a printout or screenshot of the status wording (or your Pocket Pass)",
+        "Confirm with your bank which savings account is active and Aadhaar-linked"
+      ],
+      "College": [
+        "Read the exact status message shown on the MahaDBT portal",
+        "Note the bank/branch or application field mentioned in the error (use Pocket Pass)",
+        "Ask the college scholarship desk to check the institute profile on MahaDBT"
+      ],
+      "Profile": [
+        "Sign in privately to the official MahaDBT portal — never share passwords or OTPs",
+        "Compare the flagged field carefully against your own official records",
+        "Update the entry on the portal if editable, or ask your college desk only if locked"
+      ]
+    },
+    "questions": {
+      "Q0": "How can I use another Aadhaar-linked savings account for my scholarship?",
+      "Q1": "Which KYC documents are still pending for my account?",
+      "Q2": "I turned 18. How do I update the account opened when I was a minor?",
+      "Q3": "What do I need to do to reactivate my dormant account?",
+      "Q4": "Can you check whether my account is mapped for Aadhaar payments in the NPCI mapper?",
+      "Q5": "Is my account blocked from receiving credits? What do I need to do to lift the restriction?",
+      "Q6": "Is our college registered on MahaDBT, or is a registration step still pending?",
+      "Q7": "Which information was missing, and where can I correct it?",
+      "Q8": "After the merger, do I need to update my Aadhaar link with the new bank?",
+      "Q9": "The portal shows deemed success. Can you trace whether the payment reached my account?",
+      "Q10": "Does the Aadhaar entry in my official profile match my own records?",
+      "Q11": "Is the correct gender option selected in my official profile?",
+      "Q12": "What needs to be checked or updated on my bank account for this status?",
+      "Q13": "Does this entry in my official MahaDBT profile match my own records?",
+      "Q14": "Which detail in the institute profile needs verification for this status?"
+    },
+    "issues": {
+      "1": {
+        "title": "Account closed",
+        "explanation": "Your savings account has been closed permanently. Ask the bank about another Aadhaar-linked savings account for benefits.",
+        "action": "Ask the bank about another Aadhaar-linked savings account for benefits."
+      },
+      "3": {
+        "title": "Pending KYC",
+        "explanation": "The bank needs identity verification documents. Ask a branch to complete your pending KYC.",
+        "action": "Ask a branch to complete your pending KYC."
+      },
+      "4": {
+        "title": "Turning 18",
+        "explanation": "An account opened for a minor may need full KYC after reaching adulthood. Ask the bank about updating the account.",
+        "action": "Ask the bank about updating the account."
+      },
+      "6": {
+        "title": "Dormant account",
+        "explanation": "The account has been inactive for a long time. Ask the bank about reactivation.",
+        "action": "Ask the bank about reactivation."
+      },
+      "11": {
+        "title": "Aadhaar mapping missing",
+        "explanation": "Aadhaar is not mapped for transfers. Ask the bank to check seeding or reseeding in the NPCI mapper.",
+        "action": "Ask the bank to check seeding or reseeding in the NPCI mapper."
+      },
+      "12": {
+        "title": "Frozen account",
+        "explanation": "Incoming credits may be blocked. Ask the bank why the freeze applies and how to resolve it.",
+        "action": "Ask the bank why the freeze applies and how to resolve it."
+      },
+      "43": {
+        "title": "Institute registration pending",
+        "explanation": "The institution still needs to register on MahaDBT. Contact your college scholarship office about registration.",
+        "action": "Contact your college scholarship office about registration."
+      },
+      "51": {
+        "title": "Incomplete application rejected",
+        "explanation": "Missing information led to rejection. Ask your institute or department which application details need correction.",
+        "action": "Ask your institute or department which application details need correction."
+      },
+      "54": {
+        "title": "Bank merger",
+        "explanation": "The old bank is inactive after a merger. Ask the successor bank about linking the new bank to Aadhaar.",
+        "action": "Ask the successor bank about linking the new bank to Aadhaar."
+      },
+      "55": {
+        "title": "Deemed success",
+        "explanation": "The transfer reached the bank but was not credited to the account. Ask the bank to trace the payment.",
+        "action": "Ask the bank to trace the payment."
+      },
+      "59": {
+        "title": "Invalid Aadhaar entry",
+        "explanation": "The entered Aadhaar was rejected as invalid. Review your entry privately in the official portal profile.",
+        "action": "Review your entry privately in the official portal profile."
+      },
+      "60": {
+        "title": "Gender field error",
+        "explanation": "The gender value is invalid. Check the available options in your official profile and correct the field there.",
+        "action": "Check the available options in your official profile and correct the field there."
+      },
+      "2": {
+        "title": "Unclaimed savings account",
+        "explanation": "The account is listed as unclaimed or DEAF. Ask your bank about using a different Aadhaar-linked savings account.",
+        "action": "Ask your bank about using a different Aadhaar-linked savings account."
+      },
+      "7": {
+        "title": "Single transfer too large",
+        "explanation": "One incoming payment exceeds your transaction cap. Ask the bank about full KYC and converting a basic account to regular savings.",
+        "action": "Ask the bank about full KYC and converting a basic account to regular savings."
+      },
+      "8": {
+        "title": "Overall account limit reached",
+        "explanation": "The account has reached its total credit or debit ceiling. Ask the bank about full KYC for a regular savings account.",
+        "action": "Ask the bank about full KYC for a regular savings account."
+      },
+      "14": {
+        "title": "Unsupported account type",
+        "explanation": "A loan, fixed deposit, PPF or NRI account may not accept this benefit. Ask the bank about a suitable savings account.",
+        "action": "Ask the bank about a suitable savings account."
+      },
+      "15": {
+        "title": "Bank cannot find account",
+        "explanation": "The account could not be located. Verify the correct details with the bank before requesting validation.",
+        "action": "Verify the correct details with the bank before requesting validation."
+      },
+      "19": {
+        "title": "Beneficiary name mismatch",
+        "explanation": "The recipient name differs from bank records. Check the linked bank details in your profile.",
+        "action": "Check the linked bank details in your profile."
+      },
+      "22": {
+        "title": "Bank clearing suspended",
+        "explanation": "The receiving bank is barred from clearing transfers. Ask the branch why its clearing service was suspended.",
+        "action": "Ask the branch why its clearing service was suspended."
+      },
+      "26": {
+        "title": "Invalid date",
+        "explanation": "A date failed validation. Check the date and the format requested on the official form.",
+        "action": "Check the date and the format requested on the official form."
+      },
+      "30": {
+        "title": "Aadhaar link removed",
+        "explanation": "The bank removed a previous NPCI mapping. Ask the bank to restore Aadhaar seeding in the mapper.",
+        "action": "Ask the bank to restore Aadhaar seeding in the mapper."
+      },
+      "33": {
+        "title": "Inactive Aadhaar status",
+        "explanation": "The portal reports an inactive Aadhaar status. Ask the bank to check reseeding for NPCI transfers.",
+        "action": "Ask the bank to check reseeding for NPCI transfers."
+      },
+      "42": {
+        "title": "Wrong bank or post office name",
+        "explanation": "Check the institution name with the bank or post office. Ask your college to verify the institute profile against the PFMS bank list.",
+        "action": "Ask your college to verify the institute profile against the PFMS bank list."
+      },
+      "44": {
+        "title": "Account number rejected",
+        "explanation": "PFMS or the bank flagged an invalid account number. Verify it with the bank and check whether a different account is needed.",
+        "action": "Verify it with the bank and check whether a different account is needed."
+      },
+      "45": {
+        "title": "IFSC missing or inactive",
+        "explanation": "Confirm the active IFSC with the bank. Ask your institute to check the branch code on its profile.",
+        "action": "Ask your institute to check the branch code on its profile."
+      },
+      "46": {
+        "title": "Incorrect branch",
+        "explanation": "Check the bank or post office branch, then ask your college to verify the branch in its institute profile.",
+        "action": "Check the bank or post office branch, then ask your college to verify the branch in its institute profile."
+      },
+      "49": {
+        "title": "Scheme and beneficiary mismatch",
+        "explanation": "The beneficiary category does not match the scheme. Review the institution, scheme and linked account details on the portal.",
+        "action": "Review the institution, scheme and linked account details on the portal."
+      },
+      "57": {
+        "title": "IFSC belongs to another bank",
+        "explanation": "The bank name and IFSC do not correspond. Ask your college to check both entries together in the institute profile.",
+        "action": "Ask your college to check both entries together in the institute profile."
+      }
+    }
+  }
+}

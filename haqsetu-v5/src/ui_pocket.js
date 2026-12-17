@@ -1,4 +1,4 @@
-/* HaqSetu V6.1 · Pocket Pass & Local Progress Tracker (24-language safe registry; stores issue IDs & completion states only) */
+/* HaqSetu V6.2 · Pocket Pass & Local Progress Tracker (24-language compiled registry; stores issue IDs & completion states only) */
 const PROGRESS_KEY = 'haqsetu_v5_progress';
 
 function _i18n() {
@@ -139,6 +139,32 @@ function renderPocketPass(ctx) {
     return pickArr(v5Issue[field], idx);
   }
 
+  function pocketPack(idx) {
+    if (reg && reg.sectionPack) {
+      return reg.sectionPack('pocket', idx);
+    }
+    return {
+      fallback: idx > 3,
+      data: {
+        title: t('Bilingual assistance card', 'द्विभाषी सहायता कार्ड', 'द्विभाषिक मदत कार्ड', 'ద్విభాషా సహాయ కార్డు'),
+        hideCard: t('Hide card', 'कार्ड छिपाएँ', 'कार्ड लपवा', 'కార్డు దాచు'),
+        yourLanguage: t('Your language', 'आपकी भाषा', 'तुमची भाषा', 'మీ భాష'),
+        officerLanguage: t('Bank / college officer language', 'बैंक / कॉलेज अधिकारी की भाषा', 'बँक / कॉलेज अधिकाऱ्याची भाषा', 'బ్యాంకు / కళాశాల అధికారి భాష'),
+        forYou: t('For you', 'आपके लिए', 'तुमच्यासाठी', 'మీ కోసం'),
+        showToOfficer: 'Show to officer',
+        greetOfficer: 'Hello, my MahaDBT scholarship payment showed this status. Could you please help check this?',
+        privacyReminder: 'Privacy reminder: Do not write Aadhaar, bank account numbers, passwords, or OTPs on this card.',
+        copyPass: t('Copy Pocket Pass', 'Pocket Pass कॉपी करें', 'Pocket Pass कॉपी करा', 'Pocket Pass కాపీ'),
+        copied: t('Copied ✓', 'कॉपी हुआ ✓', 'कॉपी झाले ✓', 'కాపీ అయింది ✓'),
+        printPdf: t('Print / Save PDF', 'प्रिंट / PDF सहेजें', 'प्रिंट / PDF जतन करा', 'ప్రింట్ / PDF సేవ్'),
+        share: t('Share', 'शेयर करें', 'शेअर करा', 'షేర్ చేయండి'),
+        copiedToShare: t('Copied to share ✓', 'कॉपी हुआ ✓', 'शेअरसाठी कॉपी ✓', 'షేర్‌కు కాపీ ✓'),
+        savedLocally: t('Saved locally ✓', 'स्थानीय रूप से सहेजा गया ✓', 'स्थानिक पातळीवर जतन ✓', 'స్థానికంగా సేవ్ అయింది ✓'),
+        saveProgress: t('Save progress locally', 'प्रगति सहेजें', 'प्रगती जतन करा', 'పురోగతి సేవ్ చేయండి')
+      }
+    };
+  }
+
   function getDest(idx) {
     if (reg) return reg.destLabel(v5Issue.dest, idx);
     return { text: v5Issue.dest || 'Office', fallback: false };
@@ -171,12 +197,12 @@ function renderPocketPass(ctx) {
       '[' + _langDisplayName(sLang) + ']',
       sTitle,
       sExp,
-      'Question: ' + sQ,
+      sQ,
       '',
       '[' + _langDisplayName(oLang) + ']',
       getGreet(oLang).text,
       oTitle + ': ' + oAct,
-      'Question: ' + oQ,
+      oQ,
       '',
       'Official source: ' + sourceUrl
     ].join('\n');
@@ -186,6 +212,10 @@ function renderPocketPass(ctx) {
     pass.replaceChildren();
     const sMeta = reg ? reg.langMeta(sLang) : { code: 'en', rtl: false };
     const oMeta = reg ? reg.langMeta(oLang) : { code: 'mr', rtl: false };
+
+    const sPack = pocketPack(sLang);
+    const sLabels = sPack.data;
+    const oPack = pocketPack(oLang);
 
     const sTitle = resolveField('titles', sLang);
     const sExp = resolveField('explanations', sLang);
@@ -198,19 +228,21 @@ function renderPocketPass(ctx) {
     const oAct = resolveField('actions', oLang);
     const oQ = resolveField('questions', oLang);
 
-    const sHasFallback = sTitle.fallback || sExp.fallback || sQ.fallback || sDest.fallback;
-    const oHasFallback = oGreet.fallback || oHead.fallback || oTitle.fallback || oAct.fallback || oQ.fallback;
+    const sHasFallback = sPack.fallback || sTitle.fallback || sExp.fallback || sQ.fallback || sDest.fallback;
+    const oHasFallback = oPack.fallback || oGreet.fallback || oHead.fallback || oTitle.fallback || oAct.fallback || oQ.fallback;
+    const sIsDraft = reg && reg.reviewStatus(sLang) === 'draft_human_review';
+    const oIsDraft = reg && reg.reviewStatus(oLang) === 'draft_human_review';
 
     const header = document.createElement('div');
     header.className = 'line pocketHeader';
     const titleBox = document.createElement('div');
     titleBox.innerHTML =
       '<div class="eyebrow">HaqSetu Pocket Pass · ' + _escPocket(sDest.text) + ' · MahaDBT #' + _escPocket(refsList.join(', #')) + '</div>' +
-      '<h3>' + _escPocket(t('Bilingual assistance card', 'द्विभाषी सहायता कार्ड', 'द्विभाषिक मदत कार्ड', 'ద్విభాషా సహాయ కార్డు')) + '</h3>';
+      '<h3>' + _escPocket(sLabels.title) + '</h3>';
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'noprint';
-    closeBtn.textContent = t('Hide card', 'कार्ड छिपाएँ', 'कार्ड लपवा', 'కార్డు దాచు');
+    closeBtn.textContent = sLabels.hideCard;
     closeBtn.onclick = () => {
       root.replaceChildren();
       if (onClose) onClose();
@@ -234,8 +266,8 @@ function renderPocketPass(ctx) {
     }
 
     langRow.append(
-      makeLangPicker(t('Your language', 'आपकी भाषा', 'तुमची भाषा', 'మీ భాష'), sLang, v => { sLang = v; draw(); }),
-      makeLangPicker(t('Bank / college officer language', 'बैंक / कॉलेज अधिकारी की भाषा', 'बँक / कॉलेज अधिकाऱ्याची भाषा', 'బ్యాంకు / కళాశాల అధికారి భాష'), oLang, v => { oLang = v; setStaffLangPref(v); draw(); })
+      makeLangPicker(sLabels.yourLanguage, sLang, v => { sLang = v; draw(); }),
+      makeLangPicker(sLabels.officerLanguage, oLang, v => { oLang = v; setStaffLangPref(v); draw(); })
     );
     pass.append(langRow);
 
@@ -246,8 +278,14 @@ function renderPocketPass(ctx) {
       const parts = [];
       if (sHasFallback) parts.push(_langDisplayName(sLang));
       if (oHasFallback && oLang !== sLang) parts.push(_langDisplayName(oLang));
-      fb.textContent = 'English fallback active on card fields where translations are not yet complete (' + parts.join(' & ') + ').';
+      fb.textContent = 'English fallback active on card fields where translations are unavailable (' + parts.join(' & ') + ').';
       pass.append(fb);
+    } else if (sIsDraft || oIsDraft) {
+      const dr = document.createElement('div');
+      dr.className = 'draftNoticeBanner pocketFallbackBanner';
+      dr.setAttribute('role', 'status');
+      dr.textContent = reg.draftNotice(sIsDraft ? sLang : oLang);
+      pass.append(dr);
     }
 
     const cols = document.createElement('div');
@@ -258,7 +296,7 @@ function renderPocketPass(ctx) {
     left.lang = sMeta.code;
     left.dir = sMeta.rtl ? 'rtl' : 'ltr';
     left.innerHTML =
-      '<div class="eyebrow">' + _escPocket(t('For you', 'आपके लिए', 'तुमच्यासाठी', 'మీ కోసం')) + ' · ' + _escPocket(_langDisplayName(sLang)) + (sHasFallback ? ' · English fallback' : '') + '</div>' +
+      '<div class="eyebrow">' + _escPocket(sLabels.forYou) + ' · ' + _escPocket(_langDisplayName(sLang)) + (sHasFallback ? ' · English fallback' : '') + '</div>' +
       '<h4>' + _escPocket(sTitle.text) + '</h4>' +
       '<p>' + _escPocket(sExp.text) + '</p>' +
       '<p class="pocketQuestion">' + _escPocket(sQ.text) + '</p>';
@@ -280,39 +318,34 @@ function renderPocketPass(ctx) {
     const foot = document.createElement('div');
     foot.className = 'pocketFoot line';
     const note = document.createElement('span');
-    note.textContent = t(
-      'Privacy reminder: Do not write Aadhaar, bank account numbers, passwords, or OTPs on this card. Source: MahaDBT FAQ #' + refsList.join(', #'),
-      'गोपनीयता: इस कार्ड पर आधार, खाता संख्या, पासवर्ड या OTP न लिखें। स्रोत: MahaDBT FAQ #' + refsList.join(', #'),
-      'गोपनीयता: या कार्डवर आधार, खाते क्रमांक, पासवर्ड किंवा OTP लिहू नका. स्रोत: MahaDBT FAQ #' + refsList.join(', #'),
-      'గోప్యత: ఈ కార్డుపై ఆధార్, ఖాతా సంఖ్య, పాస్‌వర్డ్ లేదా OTP రాయవద్దు. మూలం: MahaDBT FAQ #' + refsList.join(', #')
-    );
+    note.textContent = sLabels.privacyReminder + ' MahaDBT FAQ #' + refsList.join(', #');
 
     const actionsRow = document.createElement('div');
     actionsRow.className = 'flex noprint';
 
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
-    copyBtn.textContent = t('Copy Pocket Pass', 'Pocket Pass कॉपी करें', 'Pocket Pass कॉपी करा', 'Pocket Pass కాపీ');
+    copyBtn.textContent = sLabels.copyPass;
     copyBtn.onclick = async () => {
       const txt = buildPlainText();
       try {
         await navigator.clipboard.writeText(txt);
-        copyBtn.textContent = t('Copied ✓', 'कॉपी हुआ ✓', 'कॉपी झाले ✓', 'కాపీ అయింది ✓');
-        setTimeout(() => { copyBtn.textContent = t('Copy Pocket Pass', 'Pocket Pass कॉपी करें', 'Pocket Pass कॉपी करा', 'Pocket Pass కాపీ'); }, 2200);
+        copyBtn.textContent = sLabels.copied;
+        setTimeout(() => { copyBtn.textContent = sLabels.copyPass; }, 2200);
       } catch {
-        window.prompt('Copy Pocket Pass', txt);
+        window.prompt(sLabels.copyPass, txt);
       }
     };
 
     const printBtn = document.createElement('button');
     printBtn.type = 'button';
     printBtn.className = 'primary';
-    printBtn.textContent = t('Print / Save PDF', 'प्रिंट / PDF सहेजें', 'प्रिंट / PDF जतन करा', 'ప్రింట్ / PDF సేవ్');
+    printBtn.textContent = sLabels.printPdf;
     printBtn.onclick = () => window.print();
 
     const shareBtn = document.createElement('button');
     shareBtn.type = 'button';
-    shareBtn.textContent = t('Share', 'शेयर करें', 'शेअर करा', 'షేర్ చేయండి');
+    shareBtn.textContent = sLabels.share;
     shareBtn.onclick = async () => {
       const txt = buildPlainText();
       if (navigator.share) {
@@ -325,10 +358,10 @@ function renderPocketPass(ctx) {
       }
       try {
         await navigator.clipboard.writeText(txt);
-        shareBtn.textContent = t('Copied to share ✓', 'कॉपी हुआ ✓', 'शेअरसाठी कॉपी ✓', 'షేర్‌కు కాపీ ✓');
-        setTimeout(() => { shareBtn.textContent = t('Share', 'शेयर करें', 'शेअर करा', 'షేర్ చేయండి'); }, 2200);
+        shareBtn.textContent = sLabels.copiedToShare;
+        setTimeout(() => { shareBtn.textContent = sLabels.share; }, 2200);
       } catch {
-        window.prompt('Share text', txt);
+        window.prompt(sLabels.share, txt);
       }
     };
 
@@ -336,9 +369,7 @@ function renderPocketPass(ctx) {
     const saveBtn = document.createElement('button');
     saveBtn.type = 'button';
     const isSaved = Boolean(st.saved[rowObj[0]]);
-    saveBtn.textContent = isSaved
-      ? t('Saved locally ✓', 'स्थानीय रूप से सहेजा गया ✓', 'स्थानिक पातळीवर जतन ✓', 'స్థానికంగా సేవ్ అయింది ✓')
-      : t('Save progress locally', 'प्रगति सहेजें', 'प्रगती जतन करा', 'పురోగతి సేవ్ చేయండి');
+    saveBtn.textContent = isSaved ? sLabels.savedLocally : sLabels.saveProgress;
     saveBtn.onclick = () => {
       toggleIssueSaved(rowObj[0], true);
       if (onProgressChange) onProgressChange();
