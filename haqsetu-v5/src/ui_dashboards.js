@@ -326,12 +326,12 @@ function initJudgeAndOps(ctx) {
         : '<p>Zero misses recorded.</p>') +
       '</div>';
 
-    // 24-Language Cross-Language Leaderboard (672 unseen queries)
+    // 24-Language Cross-Language Leaderboard (672 synthetic queries)
     if (cl && Array.isArray(cl.perLanguage)) {
       const regLang = (typeof HAQSETU_I18N !== 'undefined' && HAQSETU_I18N.langMeta) ? HAQSETU_I18N : null;
       const clMisses = Array.isArray(cl.misses) ? cl.misses : [];
       $('v62CrossLangPanel').innerHTML =
-        `<h3 style="margin-top:16px">24-Language unseen benchmark (672 queries = 28 issues × 24 languages)</h3>` +
+        `<h3 style="margin-top:16px">24-Language synthetic benchmark (672 queries = 28 issues × 24 languages)</h3><p>560 of 672 prompts match localized guide explanations verbatim. This checks cross-language retrieval on synthetic text. Independent student testing is pending.</p>` +
         `<p>Every query was written separately from indexed guide rows and <code>queries.txt</code>. Overall: <b>${cl.hits.top1}/672 (${cl.hits.top1Pct}%) Top-1</b>, <b>${cl.hits.top3}/672 (${cl.hits.top3Pct}%) Top-3</b>, <b>MRR ${cl.hits.mrr.toFixed(4)}</b>, <b>Destination ${cl.hits.destination}/672 (${cl.hits.destinationPct}%)</b>, <b>Script/Vocab detection ${cl.hits.detectCorrect}/672 (${cl.hits.detectPct}%)</b>, median <b>${cl.hits.medianMs} ms</b> (P95 <b>${cl.hits.p95Ms} ms</b>).</p>` +
         '<div class="tableScroll"><table class="dataTable"><thead><tr><th>Language</th><th>Top-1</th><th>Top-3</th><th>Dest</th><th>MRR @ 3</th><th>Detected</th><th>Median ms</th></tr></thead><tbody>' +
         cl.perLanguage.map(p => {

@@ -602,7 +602,11 @@ function translate() {
   $('clear').textContent = uiStr('newSearch', 'New search');
 
   $('examples').textContent = uiStr('tryExample', 'Try an example');
-  for (const s of ['खाता फ्रीज है', 'बँकेचे विलीनीकरण', 'ఆధార్ లింక్ కాలేదు', 'KYC pending']) {
+  $('pwaInstallBtn').textContent = uiStr('btnInstall', 'Install app');
+  $('toDemo').textContent = uiStr('btnJuryDemo', 'Jury demo') + ' ↗';
+  $('returnDemo').textContent = '← ' + uiStr('btnJuryDemo', 'Jury demo');
+  for (const id of ['12','54','11','3']) {
+    const s = name(row(id));
     btn($('examples'), s, () => {
       if ($('submit').disabled) return;
       $('q').value = s;
@@ -672,8 +676,14 @@ async function search(q, plot = false, mode = 'baseline', th = null) {
     throw Error(uiStr('validationError', 'Use short status wording only. Remove numbers, emails, and links.'));
   }
   if (offline) {
-    const keyword = keywords(q);
-    return { keyword, param: [], decision: offlineDecision(q, keyword), mode: 'keyword', ms: 1 };
+    const normalized = q.normalize('NFC').toLowerCase().trim();
+    const exact = rows.filter(r => name(r).normalize('NFC').toLowerCase().trim() === normalized);
+    const keyword = exact.length ? exact.map(r => [r[0],1]) : keywords(q);
+    const parts = normalized.replace(/[^a-z]+/g,' ').trim();
+    const inferred = /[ಀ-೿]/.test(q) ? 7 :
+      /[ঀ-৿]/.test(q) && /আমার|ব্যাংক|অ্যাকাউন্ট/.test(q) && !/[ৰৱ]/.test(q) ? 4 :
+      /\b(band|freeze|frozen|block|blocked|pending|stuck|galat|baki|baaki|nahi|nhi|atka|hua|hui|gaya|gayi|raha|rahi) (hai|hain|tha|thi)\b|\b(nahi|nhi) (aaya|aayi|mila|mili|hua|hui|ho)\b|\bho (gaya|gayi)\b/.test(parts) ? 23 : undefined;
+    return { detectedLang: inferred, keyword, param: [], decision: offlineDecision(q, keyword), mode: 'keyword', ms: 1 };
   }
   const res = await fetch('/search', {
     method: 'POST',
@@ -907,6 +917,7 @@ $('pwaInstallBtn').onclick = async () => {
 $('iosClose').onclick = () => { $('iosModal').hidden = true; };
 
 window.onhashchange = route;
+$('lang').selectedIndex = lang;
 v6 = initV6Features({ $, btn, rows, row, t, lang: () => lang, v5IssueOf, refs });
 translate();
 route();

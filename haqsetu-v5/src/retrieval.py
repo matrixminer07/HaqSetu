@@ -520,6 +520,10 @@ def detect_language_info(q: str) -> dict:
         'please', 'help', 'verify', 'verification', 'identity', 'documents', 'transfer',
         'receiving', 'scholarship', 'stuck', 'unable', 'check', 'planets', 'orbit', 'guitar', 'recipe'
     }
+    # Sentence-level evidence survives additional English banking vocabulary.
+    phrase = ' '.join(words)
+    if re.search(r'\b(?:band|freeze|frozen|block|blocked|pending|stuck|galat|baki|baaki|nahi|nhi|atka|hua|hui|gaya|gayi|raha|rahi) (?:hai|hain|tha|thi)\b|\b(?:nahi|nhi) (?:aaya|aayi|mila|mili|hua|hui|ho)\b|\bho (?:gaya|gayi)\b', phrase):
+        return {'lang': 23, 'confidence': 'high', 'candidates': [23, 0], 'script': 'latin', 'reason': 'hinglish_phrase'}
     hi_score = len(word_set & hinglish_strong)
     en_score = len(word_set & english_strong)
 

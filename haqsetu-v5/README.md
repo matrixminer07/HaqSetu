@@ -46,7 +46,7 @@ Use Python 3.10+ with a modern browser. **No pip install required** (Python stan
   - **Param 2 Single-Vector (Retained primary)**: `213/240` (88.8%) Top-1, `237/240` (98.8%) Top-3, `234/240` (97.5%) shown Top-3, MRR@3 `0.9340`, `234/240` (97.5%) destination, `30/30` clarify, `29/30` outside (`0` FP), median `374.4 ms`, P95 `708.7 ms`.
   - **Param 2 Multi-Vector (Experimental)**: `212/240` (88.3%) Top-1, `232/240` (96.7%) Top-3, `229/240` (95.4%) shown Top-3, MRR@3 `0.9201`, `228/240` (95.0%) destination, `30/30` clarify, `29/30` outside (`0` FP), median `536.7 ms`, P95 `845.3 ms`.
   - **Keyword Baseline**: `126/240` (52.5%) Top-1, `154/240` (64.2%) Top-3, `146/240` (60.8%) shown Top-3, MRR@3 `0.5778`, `184/240` (76.7%) destination, `30/30` clarify, `29/30` outside (`0` FP), median `0.9 ms`, P95 `1.3 ms`.
-- **V6.2 Unseen 24-Language Cross-Language Benchmark (`evaluation/v6_2/crosslang_672.json`, 672 queries = 28 issues × 24 languages, 0 failed requests)**:
+- **V6.2 Synthetic 24-Language Cross-Language Benchmark (`evaluation/v6_2/crosslang_672.json`, 672 queries = 28 issues × 24 languages, 0 failed requests)**:
   - **Retrieval**: `667/672` (99.3%) Top-1, `670/672` (99.7%) Top-3 & shown Top-3, MRR@3 `0.9948`, `670/672` (99.7%) destination, median `381.9 ms`, P95 `650.9 ms`.
   - **Script/Vocab Language Detection**: `662/672` (98.5%) accuracy across all 24 languages.
   - **Live 24×24 Cosine Similarity Matrix (`evaluation/v6_2/similarity_heatmap.json`)**: Measured via `/pair` across issues `#12, #43, #59` (`min=0.7184`, `mean=0.8748`, `max=0.9763`).
@@ -85,3 +85,7 @@ Only **BharatGen `param2-embedding`** (`POST https://api-3cf4b59f.bharatgen.com/
 Adapted from the [MahaDBT disbursement FAQ](https://mahadbt.maharashtra.gov.in/Grievance/Faqdetails) (48 source rows grouped into 28 topics; see [source crosswalk](extra/sources.md)).
 BharatGen API integration follows the [BharatGen Techfest lab](https://claude.ai/artifact/Fcu3Rcm35387Kjh97yf9YM).
 Python standard library and browser Web APIs only. Built for BharatGen Embeddathon 2026 at IIT Bombay.
+
+### Language patch for f8717e3
+
+560 of 672 prompts match localized guide explanations verbatim. This checks cross-language retrieval on synthetic text. Independent student testing is pending. Archived scores precede the detector change. The patch gives Hinglish phrases priority, restores saved language on load, and localizes example buttons. Offline mode includes limited Kannada, Bengali and Hinglish cues plus exact localized title matching. No new model calls.
