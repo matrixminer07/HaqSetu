@@ -18,14 +18,20 @@ function btn(parent, label, fn, cls = '') {
   return b;
 }
 
-// Original bridge illustration geometry
-for (let i = 0; i < 44; i++) {
-  const h = 12 + (i * 17) % 49;
-  $('city').innerHTML += '<rect x="' + (99 + i * 12) + '" y="' + (216 - h) + '" width="11" height="' + h + '"/>';
+// Original bridge illustration geometry (guarded when hero uses photographic artwork)
+const cityEl = $('city');
+if (cityEl) {
+  for (let i = 0; i < 44; i++) {
+    const h = 12 + (i * 17) % 49;
+    cityEl.innerHTML += '<rect x="' + (99 + i * 12) + '" y="' + (216 - h) + '" width="11" height="' + h + '"/>';
+  }
 }
-for (const x of [213, 463]) {
-  for (let i = -9; i <= 9; i++) {
-    $('wires').innerHTML += '<path d="M' + x + ' ' + (62 + (9 - Math.abs(i)) * 6) + 'L' + (x + i * 13) + ' 196"/>';
+const wiresEl = $('wires');
+if (wiresEl) {
+  for (const x of [213, 463]) {
+    for (let i = -9; i <= 9; i++) {
+      wiresEl.innerHTML += '<path d="M' + x + ' ' + (62 + (9 - Math.abs(i)) * 6) + 'L' + (x + i * 13) + ' 196"/>';
+    }
   }
 }
 

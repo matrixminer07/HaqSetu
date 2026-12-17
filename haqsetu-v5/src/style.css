@@ -360,10 +360,10 @@ header{
   background:linear-gradient(135deg,#e7efe9 0%,#dce8df 100%);
   border:1px solid #d0dfd6;
   border-radius:22px;
-  padding:46px 48px 92px;
+  padding:48px 48px 94px;
   position:relative;
   overflow:hidden;
-  min-height:330px;
+  min-height:360px;
   display:flex;
   align-items:center;
 }
@@ -373,7 +373,7 @@ header{
   display:flex;
   flex-direction:column;
   gap:12px;
-  max-width:540px;
+  max-width:500px;
 }
 .heroEyebrow{
   font-size:12px;
@@ -401,16 +401,33 @@ h1,h2,h3,h4,p{margin:0}
   color:var(--text-secondary);
   max-width:520px;
 }
-#art,
-.heroBridgeBg{
+.heroPhotoWrap{
   position:absolute;
+  top:0;
   right:0;
   bottom:0;
-  width:min(62%,680px);
-  height:auto;
-  max-height:100%;
+  width:54%;
   z-index:1;
+  overflow:hidden;
   pointer-events:none;
+}
+.heroPhotoWrap::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#dfeae2 0%,rgba(223,234,226,0.92) 7%,rgba(223,234,226,0.45) 22%,rgba(223,234,226,0) 46%);
+  pointer-events:none;
+}
+.heroPhotoImg{
+  position:absolute;
+  top:-2%;
+  right:-10.5%;
+  width:124%;
+  height:114%;
+  max-width:none;
+  object-fit:cover;
+  object-position:54% 12%;
+  display:block;
   border:none;
   border-radius:0;
   box-shadow:none;
@@ -420,8 +437,8 @@ h1,h2,h3,h4,p{margin:0}
 .searchBoxContainer{
   position:relative;
   z-index:3;
-  width:96%;
-  max-width:1180px;
+  width:93%;
+  max-width:1160px;
   margin:-48px auto 0;
   background:#ffffff;
   border:1px solid #d4e2da;
@@ -1063,8 +1080,8 @@ footer{border-top:1px solid var(--edge);padding:24px 0;margin-top:42px}
   .tiles,#stats,#counts,.groupGrid{grid-template-columns:repeat(2,1fr)}
   .pair,.resGrid,.pocketCols,.diagGrid{grid-template-columns:1fr}
   .journeyBar{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .heroSection{padding:36px 32px 84px}
-  #art,.heroBridgeBg{width:68%;opacity:0.62}
+  .heroSection{padding:36px 32px 84px;min-height:320px}
+  .heroPhotoWrap{width:62%;opacity:0.45}
 }
 @media(max-width:700px){
   .headerBar{padding:10px 0;gap:10px}
@@ -1073,7 +1090,7 @@ footer{border-top:1px solid var(--edge);padding:24px 0;margin-top:42px}
   .headerNav{width:100%}
   .headerNav a{flex:1;justify-content:center;padding:8px 4px;font-size:13px}
   .heroSection{padding:28px 20px 76px;min-height:260px}
-  #art,.heroBridgeBg{width:95%;opacity:0.35}
+  .heroPhotoWrap{width:100%;opacity:0.22}
   #searchBox,.searchBoxContainer{width:95%;margin-top:-36px;padding:16px}
   .searchForm{flex-wrap:wrap;padding:8px;gap:8px;min-height:auto}
   .searchForm button.searchSubmitBtn{width:100%;justify-content:center}
@@ -1247,6 +1264,7 @@ body.simple-mode input{
 }
 body.simple-mode .hero{min-height:220px}
 body.simple-mode #art,
+body.simple-mode .heroPhotoWrap,
 body.simple-mode .journeyBar{display:none}
 body.simple-mode .resGrid,
 body.simple-mode .pocketCols{grid-template-columns:1fr}

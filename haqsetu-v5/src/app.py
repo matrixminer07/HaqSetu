@@ -426,7 +426,7 @@ def page(offline=False):
     return (HERE/'index.html').read_text(encoding='utf8').replace('/*STYLE*/',(HERE/'style.css').read_text(encoding='utf8')).replace('/*SCRIPT*/',_read_scripts()).replace('/*DATA*/null',json.dumps(data).replace('<',r'\u003c')).encode()
 
 def _static_asset(rel):
-    for base in (ROOT/'docs', HERE/'pwa'):
+    for base in (ROOT/'docs', HERE/'pwa', ROOT.parent/'public'/'assets'/'aistudio'):
         p = base / rel
         if p.exists() and p.is_file():
             return p.read_bytes()
@@ -452,6 +452,7 @@ class Handler(BaseHTTPRequestHandler):
             '/pwa-192.png':('pwa-192.png','image/png'),
             '/pwa-512.png':('pwa-512.png','image/png'),
             '/apple-touch-icon.png':('apple-touch-icon.png','image/png'),
+            '/assets/aistudio/image_e3e566bf.png':('image_e3e566bf.png','image/png'),
         }
         if path in static_map:
             fname,mime=static_map[path]
