@@ -166,3 +166,5 @@ HaqSetu is an independent student project. It cannot access bank records, verify
 **Spandan and Souvik** built HaqSetu as Team ChilliChicken for the BharatGen Embeddathon at Techfest, IIT Bombay.
 
 The team adapted [MahaDBT disbursement guidance](https://mahadbt.maharashtra.gov.in/Grievance/Faqdetails) and followed the [BharatGen event notebook](https://claude.ai/artifact/Fcu3Rcm35387Kjh97yf9YM). Codex and Google AI Studio assisted development. The Python standard library and browser APIs power the guide. See [package.json](package.json) for the development dependencies. Verify the current wording with the official portal.
+
+The hero banner photograph is sourced from [The Times of India](https://static.toiimg.com/thumb/msid-124391868,width-1280,height-720,imgsize-172286,resizemode-72,overlay-toi_sw,pt-32,y_pad-40/photo.jpg).

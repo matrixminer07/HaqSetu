@@ -60,6 +60,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 let filter = 'top'; // 'top', 0=All, 1=Bank, 2=College, 3=Profile, 4=Saved
+let showAll = false;
 let groupFilter = ''; // '' or 'aadhaar'|'account'|'college'|'profile'
 let chosen = null;
 let last = null;
@@ -339,6 +340,7 @@ function catalog() {
   filterDefs.forEach(f => {
     btn(filtersEl, f.label, () => {
       filter = f.id;
+      showAll = (f.id === 0);
       groupFilter = '';
       renderGroups();
       catalog();
@@ -349,6 +351,7 @@ function catalog() {
   if (savedCount) {
     btn(filtersEl, uiStr('filterSaved', 'Saved') + ' (' + savedCount + ')', () => {
       filter = 4;
+      showAll = false;
       groupFilter = '';
       renderGroups();
       catalog();
@@ -357,18 +360,29 @@ function catalog() {
 
   let listRows = rows;
   if (groupFilter && v5 && v5.groups) {
+    showAll = false;
     const grp = v5.groups.find(g => g.id === groupFilter);
     if (grp) listRows = rows.filter(r => grp.ids.includes(r[0]));
   } else if (filter === 'top') {
+    showAll = false;
     const topIds = ['12', '6', '11', '43', '51', '19'];
     listRows = topIds.map(id => row(id)).filter(Boolean);
+  } else if (filter === 0) {
+    showAll = true;
+    listRows = rows;
   } else if (filter === 4) {
+    showAll = false;
     listRows = rows.filter(r => Boolean(prog.saved && prog.saved[r[0]]));
   } else if (filter > 0) {
+    showAll = false;
     listRows = rows.filter(r => cat(r) === filter);
   }
 
+  const expandWrap = $('expandWrap');
+  const toggleBtn = $('toggleAllIssuesBtn');
+
   if (!listRows.length) {
+    if (expandWrap) expandWrap.hidden = true;
     const empty = document.createElement('p');
     empty.textContent = uiStr('noMatchingIssues', 'No matching issues in this filter.');
     itemsEl.append(empty);
@@ -376,23 +390,28 @@ function catalog() {
   }
   listRows.forEach(r => tile(itemsEl, r));
 
-  if (filter === 'top' && !groupFilter) {
-    const expandWrap = document.createElement('div');
-    expandWrap.className = 'expandWrap noprint';
-    const expandBtn = document.createElement('button');
-    expandBtn.type = 'button';
-    expandBtn.className = 'primary';
-    expandBtn.textContent = uiStr('showAll28', 'Show all 28 issues ↓');
-    expandBtn.onclick = () => {
-      filter = 0;
-      catalog();
-      $('catalog').scrollIntoView({ block: 'nearest' });
-    };
-    expandWrap.append(expandBtn);
-    itemsEl.after(expandWrap);
-  } else {
-    const existing = $('catalog').querySelector('.expandWrap');
-    if (existing) existing.remove();
+  if (expandWrap && toggleBtn) {
+    const canToggleAll = (filter === 'top' || filter === 0) && !groupFilter;
+    if (canToggleAll) {
+      expandWrap.hidden = false;
+      toggleBtn.setAttribute('aria-expanded', showAll ? 'true' : 'false');
+      toggleBtn.textContent = showAll
+        ? uiStr('showFewer', 'Show fewer ↑')
+        : uiStr('showAll28', 'Show all 28 issues ↓');
+      toggleBtn.onclick = () => {
+        showAll = !showAll;
+        filter = showAll ? 0 : 'top';
+        catalog();
+        if (!showAll) {
+          const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          $('catalog').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        } else {
+          $('catalog').scrollIntoView({ block: 'nearest' });
+        }
+      };
+    } else {
+      expandWrap.hidden = true;
+    }
   }
 }
 
